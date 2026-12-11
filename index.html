@@ -178,6 +178,17 @@ svg.fl{display:block;width:100%;height:100%}
 #dots i.on{background:var(--now);border-color:var(--now)}
 .nr2{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;min-width:0;font-size:12.5px;padding-top:6px;border-top:1px dashed var(--line)}
 #scale{flex:1;min-width:0;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recb{flex:none;height:22px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:var(--sunk);font-size:11.5px;font-weight:700;color:var(--danger);display:inline-flex;align-items:center;gap:4px}
+.recb.tk{color:var(--ink,inherit)}
+.recb.on{background:var(--danger);color:#fff;border-color:var(--danger);animation:rp 1.2s ease-in-out infinite}
+@keyframes rp{50%{opacity:.6}}
+.take{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;display:grid;gap:8px;background:var(--sunk)}
+.take.new{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.tkh{display:grid}.tkh small{color:var(--muted)}
+.take audio{width:100%;height:40px}
+.take a.btn{display:grid;place-items:center;text-decoration:none;color:inherit}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#111d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 #lap{flex:none;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ib{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);display:grid;place-items:center}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -654,6 +665,12 @@ es:{st_marcha:'Marcha 2/4',v_marchaS:'Sencilla',v_pasodoble:'Pasodoble',mel:'Mel
 ca:{st_marcha:'Marxa 2/4',v_marchaS:'Senzilla',v_pasodoble:'Pasdoble',mel:'Melodia',melInst:'So de la melodia',melOn:'Toca la melodia',melHint:'Melodia (opcional): notes separades per espais i compassos amb |. Durada amb :4 (negra), :8 (corxera), :2 (blanca), :4. (amb punt); si no hi poses res, les notes es reparteixen el compàs. - és silenci, _ allarga la nota anterior, \' puja una octava i , baixa.',mi_flauta:'Flauta',mi_piano:'Piano',mi_vibes:'Vibràfon',mi_accordion:'Acordió',mi_choir:'Cor',mi_nylon:'Guitarra',mi_strings:'Corda'},
 eu:{st_marcha:'Martxa 2/4',v_marchaS:'Sinplea',v_pasodoble:'Pasodoblea',mel:'Melodia',melInst:'Melodiaren soinua',melOn:'Jo melodia',melHint:'Melodia (aukerakoa): notak zuriunez bereizita eta konpasak | ikurrarekin. Iraupena :4 (beltza), :8 (kortxea), :2 (zuria), :4. (puntuarekin); ezer jartzen ez baduzu, notek konpasa banatzen dute. - isilunea da, _ aurreko nota luzatzen du, \' zortzidun bat igotzen du eta , jaisten.',mi_flauta:'Txirula',mi_piano:'Pianoa',mi_vibes:'Bibrafonoa',mi_accordion:'Akordeoia',mi_choir:'Abesbatza',mi_nylon:'Gitarra',mi_strings:'Hariak'}};
 for(const l in T7)Object.assign(T[l],T7[l]);
+const T8={
+gl:{recAuto:'Automática',rec:'Gravar',recNew:'Nova gravación',takes:'Tomas',take:'toma',recDl:'Descargar',recDel:'Borrar',noTakes:'Aínda non gravaches nada.',recHint:'Grava o micro xunto co acompañamento. Mellor con auriculares. Se a túa voz ou instrumento queda atrasado ou adiantado, cambia a compensación e grava outra vez. As tomas gárdanse neste dispositivo.',recLat:'Compensación',micErr:'Non se puido abrir o micro. Revisa os permisos do navegador.',recNo:'Este navegador non permite gravar.',melMode:'Cando soa a melodía',mm_all:'En todas as voltas',mm_first:'Só na primeira',mm_alt:'Unha si, outra non (tócasa ti)',yourTurn:'Toca ti'},
+es:{recAuto:'Automática',rec:'Grabar',recNew:'Nueva grabación',takes:'Tomas',take:'toma',recDl:'Descargar',recDel:'Borrar',noTakes:'Aún no has grabado nada.',recHint:'Graba el micro junto con el acompañamiento. Mejor con auriculares. Si tu voz o instrumento queda retrasado o adelantado, cambia la compensación y graba otra vez. Las tomas se guardan en este dispositivo.',recLat:'Compensación',micErr:'No se pudo abrir el micro. Revisa los permisos del navegador.',recNo:'Este navegador no permite grabar.',melMode:'Cuándo suena la melodía',mm_all:'En todas las vueltas',mm_first:'Solo en la primera',mm_alt:'Una sí, otra no (la tocas tú)',yourTurn:'Toca tú'},
+ca:{recAuto:'Automàtica',rec:'Enregistra',recNew:'Nou enregistrament',takes:'Preses',take:'presa',recDl:'Descarrega',recDel:'Esborra',noTakes:'Encara no has enregistrat res.',recHint:'Enregistra el micro juntament amb l\'acompanyament. Millor amb auriculars. Si la teva veu o instrument queda endarrerit o avançat, canvia la compensació i torna a enregistrar. Les preses es desen en aquest dispositiu.',recLat:'Compensació',micErr:'No s\'ha pogut obrir el micro. Revisa els permisos del navegador.',recNo:'Aquest navegador no permet enregistrar.',melMode:'Quan sona la melodia',mm_all:'A totes les voltes',mm_first:'Només a la primera',mm_alt:'Una sí, una no (la toques tu)',yourTurn:'Toca tu'},
+eu:{recAuto:'Automatikoa',rec:'Grabatu',recNew:'Grabazio berria',takes:'Hartualdiak',take:'hartualdia',recDl:'Deskargatu',recDel:'Ezabatu',noTakes:'Oraindik ez duzu ezer grabatu.',recHint:'Mikrofonoa eta laguntza batera grabatzen ditu. Hobe entzungailuekin. Zure ahotsa edo instrumentua atzeratuta edo aurreratuta geratzen bada, aldatu konpentsazioa eta grabatu berriro. Hartualdiak gailu honetan gordetzen dira.',recLat:'Konpentsazioa',micErr:'Ezin izan da mikrofonoa ireki. Begiratu nabigatzailearen baimenak.',recNo:'Nabigatzaile honek ez du grabatzen uzten.',melMode:'Noiz jotzen da melodia',mm_all:'Itzuli guztietan',mm_first:'Lehenengoan bakarrik',mm_alt:'Bat bai, bestea ez (zuk jotzen duzu)',yourTurn:'Zure txanda'}};
+for(const l in T8)Object.assign(T[l],T8[l]);
 
 /* ================= notación ================= */
 const TRO=()=>DB.set.tr|0;
@@ -895,7 +912,7 @@ function initAudio(){
   if(AC){if(AC.state!=='running')AC.resume();return;}
   AC=new (window.AudioContext||window.webkitAudioContext)();
   const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(AC.destination);
-  const master=AC.createGain();master.gain.value=.85;master.connect(comp);
+  const master=AC.createGain();master.gain.value=.85;master.connect(comp);bus.out=comp;
   const len=Math.floor(AC.sampleRate*1.5), ib=AC.createBuffer(2,len,AC.sampleRate);
   for(let c=0;c<2;c++){const d=ib.getChannelData(c);for(let i=0;i<len;i++)d[i]=(R()*2-1)*Math.pow(1-i/len,3);}
   const conv=AC.createConvolver();conv.buffer=ib;const rv=AC.createGain();rv.gain.value=.5;conv.connect(rv);rv.connect(master);
@@ -905,6 +922,7 @@ function initAudio(){
   }
   noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
 }
+function melActive(){if(DB.set.melOn===false)return false;const m=DB.set.melMode||'all',p=P.pass|0;return m==='all'||(m==='first'&&p===0)||(m==='alt'&&p%2===0);}
 const melVol=()=>DB.set.vol.mel==null?.8:DB.set.vol.mel;
 function fluteNote(m,t,dur,vel){
   const f=mtof(m), end=t+dur+.1, g=AC.createGain(), a=.2*vel;
@@ -1199,6 +1217,7 @@ function play(){
   P.timer=setInterval(tick,25); wake(true); renderTransport(); requestAnimationFrame(frame);
 }
 function stop(){
+  if(REC.on)recStop();
   P.playing=false;clearInterval(P.timer);P.vis=[];P.mute=false;wake(false);
   (P.srcs||[]).forEach(s=>{try{s.stop();}catch(e){}});P.srcs=[];
   if(AC)['drums','bass','keys'].forEach(k=>{if(bus[k]){bus[k].gain.cancelScheduledValues(0);bus[k].gain.value=DB.set.vol[k];}});
@@ -1256,7 +1275,7 @@ function stepBeat(){
     if(inFill){fillBeat(c,mi.tern||swingy);if(P.beat===n-1)P.crashNext=true;}
   }
   if(DB.set.click)clickSnd(tt,P.beat===0);
-  if(DB.set.melOn!==false&&sec.mel&&sec.mel[pos[1]]){const mq=P.beat, vl=.75+.25*Math.min(1.3,P.dyn||1);
+  if(melActive()&&sec.mel&&sec.mel[pos[1]]){const mq=P.beat, vl=.75+.25*Math.min(1.3,P.dyn||1);
     for(const [ms,md,mm] of sec.mel[pos[1]]) if(ms>=mq-.001&&ms<mq+.999) melNote(mm,tt+(ms-mq)*bd,Math.max(.06,md*bd*.94),vl);}
   P.vis.push({t:tt,s:pos[0],bi:pos[1],f:pos[2],b:P.beat,n,pass:P.pass,ch:P.cur?P.cur.k:'',nx:P.nx});
   P.beat++;
@@ -1272,6 +1291,7 @@ function stepBeat(){
         else finale(tt+bd,bd,st);
       }else{P.si=0;P.seq=buildSeq();
         let re=false;
+        if(hasMel(song)&&(DB.set.melMode||'all')!=='all')re=true;
         if(DB.set.prTempo){song.tempo=Math.min(320,song.tempo+DB.set.prTempo);P.tempoMoved=true;re=true;}
         const pk=DB.set.prKey;
         if(pk){const d=pk==='semi'?1:pk==='fourths'?5:1+Math.floor(R()*11);retune({pc:(song.key.pc+d)%12,minor:song.key.minor});P.keyMoved=true;P.cur=null;P.lastComp=null;re=true;}
@@ -1626,6 +1646,67 @@ const ICON={mel:'<svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx=
   loop:'<svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>'};
 const QUALS=['','m','7','maj7','m7','m7b5','dim7','6','m6','sus4','7sus4','9','m9','maj9','7b9','7#9','7#11','13','aug','7alt','mmaj7','add9','dim','7#5'];
 const METERS=['2/4','3/4','4/4','5/4','6/4','6/8','7/8','9/8','12/8'];
+/* ================= gravación (micro + acompañamento) ================= */
+const REC={on:false,mr:null,chunks:[],stream:null,mic:null,dest:null,dly:null,t0:0,timer:0,takes:[],loaded:false};
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('acordate-tomas',1);r.onupgradeneeded=()=>r.result.createObjectStore('t',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbAll(){try{const d=await idb();return await new Promise(res=>{const q=d.transaction('t').objectStore('t').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);});}catch(e){return [];}}
+async function idbPut(x){try{const d=await idb();d.transaction('t','readwrite').objectStore('t').put(x);}catch(e){}}
+async function idbDel(id){try{const d=await idb();d.transaction('t','readwrite').objectStore('t').delete(id);}catch(e){}}
+async function loadTakes(){if(REC.loaded)return;REC.loaded=true;REC.takes=(await idbAll()).sort((a,b)=>b.at-a.at);if(!P.playing)renderTransport();}
+function recMime(){if(!window.MediaRecorder)return null;for(const m of ['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return '';}
+async function recStart(){
+  if(REC.on) return;
+  if(recMime()===null||!navigator.mediaDevices){toast(t('recNo'));return;}
+  initAudio();
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
+  catch(e){toast(t('micErr'));return;}
+  if(P.playing)stop();
+  const dest=AC.createMediaStreamDestination(), dly=AC.createDelay(1), mic=AC.createMediaStreamSource(stream), mg=AC.createGain();
+  const comp=DB.set.recLat==null?'auto':DB.set.recLat;
+  dly.delayTime.value=Math.min(.95,comp==='auto'?((AC.outputLatency||0)+(AC.baseLatency||0)+.03):(+comp)/1000);
+  bus.out.connect(dly); dly.connect(dest); mg.gain.value=1; mic.connect(mg); mg.connect(dest);
+  const mime=recMime(); let mr; try{mr=mime?new MediaRecorder(dest.stream,{mimeType:mime}):new MediaRecorder(dest.stream);}catch(e){mr=new MediaRecorder(dest.stream);}
+  Object.assign(REC,{on:true,mr,chunks:[],stream,mic,dest,dly,mg,t0:Date.now()});
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data);};
+  mr.onstop=recSave;
+  mr.start(500);
+  REC.timer=setInterval(()=>{const el=document.getElementById('recb');if(el)el.querySelector('span').textContent=fmtT((Date.now()-REC.t0)/1000);},500);
+  play();
+}
+function recStop(){
+  if(!REC.on) return; REC.on=false; clearInterval(REC.timer);
+  setTimeout(()=>{try{REC.mr.state!=='inactive'&&REC.mr.stop();}catch(e){}
+    try{bus.out.disconnect(REC.dly);}catch(e){} try{REC.mic.disconnect();REC.mg.disconnect();}catch(e){}
+    (REC.stream?REC.stream.getTracks():[]).forEach(x=>x.stop());},700);
+  renderTransport();
+}
+async function recSave(){
+  if(!REC.chunks.length) return;
+  const type=REC.mr.mimeType||REC.chunks[0].type||'audio/webm', blob=new Blob(REC.chunks,{type}), dur=(Date.now()-REC.t0)/1000;
+  const n=REC.takes.filter(x=>x.song===song.title).length+1;
+  const tk={id:'t'+Date.now().toString(36),at:Date.now(),song:song.title,name:song.title+' · '+t('take')+' '+n,key:keyLabel(song.key),tempo:song.tempo,dur,blob};
+  REC.takes.unshift(tk); await idbPut(tk); REC.chunks=[];
+  sheetTakes(tk.id);
+}
+const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+let TAKEURL={};
+function takeURL(tk){return TAKEURL[tk.id]||(TAKEURL[tk.id]=URL.createObjectURL(tk.blob));}
+function sheetTakes(open){
+  SHEET='takes';
+  const ext=tk=>/mp4/.test(tk.blob.type)?'m4a':/ogg/.test(tk.blob.type)?'ogg':'webm';
+  const fn=tk=>(tk.name||'toma').replace(/[^\p{L}\p{N} ._-]+/gu,'').trim().replace(/\s+/g,'-')+'.'+ext(tk);
+  openSheet(`<h2>${t('takes')}${closeBtn()}</h2>
+  <p class="note">${esc(t('recHint'))}</p>
+  <label class="srow"><span>${t('recLat')}</span><select id="s-rlat" data-c="recLat">${['auto','0','50','100','150','200','300'].map(x=>opt(x,x==='auto'?t('recAuto'):'+'+x+' ms',String(DB.set.recLat==null?'auto':DB.set.recLat)===x)).join('')}</select></label>
+  ${REC.takes.length?REC.takes.map(tk=>`<div class="take${tk.id===open?' new':''}">
+    <div class="tkh"><b>${esc(tk.name)}</b><small>${esc(new Date(tk.at).toLocaleString(DB.set.lang==='eu'?'eu':DB.set.lang==='ca'?'ca':DB.set.lang==='es'?'es':'gl',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${fmtT(tk.dur)} · ${esc(tk.key||'')} · ♩${tk.tempo||''}</small></div>
+    <audio controls preload="metadata" src="${takeURL(tk)}"></audio>
+    <div class="g2"><a class="btn" href="${takeURL(tk)}" download="${esc(fn(tk))}">${t('recDl')}</a><button class="btn dng" data-a="takeDel" data-id="${tk.id}">${t('recDel')}</button></div>
+  </div>`).join(''):`<p class="note">${esc(t('noTakes'))}</p>`}
+  <button class="btn pri big" data-a="rec">● ${t('recNew')}</button>`);
+}
+function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el);}el.textContent=msg;el.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',3200);}
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(l)}</option>`;
 const closeBtn=()=>`<button class="btn" data-a="closeSheet">${t('close')}</button>`;
 
@@ -1699,14 +1780,14 @@ function renderChart(){
 }
 function renderTransport(){
   const s0=P.playing?null:buildSeq()[0], n=s0?song.sections[s0[0]].bars[s0[1]].length:meterInfo(song.meter).beats;
-  const lap=P.playing?t('lap')+' '+(P.pass+1)+(song.loops?'/'+song.loops:'')+' · '+keyLabel(song.key)+' · '+song.tempo
+  const lap=P.playing?(hasMel(song)&&DB.set.melOn!==false&&!melActive()?'🎷 '+t('yourTurn')+' · ':'')+t('lap')+' '+(P.pass+1)+(song.loops?'/'+song.loops:'')+' · '+keyLabel(song.key)+' · '+song.tempo
     :(loopSec!=null&&song.sections[loopSec]?t('section')+' '+song.sections[loopSec].name:(song.loops?song.loops+' '+t('loops').toLowerCase():t('inf')))+' · '+song.meter;
   $('#tp').hidden=!!E;
   const hm=hasMel(song); $('#tp').style.gridTemplateColumns=hm?'auto minmax(0,1fr) auto auto auto':'';
   $('#tp').innerHTML=`<button id="play" data-a="play" aria-label="Play / Stop">${P.playing?ICON.stop:ICON.play}</button>
    <div id="now" data-a="cycleDiag" title="${esc(t('diagHint'))}"><div class="nr"><b id="nowch"></b><span id="nextch"></span><span id="dots">${'<i></i>'.repeat(n)}</span></div></div>
    ${hm?`<button class="ib melb${DB.set.melOn!==false?' on':''}" data-a="melToggle" aria-pressed="${DB.set.melOn!==false}" aria-label="${esc(t('melOn'))}" title="${esc(t('melOn'))}">${ICON.mel}</button>`:''}<button class="ib" data-a="openSettings" aria-label="${esc(t('settings'))}" title="${esc(t('settings'))}">${ICON.set}</button><button class="ib" data-a="openLib" aria-label="${esc(t('library'))}" title="${esc(t('library'))}">${ICON.lib}</button>
-   <div class="nr2"><span id="scale"></span>${P.playing?`<button class="fin" data-a="finish">${esc(t(P.finishReq?'finishing':'finish'))}</button>`:''}<span id="lap">${esc(lap)}</span></div>`;
+   <div class="nr2"><span id="scale"></span>${REC.on?`<button class="recb on" id="recb" data-a="recStop">■ <span>${fmtT((Date.now()-REC.t0)/1000)}</span></button>`:`<button class="recb" id="recb" data-a="rec" title="${esc(t('rec'))}">● <span>${t('rec')}</span></button>${REC.takes.length?`<button class="recb tk" data-a="takes">${t('takes')} ${REC.takes.length}</button>`:''}`}${P.playing?`<button class="fin" data-a="finish">${esc(t(P.finishReq?'finishing':'finish'))}</button>`:''}<span id="lap">${esc(lap)}</span></div>`;
   if(!P.playing)NOW=restingNow();
   paintNow();
 }
@@ -1836,6 +1917,7 @@ function sheetSettings(){
   ${sl('drums')}${sl('bass')}${sl('keys')}
   <label class="sl"><span>${t('mel')}</span><input type="range" min="0" max="1" step="0.05" id="v-mel" data-c="vol" data-k="mel" value="${melVol()}"></label>
   <label class="srow"><span>${t('melInst')}</span>${sel('s-melinst','melInst',['flauta','piano','vibes','accordion','choir','nylon','strings'].map(x=>[x,t('mi_'+x)]),DB.set.melInst||'flauta')}</label>
+  <label class="srow"><span>${t('melMode')}</span>${sel('s-melmode','melMode',[['all',t('mm_all')],['first',t('mm_first')],['alt',t('mm_alt')]],DB.set.melMode||'all')}</label>
   <label class="chk"><input type="checkbox" id="s-melon" data-c="melOn"${DB.set.melOn!==false?' checked':''}>${t('melOn')}</label>`);
 }
 let impList=[];
@@ -1934,6 +2016,10 @@ function nextSecName(){const used=new Set(song.sections.map(s=>s.name));for(cons
 let delArm=0, taps=[];
 const ACT={
   play(){P.playing?stop():play();if(E)renderEditor();},
+  rec(){closeSheet();recStart();},
+  recStop(){stop();},
+  takes(){sheetTakes();},
+  takeDel(a){const id=a.dataset.id;REC.takes=REC.takes.filter(x=>x.id!==id);if(TAKEURL[id]){URL.revokeObjectURL(TAKEURL[id]);delete TAKEURL[id];}idbDel(id);sheetTakes();renderTransport();},
   lang(){$('#flags').hidden=!$('#flags').hidden;},
   setlang(a){DB.set.lang=a.dataset.l;$('#flags').hidden=true;persist();renderAll();},
   openSettings:sheetSettings, openLib(){sheetLib();}, closeSheet,
@@ -2039,6 +2125,8 @@ const CH={
   secVar(e){const s=song.sections[+e.dataset.s];if(e.value!=='')s.var=+e.value;else delete s.var;changed();renderChart();},
   melOn(e){DB.set.melOn=e.checked;persist();renderTransport();loadAllNeeded();},
   melInst(e){DB.set.melInst=e.value;persist();loadAllNeeded();},
+  melMode(e){DB.set.melMode=e.value;persist();},
+  recLat(e){DB.set.recLat=e.value;persist();},
   vol(e){DB.set.vol[e.dataset.k]=+e.value;if(bus[e.dataset.k])bus[e.dataset.k].gain.value=+e.value*(P.playing?P.dyn||1:1);persist();},
   secName(e){song.sections[+e.dataset.s].name=e.value;changed();renderForm();renderChart();renderTransport();},
   secStyle(e){const si=+e.dataset.s,s=song.sections[si];if(e.value)s.style=e.value;else delete s.style;delete s.var;changed();renderChart();sheetSection(si);},
@@ -2057,7 +2145,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c&&CH[c]&&!['title','vol','impFilter','secName','tempoSl','libQ','styName'].includes(c))CH[c](e.target);});
 document.addEventListener('input',e=>{const c=e.target.dataset&&e.target.dataset.c;if(['title','vol','impFilter','secName','tempoSl','libQ','styName'].includes(c))CH[c](e.target);});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();ACT.play();}if(e.key==='Escape'&&!$('#modal').hidden)closeSheet();});
-load();renderAll();loadAllNeeded();
+load();renderAll();loadAllNeeded();loadTakes();
 try{matchMedia(WIDEQ).addEventListener('change',()=>paintDiag());}catch(e){}
 if(DB.set.code)sync();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DB.set.code)sync();if(!document.hidden&&P.playing)wake(true);});
