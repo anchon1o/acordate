@@ -9,12 +9,12 @@
 <title>Acordate</title>
 <meta name="claude:search" content="Acordate é unha app para practicar a improvisación musical con bases de acompañamento, ao estilo de iReal Pro. Escríbense acordes por compases e seccións con cores, con repeticións, casillas de 1.ª e 2.ª, etiquetas, stops e redobres, e unha estrutura (forma) que ordena as seccións; mostra o acorde actual, o seguinte e a escala suxerida. Admite cifrado americano, latino, alemán, graos romanos e números Nashville, e importa cancións de iReal Pro. Backing tracks, play-along, folla de acordes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Kalam:wght@700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: folla de acordes en tarxetas por sección (cor por tipo), píldoras de ton/compás/estilo/tempo arriba, tira de estrutura, transporte fixo abaixo. */
 :root{--bg:#eef2f0;--surface:#fff;--sunk:#f5f8f6;--ink:#14201d;--muted:#5c6b66;--line:#d3dcd7;--accent:#0b6e63;--accent-ink:#fff;--now:#f4b63a;--now-ink:#2a1c00;--danger:#b3372f;
 --c1:#5f7896;--c2:#0b6e63;--c3:#c2610f;--c4:#7650ad;--c5:#b3372f;--c6:#4a5560;--on-c:#fff;
---fd:'Bricolage Grotesque',system-ui,sans-serif;--fb:'Figtree',system-ui,sans-serif}
+--fd:'Bricolage Grotesque',system-ui,sans-serif;--fc:'Barlow Condensed','Bricolage Grotesque',system-ui,sans-serif;--fb:'Figtree',system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1514;--surface:#18211f;--sunk:#131b19;--ink:#e7eeeb;--muted:#93a39d;--line:#2b3835;--accent:#45c2b0;--accent-ink:#06211d;--danger:#ef7b72;--c1:#9fb4cf;--c2:#45c2b0;--c3:#f0a35c;--c4:#b99ce8;--c5:#ef7b72;--c6:#a7b2bc;--on-c:#0f1514}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0f1514;--surface:#18211f;--sunk:#131b19;--ink:#e7eeeb;--muted:#93a39d;--line:#2b3835;--accent:#45c2b0;--accent-ink:#06211d;--danger:#ef7b72;--c1:#9fb4cf;--c2:#45c2b0;--c3:#f0a35c;--c4:#b99ce8;--c5:#ef7b72;--c6:#a7b2bc;--on-c:#0f1514}
 /* peles */
@@ -60,7 +60,7 @@ svg.fl{display:block;width:100%;height:100%}
 #pills{display:flex;gap:6px;padding:6px 16px 6px}
 .pill{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left}
 .pill small{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
-.pill b{font:700 15.5px/1.15 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pill b{font:700 18px/1.1 var(--fc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pill.key{flex:1.2}.pill.met{flex:.7}.pill.sty{flex:1.35}.pill.tmp{flex:.85}
 .pill:active{background:var(--sunk)}
 #form{display:flex;align-items:center;gap:4px;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
@@ -76,47 +76,59 @@ svg.fl{display:block;width:100%;height:100%}
 <nav id="form" aria-label="Estrutura"></nav>
 
 <style>
-#chart{flex:1;min-height:0;overflow-y:auto;padding:2px 16px 12px}
-.sec{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:6px 6px 6px 7px;margin-bottom:10px}
-.sec.looping{box-shadow:0 0 0 2px var(--c)}
-.sech{display:flex;align-items:center;gap:7px;padding:1px 1px 6px}
-.sname{background:var(--c);color:var(--on-c);font:700 13px/1 var(--fd);border-radius:6px;padding:6px 9px;min-width:28px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ts{display:inline-flex;flex-direction:column;align-items:center;font:800 12.5px/.92 var(--fd);color:var(--ink);padding:0 2px}
-.stag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 7px;white-space:nowrap}
+/* folla: seccións con marca de ensaio e compases en bloques que escalan co ancho (container queries) */
+#chart{flex:1;min-height:0;overflow-y:auto;padding:6px 16px 16px;--bpl:4;--zf:1}
+.sec{margin:0 0 18px}
+.sech{display:flex;align-items:center;gap:8px;padding:0 0 8px;min-height:40px}
+.mark{flex:none;min-width:36px;height:36px;padding:0 11px;border-radius:10px;background:var(--c);color:var(--on-c);font:700 19px/36px var(--fc);letter-spacing:.01em;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 0 #0001}
+.sec.looping .mark{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c)}
+.ts{display:inline-flex;flex-direction:column;align-items:center;font:700 15px/.86 var(--fc);color:var(--ink);padding:0 3px;border-left:2px solid var(--line);border-right:2px solid var(--line)}
+.stag{font-size:11.5px;color:var(--muted);background:var(--sunk);border-radius:99px;padding:3px 8px;white-space:nowrap}
 .stag.dyn{font-style:italic;font-weight:700;font-family:Georgia,serif}
-.stag.warn{color:var(--danger);border-color:currentColor}
+.stag.warn{color:var(--danger)}
 .sp{flex:1}
-.sbtn{flex:none;width:32px;height:28px;border-radius:7px;display:grid;place-items:center;color:var(--muted);font-weight:700;letter-spacing:.05em}
-.sbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbtn{flex:none;width:36px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--muted);font-weight:700;letter-spacing:.05em}
+.sbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sbtn.on{background:var(--c);color:var(--on-c)}
-.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface)}
-.bar{position:relative;display:block;min-height:54px;padding:15px 4px 5px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0;text-align:left}
-.chs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;font:700 17px/1.1 var(--fc,var(--fd))}
-.bar.c2 .chs{font-size:14px}.bar.c3 .chs{font-size:11.5px}
-.ch{overflow-wrap:anywhere;padding-right:2px}
-.ch .q{font-size:.74em;font-weight:600}
-.rep{color:var(--line);text-align:center;font-weight:500}
-.bar.rs{padding-left:15px}.bar.re{padding-right:15px}
-.bar.rs .chs,.bar.re .chs{font-size:15px}.bar.rs.c2 .chs,.bar.re.c2 .chs{font-size:12px}.bar.rs.c3 .chs,.bar.re.c3 .chs{font-size:10.5px}
-.rg{position:absolute;top:30%;bottom:16%;width:11px;pointer-events:none}
-.rg.s{left:3px;border-left:3px solid var(--ink)}
-.rg.e{right:3px;border-right:3px solid var(--ink)}
-.rg::after{content:"";position:absolute;top:calc(50% - 6px);width:4px;height:4px;border-radius:50%;background:var(--ink);box-shadow:0 8px 0 var(--ink)}
-.rg.s::after{left:4px}.rg.e::after{right:4px}
-.bt{position:absolute;top:2px;left:5px;right:5px;display:flex;align-items:center;gap:4px;font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;pointer-events:none}
+.bars{container-type:inline-size;display:grid;grid-template-columns:repeat(var(--bpl),minmax(0,1fr));gap:6px}
+.bar{--k:24;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:max(64px,calc(52cqw / var(--bpl)));padding:16px 8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:left;color:var(--ink);transition:background-color .12s,box-shadow .12s}
+.bar.c2{--k:17}.bar.c3{--k:12.5}.bar.c4{--k:10}
+.chs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:baseline;font-size:clamp(14px,min(calc((100cqw / var(--bpl) - 26px) * .94 * var(--zf) / var(--w,2)),calc(32cqw * var(--zf) / var(--bpl))),104px)}
+.ch{min-width:0;white-space:nowrap;overflow:visible}
+.tk{position:absolute;left:8px;right:8px;bottom:6px;display:grid;grid-template-columns:repeat(var(--n),1fr);pointer-events:none}
+.tk i{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.sim{display:block;margin:0 auto;width:calc(var(--k)*.9cqw/var(--bpl));min-width:18px;max-width:46px;fill:var(--muted);stroke:var(--muted);opacity:.55}
+/* símbolo de acorde: raíz grande, alteración e calidade elevadas, baixo despois da barra */
+.cs{display:inline-flex;align-items:flex-start;font-family:var(--fc);font-weight:700;line-height:1;letter-spacing:-.01em}
+.cs .cr{font-size:1em}
+.cs .ca{font-size:.62em;margin-top:-.02em;font-weight:600}
+.cs .cq{font-size:.52em;margin-top:-.08em;margin-left:.04em;font-weight:600;letter-spacing:0}
+.cs .cb{font-size:.6em;align-self:flex-end;margin-bottom:-.06em;font-weight:600;opacity:.9}
+.cs .nc{font-size:.55em;font-weight:700;opacity:.8}
+.bar.rs{padding-left:20px}.bar.re{padding-right:20px}
+.rg{position:absolute;top:22%;bottom:22%;width:12px;pointer-events:none}
+.rg.s{left:5px;border-left:3px solid currentColor}
+.rg.e{right:5px;border-right:3px solid currentColor}
+.rg::after{content:"";position:absolute;top:calc(50% - 7px);width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 10px 0 currentColor}
+.rg.s::after{left:5px}.rg.e::after{right:5px}
+.bt{position:absolute;top:5px;left:8px;right:8px;display:flex;align-items:center;gap:5px;font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden;pointer-events:none}
 .endn{font-weight:800;color:var(--accent)}
 .lbl{font-style:italic;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
-.fxb{font-weight:800;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--danger);border-radius:3px;padding:1px 4px}
-.rex{margin-left:auto;font-weight:700;color:var(--ink)}
-.bar.en,.bar.enc{box-shadow:inset 0 2px 0 var(--accent)}
-.bar.en{box-shadow:inset 2px 2px 0 var(--accent)}
-.bar.now{background-color:var(--now);color:var(--now-ink)}
-.bar.now .rep,.bar.now .lbl{color:var(--now-ink)}
-.bar.sel{outline:2px solid var(--accent);outline-offset:-2px}
-.bar.add{display:grid;place-items:center;padding:0;color:var(--muted);font-weight:500;font-size:18px;background:var(--sunk)}
-#addsec{width:100%;height:40px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-weight:600}
-.hint{font-size:12px;color:var(--muted);margin:8px 2px 0}
+.fxb{font-weight:800;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--danger);border-radius:4px;padding:2px 5px}
+.rex{margin-left:auto;font-weight:700}
+.bar.en,.bar.enc{border-top:3px solid var(--accent)}
+.bar.now{background:var(--now);border-color:var(--now);color:var(--now-ink);box-shadow:0 8px 22px -10px var(--now)}
+.bar.now .lbl,.bar.now .sim{color:var(--now-ink);fill:var(--now-ink);stroke:var(--now-ink)}
+.bar.now .tk i{background:var(--now-ink);opacity:.25}
+.bar.now::after{content:"";position:absolute;left:8px;bottom:5px;height:4px;border-radius:2px;background:var(--now-ink);opacity:.55;width:calc((100% - 16px) * (var(--beat,0) + 1) / var(--nb,4));transition:width .1s linear}
+.bar.sel{outline:3px solid var(--accent);outline-offset:1px}
+.bar.add{display:grid;place-items:center;padding:0;color:var(--muted);font-weight:500;font-size:22px;background:transparent;border:2px dashed var(--line)}
+#addsec{width:100%;height:46px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-weight:600}
+.hint{font-size:12px;color:var(--muted);margin:10px 2px 0}
+.sname{background:var(--c);color:var(--on-c);font:700 13px/1 var(--fd);border-radius:6px;padding:6px 9px;min-width:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs.cl .cq{font-size:.78em;margin-top:0}
 </style>
+
 <main id="chart"></main>
 
 <style>
@@ -128,7 +140,7 @@ svg.fl{display:block;width:100%;height:100%}
 .k{height:35px;border:1px solid var(--line);border-radius:7px;background:var(--sunk);font:700 14px/1 var(--fd);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px;display:grid;place-items:center}
 .k svg{width:15px;height:15px;fill:currentColor}
 .k.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.k.slot{height:38px}
+.k.slot{height:40px;font:700 17px/1 var(--fc)}
 .k.slot.on{background:var(--now);color:var(--now-ink);border-color:var(--now)}
 .k.txt{font:600 12.5px/1 var(--fb)}
 .k.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -227,6 +239,41 @@ svg.fl{display:block;width:100%;height:100%}
 .prev{font:700 17px/1.3 var(--fc,var(--fd));background:var(--sunk);border-radius:8px;padding:8px 10px}
 .prev .q{font-size:.74em}
 </style>
+<style>
+/* pantallas anchas (iPad, ordenador) e móbil en horizontal: folla á esquerda e panel á dereita */
+@media (min-width:900px), (orientation:landscape) and (max-height:560px) and (min-width:560px){
+  #app{max-width:1600px;display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto auto auto auto auto minmax(0,1fr);
+    grid-template-areas:"hd hd" "chart pills" "chart form" "chart tp" "chart diag" "chart ed";--side:min(380px,36vw);
+    background:linear-gradient(to right,transparent calc(100% - var(--side)),var(--surface) 0)}
+  #hd{grid-area:hd;border-bottom:1px solid var(--line);padding:10px 20px}
+  #pills{grid-area:pills;display:grid;grid-template-columns:1fr 1fr;padding:14px 16px 8px}
+  #form{grid-area:form;flex-wrap:wrap;row-gap:6px;overflow:visible;padding:4px 16px 12px}
+  #chart{grid-area:chart;grid-row:2 / -1;padding:16px 22px 24px;border-right:1px solid var(--line)}
+  #tp{grid-area:tp;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);padding:14px 16px}
+  #tp #play{width:64px;height:64px}
+  #nowch{font-size:clamp(40px,4.6vw,72px)}
+  #nextch{font-size:clamp(18px,1.8vw,28px)}
+  #scale{font-size:14px}
+  #diag{grid-area:diag;border-top:0;flex-direction:column;align-items:stretch;gap:14px;padding:14px 16px}
+  .diag.piano .dg.nx{align-self:center;width:72%}
+  .dgc{font-size:13px}.dgc b{font-size:18px}
+  #editor{grid-area:ed;align-self:start;border-top:0;padding:12px 16px}
+  .pill{background:var(--sunk)}
+  #modal{align-items:center}
+  .sheet{border-radius:16px;max-height:86%;max-width:640px}
+}
+@media (orientation:landscape) and (max-height:560px) and (min-width:560px){
+  #app{--side:min(330px,44vw)}
+  #hd{padding:4px 16px}
+  #pills{padding:8px 12px 4px;gap:4px}.pill{padding:3px 8px 4px}.pill b{font-size:14px}
+  #form{padding:2px 12px 6px}
+  #tp{padding:8px 12px}#tp #play{width:50px;height:50px}#nowch{font-size:32px}#nextch{font-size:15px}
+  #chart{padding:10px 14px 16px}
+  .hint{display:none}
+}
+@media (min-width:1200px){#app{--side:400px}}
+</style>
+
 <div id="modal" hidden><div class="backdrop" data-a="closeSheet"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -510,10 +557,10 @@ eu:'<rect width="24" height="16" fill="#d52b1e"/><path d="M0 0l24 16M24 0L0 16" 
 es:'<rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/>'};
 const flag=l=>`<svg class="fl" viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true">${FLAGS[l]}</svg>`;
 const T2={
-gl:{diag:'Diagramas',dg_off:'Non',dg_piano:'Piano',dg_guitar:'Guitarra',diagHint:'Toca aquí para ver os diagramas de piano ou guitarra',endT:'Final',end_auto:'Automático',end_chord:'Acorde final',end_rit:'Ritardando e acorde',end_tag:'Repetir o remate (tag)',end_none:'Sen final',finish:'Rematar',finishing:'Rematando…',loadingSnd:"Cargando sons…",ensemble:"Conxunto",ensNote:"Os conxuntos usan sons gravados de instrumentos reais e descárganse a primeira vez que os usas. O sintetizador non descarga nada.",en_auto:"Automático",en_trio:"Trío de jazz",en_combo:"Combo (guitarra e vibráfono)",en_pop:"Banda pop",en_rock:"Banda rock",en_bossa:"Guitarra brasileira",en_rhodes:"Soul (piano eléctrico)",en_organo:"Trío de órgano",en_bigband:"Big band (metais)",en_orq:"Orquestal",en_coro:"Coro e piano",en_folk:"Folk (acordeón e gaita)",en_sinte:"Sintetizador (sen descargas)",newStyle:"Novo estilo",editStyle:"Editar este estilo",myStyle:"Estilo",myStyleT:"Estilo propio",feel:"Pulso",fe_swing:"Swing",fe_8:"Corcheas",fe_16:"Semicorcheas",fe_3:"Ternario",startFrom:"Partir de",copyFrom:"Copiar",hits:"Golpes",noteLen:"Duración",len_s:"Moi curta",len_m:"Curta",len_l:"Longa",len_xl:"Moi longa",useStyle:"Usar nesta canción",listen:"Escoitar",dr_k:"Bombo",dr_s:"Caixa",dr_h:"Charles",dr_o:"Charles ab.",dr_r:"Ride",dr_m:"Aro",dr_b:"Escobillas",skin:"Aparencia",sk_verde:"Verde",sk_azul:"Azul",sk_papel:"Papel",sk_noite:"Noite",sk_neon:"Neón",sk_contraste:"Alto contraste",cf_clas:"Clásico (I V⁷ V⁶₅ V⁷/V)",fn1:"Tónica",fn2:"Supertónica",fn3:"Mediante",fn4:"Subdominante",fn5:"Dominante",fn6:"Superdominante",fn7:"Sensible",fnSub:"Subtónica",fnSec:"Dominante secundaria",fnSecL:"Sensible secundaria",tabMine:"As miñas",tabModels:"Modelos",all2:"Todos",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop e rock",cat_didac:"Harmonía e didáctica",cat_folk:"Folk e tradicional",cat_latin:"Latino",cat_modal:"Modal e vamps",inMine:"xa nas túas",credits:"Sons: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Patrón',vAuto:'Automático (varía en cada volta)',variety:'Variedade',vy0:'Pouca (sempre igual)',vy1:'Media',vy2:'Moita',vyNote:'Con máis variedade a banda cambia de patrón entre compases e voltas e fai redobres ao final das frases.',trInst:'Instrumento',trL0:'En Do (son real)',trL2:'Si♭ (trompeta, clarinete, saxo tenor)',trL9:'Mi♭ (saxo alto e barítono)',trL7:'Fa (trompa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'A dous (two feel)',v_four:'Walking (a catro)',v_busy:'Walking activo',v_clasica:'Clásica',v_variada:'Variada',v_rock:'Rock en corcheas',v_pop:'Pop',v_half:'Medio tempo',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpexos',v_acordes:'Acordes',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Vals jazz',v_trad:'Tradicional',v_redobre:'Con redobres',v_padv:'Acordes longos',kTon:'Ton',major:'maior',minor:'menor',form:'Estrutura',formhint:'É a orde na que soan as seccións. Cada sección pode aparecer varias veces e repetirse (×2, ×3…).',addToForm:'Engadir á estrutura',resetForm:'Poñer as seccións en orde',emptyForm:'A estrutura está baleira: engade algunha sección.',tabChord:'Acorde',tabBar:'Compás',repeat:'Repetición',ending:'Casilla',fx:'Efecto',fx_none:'Normal',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoble',label:'Etiqueta',lblph:'Solo, Tutti, Rit.…',insBefore:'+ antes',insAfter:'+ despois',asSong:'Como a canción',dyn:'Dinámica',notation:'Notación',nNames:'Nomes das notas',n_en:'Americano (C D E)',n_lat:'Latino (Do Re Mi)',n_de:'Alemán (C D E H)',cifra:'Cifrado',cf_notes:'Notas',cf_roman:'Graos romanos (I IV V)',cf_nash:'Números Nashville (1 4 5)',sym:'Símbolos',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mixto (m7 Δ7 ø7 °7)',sy_txt:'Texto (m7 maj7 m7♭5 dim7)',tap:'Toca no pulso',mix:'Mestura',practice:'Práctica',playback:'Reprodución',notInForm:'fóra da estrutura',barsShort:'comp.',chordphL:'ou escribe: Fa#m7b5/Mi',transpNote:'Ao cambiar de ton transpóñense todos os acordes. Maior/menor só cambia o modo (afecta ás escalas e aos graos).',meterNote:'Cada sección pode ter o seu propio compás: toca o nome da sección.',hint:'Toca un compás para escribir acordes ou poñer repeticións, casillas e etiquetas. Toca o nome dunha sección para cambiala.',secNames:'Intro|A|B|C|Estrofa|Retrouso|Ponte|Solo|Coda|Outro',sample:'Exemplo'},
-es:{diag:'Diagramas',dg_off:'No',dg_piano:'Piano',dg_guitar:'Guitarra',diagHint:'Toca aquí para ver los diagramas de piano o guitarra',endT:'Final',end_auto:'Automático',end_chord:'Acorde final',end_rit:'Ritardando y acorde',end_tag:'Repetir el remate (tag)',end_none:'Sin final',finish:'Terminar',finishing:'Terminando…',loadingSnd:"Cargando sonidos…",ensemble:"Conjunto",ensNote:"Los conjuntos usan sonidos grabados de instrumentos reales y se descargan la primera vez que los usas. El sintetizador no descarga nada.",en_auto:"Automático",en_trio:"Trío de jazz",en_combo:"Combo (guitarra y vibráfono)",en_pop:"Banda pop",en_rock:"Banda rock",en_bossa:"Guitarra brasileña",en_rhodes:"Soul (piano eléctrico)",en_organo:"Trío de órgano",en_bigband:"Big band (metales)",en_orq:"Orquestal",en_coro:"Coro y piano",en_folk:"Folk (acordeón y gaita)",en_sinte:"Sintetizador (sin descargas)",newStyle:"Nuevo estilo",editStyle:"Editar este estilo",myStyle:"Estilo",myStyleT:"Estilo propio",feel:"Pulso",fe_swing:"Swing",fe_8:"Corcheas",fe_16:"Semicorcheas",fe_3:"Ternario",startFrom:"Partir de",copyFrom:"Copiar",hits:"Golpes",noteLen:"Duración",len_s:"Muy corta",len_m:"Corta",len_l:"Larga",len_xl:"Muy larga",useStyle:"Usar en esta canción",listen:"Escuchar",dr_k:"Bombo",dr_s:"Caja",dr_h:"Charles",dr_o:"Charles ab.",dr_r:"Ride",dr_m:"Aro",dr_b:"Escobillas",skin:"Apariencia",sk_verde:"Verde",sk_azul:"Azul",sk_papel:"Papel",sk_noite:"Noche",sk_neon:"Neón",sk_contraste:"Alto contraste",cf_clas:"Clásico (I V⁷ V⁶₅ V⁷/V)",fn1:"Tónica",fn2:"Supertónica",fn3:"Mediante",fn4:"Subdominante",fn5:"Dominante",fn6:"Superdominante",fn7:"Sensible",fnSub:"Subtónica",fnSec:"Dominante secundaria",fnSecL:"Sensible secundaria",tabMine:"Las mías",tabModels:"Modelos",all2:"Todos",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop y rock",cat_didac:"Armonía y didáctica",cat_folk:"Folk y tradicional",cat_latin:"Latino",cat_modal:"Modal y vamps",inMine:"ya en las tuyas",credits:"Sonidos: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Patrón',vAuto:'Automático (varía en cada vuelta)',variety:'Variedad',vy0:'Poca (siempre igual)',vy1:'Media',vy2:'Mucha',vyNote:'Con más variedad la banda cambia de patrón entre compases y vueltas y hace redobles al final de las frases.',trInst:'Instrumento',trL0:'En Do (sonido real)',trL2:'Si♭ (trompeta, clarinete, saxo tenor)',trL9:'Mi♭ (saxo alto y barítono)',trL7:'Fa (trompa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'A dos (two feel)',v_four:'Walking (a cuatro)',v_busy:'Walking activo',v_clasica:'Clásica',v_variada:'Variada',v_rock:'Rock en corcheas',v_pop:'Pop',v_half:'Medio tiempo',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpegios',v_acordes:'Acordes',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Vals jazz',v_trad:'Tradicional',v_redobre:'Con redobles',v_padv:'Acordes largos',kTon:'Tono',major:'mayor',minor:'menor',form:'Estructura',formhint:'Es el orden en el que suenan las secciones. Cada sección puede aparecer varias veces y repetirse (×2, ×3…).',addToForm:'Añadir a la estructura',resetForm:'Poner las secciones en orden',emptyForm:'La estructura está vacía: añade alguna sección.',tabChord:'Acorde',tabBar:'Compás',repeat:'Repetición',ending:'Casilla',fx:'Efecto',fx_none:'Normal',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoble',label:'Etiqueta',lblph:'Solo, Tutti, Rit.…',insBefore:'+ antes',insAfter:'+ después',asSong:'Como la canción',dyn:'Dinámica',notation:'Notación',nNames:'Nombres de las notas',n_en:'Americano (C D E)',n_lat:'Latino (Do Re Mi)',n_de:'Alemán (C D E H)',cifra:'Cifrado',cf_notes:'Notas',cf_roman:'Grados romanos (I IV V)',cf_nash:'Números Nashville (1 4 5)',sym:'Símbolos',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mixto (m7 Δ7 ø7 °7)',sy_txt:'Texto (m7 maj7 m7♭5 dim7)',tap:'Toca al pulso',mix:'Mezcla',practice:'Práctica',playback:'Reproducción',notInForm:'fuera de la estructura',barsShort:'comp.',chordphL:'o escribe: Fa#m7b5/Mi',transpNote:'Al cambiar de tono se transponen todos los acordes. Mayor/menor solo cambia el modo (afecta a las escalas y a los grados).',meterNote:'Cada sección puede tener su propio compás: toca el nombre de la sección.',hint:'Toca un compás para escribir acordes o poner repeticiones, casillas y etiquetas. Toca el nombre de una sección para cambiarla.',secNames:'Intro|A|B|C|Estrofa|Estribillo|Puente|Solo|Coda|Outro',sample:'Ejemplo'},
-ca:{diag:'Diagrames',dg_off:'No',dg_piano:'Piano',dg_guitar:'Guitarra',diagHint:'Toca aquí per veure els diagrames de piano o guitarra',endT:'Final',end_auto:'Automàtic',end_chord:'Acord final',end_rit:'Ritardando i acord',end_tag:'Repetir la cadència (tag)',end_none:'Sense final',finish:'Acabar',finishing:'Acabant…',loadingSnd:"Carregant sons…",ensemble:"Conjunt",ensNote:"Els conjunts fan servir sons enregistrats d'instruments reals i es baixen la primera vegada que els fas servir. El sintetitzador no baixa res.",en_auto:"Automàtic",en_trio:"Trio de jazz",en_combo:"Combo (guitarra i vibràfon)",en_pop:"Banda pop",en_rock:"Banda rock",en_bossa:"Guitarra brasilera",en_rhodes:"Soul (piano elèctric)",en_organo:"Trio d'orgue",en_bigband:"Big band (metalls)",en_orq:"Orquestral",en_coro:"Cor i piano",en_folk:"Folk (acordió i gaita)",en_sinte:"Sintetitzador (sense baixades)",newStyle:"Estil nou",editStyle:"Edita aquest estil",myStyle:"Estil",myStyleT:"Estil propi",feel:"Pols",fe_swing:"Swing",fe_8:"Corxeres",fe_16:"Semicorxeres",fe_3:"Ternari",startFrom:"Partir de",copyFrom:"Copia",hits:"Cops",noteLen:"Durada",len_s:"Molt curta",len_m:"Curta",len_l:"Llarga",len_xl:"Molt llarga",useStyle:"Fes-lo servir en aquesta cançó",listen:"Escolta",dr_k:"Bombo",dr_s:"Caixa",dr_h:"Charles",dr_o:"Charles ob.",dr_r:"Ride",dr_m:"Aro",dr_b:"Escombretes",skin:"Aparença",sk_verde:"Verd",sk_azul:"Blau",sk_papel:"Paper",sk_noite:"Nit",sk_neon:"Neó",sk_contraste:"Alt contrast",cf_clas:"Clàssic (I V⁷ V⁶₅ V⁷/V)",fn1:"Tònica",fn2:"Supertònica",fn3:"Mediant",fn4:"Subdominant",fn5:"Dominant",fn6:"Superdominant",fn7:"Sensible",fnSub:"Subtònica",fnSec:"Dominant secundària",fnSecL:"Sensible secundària",tabMine:"Les meves",tabModels:"Models",all2:"Tots",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop i rock",cat_didac:"Harmonia i didàctica",cat_folk:"Folk i tradicional",cat_latin:"Llatí",cat_modal:"Modal i vamps",inMine:"ja a les teves",credits:"Sons: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Patró',vAuto:'Automàtic (varia a cada volta)',variety:'Varietat',vy0:'Poca (sempre igual)',vy1:'Mitjana',vy2:'Molta',vyNote:'Amb més varietat la banda canvia de patró entre compassos i voltes i fa redoblaments al final de les frases.',trInst:'Instrument',trL0:'En Do (so real)',trL2:'Si♭ (trompeta, clarinet, saxo tenor)',trL9:'Mi♭ (saxo alt i baríton)',trL7:'Fa (trompa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'A dos (two feel)',v_four:'Walking (a quatre)',v_busy:'Walking actiu',v_clasica:'Clàssica',v_variada:'Variada',v_rock:'Rock en corxeres',v_pop:'Pop',v_half:'Mig temps',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpegis',v_acordes:'Acords',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Vals jazz',v_trad:'Tradicional',v_redobre:'Amb redoblaments',v_padv:'Acords llargs',kTon:'To',major:'major',minor:'menor',form:'Estructura',formhint:'És l\'ordre en què sonen les seccions. Cada secció pot aparèixer diverses vegades i repetir-se (×2, ×3…).',addToForm:'Afegeix a l\'estructura',resetForm:'Posa les seccions en ordre',emptyForm:'L\'estructura és buida: afegeix-hi alguna secció.',tabChord:'Acord',tabBar:'Compàs',repeat:'Repetició',ending:'Casella',fx:'Efecte',fx_none:'Normal',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoblament',label:'Etiqueta',lblph:'Solo, Tutti, Rit.…',insBefore:'+ abans',insAfter:'+ després',asSong:'Com la cançó',dyn:'Dinàmica',notation:'Notació',nNames:'Noms de les notes',n_en:'Americà (C D E)',n_lat:'Llatí (Do Re Mi)',n_de:'Alemany (C D E H)',cifra:'Xifrat',cf_notes:'Notes',cf_roman:'Graus romans (I IV V)',cf_nash:'Números Nashville (1 4 5)',sym:'Símbols',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mixt (m7 Δ7 ø7 °7)',sy_txt:'Text (m7 maj7 m7♭5 dim7)',tap:'Toca al pols',mix:'Mescla',practice:'Pràctica',playback:'Reproducció',notInForm:'fora de l\'estructura',barsShort:'comp.',chordphL:'o escriu: Fa#m7b5/Mi',transpNote:'En canviar de to es transporten tots els acords. Major/menor només canvia el mode (afecta les escales i els graus).',meterNote:'Cada secció pot tenir el seu compàs: toca el nom de la secció.',hint:'Toca un compàs per escriure acords o posar repeticions, caselles i etiquetes. Toca el nom d\'una secció per canviar-la.',secNames:'Intro|A|B|C|Estrofa|Tornada|Pont|Solo|Coda|Outro',sample:'Exemple'},
-eu:{diag:'Diagramak',dg_off:'Ez',dg_piano:'Pianoa',dg_guitar:'Gitarra',diagHint:'Ukitu hemen pianoaren edo gitarraren diagramak ikusteko',endT:'Amaiera',end_auto:'Automatikoa',end_chord:'Amaierako akordea',end_rit:'Ritardandoa eta akordea',end_tag:'Amaiera errepikatu (tag)',end_none:'Amaierarik gabe',finish:'Amaitu',finishing:'Amaitzen…',loadingSnd:"Soinuak kargatzen…",ensemble:"Taldea",ensNote:"Taldeek benetako instrumentuen soinu grabatuak erabiltzen dituzte eta lehen aldian deskargatzen dira. Sintetizadoreak ez du ezer deskargatzen.",en_auto:"Automatikoa",en_trio:"Jazz hirukotea",en_combo:"Konboa (gitarra eta bibrafonoa)",en_pop:"Pop taldea",en_rock:"Rock taldea",en_bossa:"Gitarra brasildarra",en_rhodes:"Soul (piano elektrikoa)",en_organo:"Organo hirukotea",en_bigband:"Big band (metalak)",en_orq:"Orkestrala",en_coro:"Abesbatza eta pianoa",en_folk:"Folk (akordeoia eta gaita)",en_sinte:"Sintetizadorea (deskargarik gabe)",newStyle:"Estilo berria",editStyle:"Editatu estilo hau",myStyle:"Estiloa",myStyleT:"Estilo propioa",feel:"Pultsua",fe_swing:"Swing",fe_8:"Kortxeak",fe_16:"Kortxe erdiak",fe_3:"Hirutarra",startFrom:"Abiapuntua",copyFrom:"Kopiatu",hits:"Kolpeak",noteLen:"Iraupena",len_s:"Oso laburra",len_m:"Laburra",len_l:"Luzea",len_xl:"Oso luzea",useStyle:"Erabili abesti honetan",listen:"Entzun",dr_k:"Bonboa",dr_s:"Kaxa",dr_h:"Charlesa",dr_o:"Charles irek.",dr_r:"Ride",dr_m:"Ertza",dr_b:"Eskobilak",skin:"Itxura",sk_verde:"Berdea",sk_azul:"Urdina",sk_papel:"Papera",sk_noite:"Gaua",sk_neon:"Neoia",sk_contraste:"Kontraste handia",cf_clas:"Klasikoa (I V⁷ V⁶₅ V⁷/V)",fn1:"Tonika",fn2:"Supertonika",fn3:"Medianta",fn4:"Subdominantea",fn5:"Dominantea",fn6:"Superdominantea",fn7:"Sentikorra",fnSub:"Subtonika",fnSec:"Bigarren mailako dominantea",fnSecL:"Bigarren mailako sentikorra",tabMine:"Nireak",tabModels:"Ereduak",all2:"Denak",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop eta rock",cat_didac:"Harmonia eta didaktika",cat_folk:"Folk eta tradizionala",cat_latin:"Latinoa",cat_modal:"Modala eta vampak",inMine:"dagoeneko zureetan",credits:"Soinuak: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Eredua',vAuto:'Automatikoa (itzuli bakoitzean aldatzen da)',variety:'Aldakortasuna',vy0:'Gutxi (beti berdin)',vy1:'Ertaina',vy2:'Asko',vyNote:'Aldakortasun handiagoarekin bandak eredua aldatzen du konpas eta itzulien artean eta redobleak egiten ditu esaldien amaieran.',trInst:'Instrumentua',trL0:'Do-n (soinu erreala)',trL2:'Si♭ (tronpeta, klarinetea, saxo tenorra)',trL9:'Mi♭ (saxo altua eta baritonoa)',trL7:'Fa (tronpa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'Bitan (two feel)',v_four:'Walking (lautan)',v_busy:'Walking bizia',v_clasica:'Klasikoa',v_variada:'Aldakorra',v_rock:'Rock kortxeatan',v_pop:'Pop',v_half:'Tempo erdia',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpegioak',v_acordes:'Akordeak',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Jazz balsa',v_trad:'Tradizionala',v_redobre:'Redobleekin',v_padv:'Akorde luzeak',kTon:'Tonua',major:'maiorra',minor:'minorra',form:'Egitura',formhint:'Atalak jotzen diren ordena da. Atal bakoitza hainbat aldiz ager daiteke eta errepika daiteke (×2, ×3…).',addToForm:'Gehitu egiturara',resetForm:'Jarri atalak ordenan',emptyForm:'Egitura hutsik dago: gehitu atalen bat.',tabChord:'Akordea',tabBar:'Konpasa',repeat:'Errepikapena',ending:'Kasila',fx:'Efektua',fx_none:'Normala',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoblea',label:'Etiketa',lblph:'Solo, Tutti, Rit.…',insBefore:'+ aurretik',insAfter:'+ ondoren',asSong:'Abestiaren berdina',dyn:'Dinamika',notation:'Notazioa',nNames:'Noten izenak',n_en:'Amerikarra (C D E)',n_lat:'Latinoa (Do Re Mi)',n_de:'Alemana (C D E H)',cifra:'Zifratua',cf_notes:'Notak',cf_roman:'Gradu erromatarrak (I IV V)',cf_nash:'Nashville zenbakiak (1 4 5)',sym:'Ikurrak',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mistoa (m7 Δ7 ø7 °7)',sy_txt:'Testua (m7 maj7 m7♭5 dim7)',tap:'Ukitu pultsuan',mix:'Nahasketa',practice:'Praktika',playback:'Erreprodukzioa',notInForm:'egituratik kanpo',barsShort:'konp.',chordphL:'edo idatzi: Fa#m7b5/Mi',transpNote:'Tonua aldatzean akorde guztiak transposatzen dira. Maiorra/minorra moduak bakarrik aldatzen du (eskaletan eta graduetan eragiten du).',meterNote:'Atal bakoitzak bere konpasa izan dezake: ukitu atalaren izena.',hint:'Ukitu konpas bat akordeak idazteko edo errepikapenak, kasilak eta etiketak jartzeko. Ukitu atal baten izena aldatzeko.',secNames:'Intro|A|B|C|Ahapaldia|Leloa|Zubia|Bakarra|Koda|Outro',sample:'Adibidea'}};
+gl:{bpl:'Compases por liña',zoom:'Tamaño dos acordes',z_s:'Pequeno',z_m:'Normal',z_l:'Grande',z_xl:'Moi grande',diag:'Diagramas',dg_off:'Non',dg_piano:'Piano',dg_guitar:'Guitarra',diagHint:'Toca aquí para ver os diagramas de piano ou guitarra',endT:'Final',end_auto:'Automático',end_chord:'Acorde final',end_rit:'Ritardando e acorde',end_tag:'Repetir o remate (tag)',end_none:'Sen final',finish:'Rematar',finishing:'Rematando…',loadingSnd:"Cargando sons…",ensemble:"Conxunto",ensNote:"Os conxuntos usan sons gravados de instrumentos reais e descárganse a primeira vez que os usas. O sintetizador non descarga nada.",en_auto:"Automático",en_trio:"Trío de jazz",en_combo:"Combo (guitarra e vibráfono)",en_pop:"Banda pop",en_rock:"Banda rock",en_bossa:"Guitarra brasileira",en_rhodes:"Soul (piano eléctrico)",en_organo:"Trío de órgano",en_bigband:"Big band (metais)",en_orq:"Orquestal",en_coro:"Coro e piano",en_folk:"Folk (acordeón e gaita)",en_sinte:"Sintetizador (sen descargas)",newStyle:"Novo estilo",editStyle:"Editar este estilo",myStyle:"Estilo",myStyleT:"Estilo propio",feel:"Pulso",fe_swing:"Swing",fe_8:"Corcheas",fe_16:"Semicorcheas",fe_3:"Ternario",startFrom:"Partir de",copyFrom:"Copiar",hits:"Golpes",noteLen:"Duración",len_s:"Moi curta",len_m:"Curta",len_l:"Longa",len_xl:"Moi longa",useStyle:"Usar nesta canción",listen:"Escoitar",dr_k:"Bombo",dr_s:"Caixa",dr_h:"Charles",dr_o:"Charles ab.",dr_r:"Ride",dr_m:"Aro",dr_b:"Escobillas",skin:"Aparencia",sk_verde:"Verde",sk_azul:"Azul",sk_papel:"Papel",sk_noite:"Noite",sk_neon:"Neón",sk_contraste:"Alto contraste",cf_clas:"Clásico (I V⁷ V⁶₅ V⁷/V)",fn1:"Tónica",fn2:"Supertónica",fn3:"Mediante",fn4:"Subdominante",fn5:"Dominante",fn6:"Superdominante",fn7:"Sensible",fnSub:"Subtónica",fnSec:"Dominante secundaria",fnSecL:"Sensible secundaria",tabMine:"As miñas",tabModels:"Modelos",all2:"Todos",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop e rock",cat_didac:"Harmonía e didáctica",cat_folk:"Folk e tradicional",cat_latin:"Latino",cat_modal:"Modal e vamps",inMine:"xa nas túas",credits:"Sons: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Patrón',vAuto:'Automático (varía en cada volta)',variety:'Variedade',vy0:'Pouca (sempre igual)',vy1:'Media',vy2:'Moita',vyNote:'Con máis variedade a banda cambia de patrón entre compases e voltas e fai redobres ao final das frases.',trInst:'Instrumento',trL0:'En Do (son real)',trL2:'Si♭ (trompeta, clarinete, saxo tenor)',trL9:'Mi♭ (saxo alto e barítono)',trL7:'Fa (trompa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'A dous (two feel)',v_four:'Walking (a catro)',v_busy:'Walking activo',v_clasica:'Clásica',v_variada:'Variada',v_rock:'Rock en corcheas',v_pop:'Pop',v_half:'Medio tempo',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpexos',v_acordes:'Acordes',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Vals jazz',v_trad:'Tradicional',v_redobre:'Con redobres',v_padv:'Acordes longos',kTon:'Ton',major:'maior',minor:'menor',form:'Estrutura',formhint:'É a orde na que soan as seccións. Cada sección pode aparecer varias veces e repetirse (×2, ×3…).',addToForm:'Engadir á estrutura',resetForm:'Poñer as seccións en orde',emptyForm:'A estrutura está baleira: engade algunha sección.',tabChord:'Acorde',tabBar:'Compás',repeat:'Repetición',ending:'Casilla',fx:'Efecto',fx_none:'Normal',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoble',label:'Etiqueta',lblph:'Solo, Tutti, Rit.…',insBefore:'+ antes',insAfter:'+ despois',asSong:'Como a canción',dyn:'Dinámica',notation:'Notación',nNames:'Nomes das notas',n_en:'Americano (C D E)',n_lat:'Latino (Do Re Mi)',n_de:'Alemán (C D E H)',cifra:'Cifrado',cf_notes:'Notas',cf_roman:'Graos romanos (I IV V)',cf_nash:'Números Nashville (1 4 5)',sym:'Símbolos',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mixto (m7 Δ7 ø7 °7)',sy_txt:'Texto (m7 maj7 m7♭5 dim7)',tap:'Toca no pulso',mix:'Mestura',practice:'Práctica',playback:'Reprodución',notInForm:'fóra da estrutura',barsShort:'comp.',chordphL:'ou escribe: Fa#m7b5/Mi',transpNote:'Ao cambiar de ton transpóñense todos os acordes. Maior/menor só cambia o modo (afecta ás escalas e aos graos).',meterNote:'Cada sección pode ter o seu propio compás: toca o nome da sección.',hint:'Toca un compás para escribir acordes ou poñer repeticións, casillas e etiquetas. Toca o nome dunha sección para cambiala.',secNames:'Intro|A|B|C|Estrofa|Retrouso|Ponte|Solo|Coda|Outro',sample:'Exemplo'},
+es:{bpl:'Compases por línea',zoom:'Tamaño de los acordes',z_s:'Pequeño',z_m:'Normal',z_l:'Grande',z_xl:'Muy grande',diag:'Diagramas',dg_off:'No',dg_piano:'Piano',dg_guitar:'Guitarra',diagHint:'Toca aquí para ver los diagramas de piano o guitarra',endT:'Final',end_auto:'Automático',end_chord:'Acorde final',end_rit:'Ritardando y acorde',end_tag:'Repetir el remate (tag)',end_none:'Sin final',finish:'Terminar',finishing:'Terminando…',loadingSnd:"Cargando sonidos…",ensemble:"Conjunto",ensNote:"Los conjuntos usan sonidos grabados de instrumentos reales y se descargan la primera vez que los usas. El sintetizador no descarga nada.",en_auto:"Automático",en_trio:"Trío de jazz",en_combo:"Combo (guitarra y vibráfono)",en_pop:"Banda pop",en_rock:"Banda rock",en_bossa:"Guitarra brasileña",en_rhodes:"Soul (piano eléctrico)",en_organo:"Trío de órgano",en_bigband:"Big band (metales)",en_orq:"Orquestal",en_coro:"Coro y piano",en_folk:"Folk (acordeón y gaita)",en_sinte:"Sintetizador (sin descargas)",newStyle:"Nuevo estilo",editStyle:"Editar este estilo",myStyle:"Estilo",myStyleT:"Estilo propio",feel:"Pulso",fe_swing:"Swing",fe_8:"Corcheas",fe_16:"Semicorcheas",fe_3:"Ternario",startFrom:"Partir de",copyFrom:"Copiar",hits:"Golpes",noteLen:"Duración",len_s:"Muy corta",len_m:"Corta",len_l:"Larga",len_xl:"Muy larga",useStyle:"Usar en esta canción",listen:"Escuchar",dr_k:"Bombo",dr_s:"Caja",dr_h:"Charles",dr_o:"Charles ab.",dr_r:"Ride",dr_m:"Aro",dr_b:"Escobillas",skin:"Apariencia",sk_verde:"Verde",sk_azul:"Azul",sk_papel:"Papel",sk_noite:"Noche",sk_neon:"Neón",sk_contraste:"Alto contraste",cf_clas:"Clásico (I V⁷ V⁶₅ V⁷/V)",fn1:"Tónica",fn2:"Supertónica",fn3:"Mediante",fn4:"Subdominante",fn5:"Dominante",fn6:"Superdominante",fn7:"Sensible",fnSub:"Subtónica",fnSec:"Dominante secundaria",fnSecL:"Sensible secundaria",tabMine:"Las mías",tabModels:"Modelos",all2:"Todos",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop y rock",cat_didac:"Armonía y didáctica",cat_folk:"Folk y tradicional",cat_latin:"Latino",cat_modal:"Modal y vamps",inMine:"ya en las tuyas",credits:"Sonidos: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Patrón',vAuto:'Automático (varía en cada vuelta)',variety:'Variedad',vy0:'Poca (siempre igual)',vy1:'Media',vy2:'Mucha',vyNote:'Con más variedad la banda cambia de patrón entre compases y vueltas y hace redobles al final de las frases.',trInst:'Instrumento',trL0:'En Do (sonido real)',trL2:'Si♭ (trompeta, clarinete, saxo tenor)',trL9:'Mi♭ (saxo alto y barítono)',trL7:'Fa (trompa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'A dos (two feel)',v_four:'Walking (a cuatro)',v_busy:'Walking activo',v_clasica:'Clásica',v_variada:'Variada',v_rock:'Rock en corcheas',v_pop:'Pop',v_half:'Medio tiempo',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpegios',v_acordes:'Acordes',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Vals jazz',v_trad:'Tradicional',v_redobre:'Con redobles',v_padv:'Acordes largos',kTon:'Tono',major:'mayor',minor:'menor',form:'Estructura',formhint:'Es el orden en el que suenan las secciones. Cada sección puede aparecer varias veces y repetirse (×2, ×3…).',addToForm:'Añadir a la estructura',resetForm:'Poner las secciones en orden',emptyForm:'La estructura está vacía: añade alguna sección.',tabChord:'Acorde',tabBar:'Compás',repeat:'Repetición',ending:'Casilla',fx:'Efecto',fx_none:'Normal',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoble',label:'Etiqueta',lblph:'Solo, Tutti, Rit.…',insBefore:'+ antes',insAfter:'+ después',asSong:'Como la canción',dyn:'Dinámica',notation:'Notación',nNames:'Nombres de las notas',n_en:'Americano (C D E)',n_lat:'Latino (Do Re Mi)',n_de:'Alemán (C D E H)',cifra:'Cifrado',cf_notes:'Notas',cf_roman:'Grados romanos (I IV V)',cf_nash:'Números Nashville (1 4 5)',sym:'Símbolos',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mixto (m7 Δ7 ø7 °7)',sy_txt:'Texto (m7 maj7 m7♭5 dim7)',tap:'Toca al pulso',mix:'Mezcla',practice:'Práctica',playback:'Reproducción',notInForm:'fuera de la estructura',barsShort:'comp.',chordphL:'o escribe: Fa#m7b5/Mi',transpNote:'Al cambiar de tono se transponen todos los acordes. Mayor/menor solo cambia el modo (afecta a las escalas y a los grados).',meterNote:'Cada sección puede tener su propio compás: toca el nombre de la sección.',hint:'Toca un compás para escribir acordes o poner repeticiones, casillas y etiquetas. Toca el nombre de una sección para cambiarla.',secNames:'Intro|A|B|C|Estrofa|Estribillo|Puente|Solo|Coda|Outro',sample:'Ejemplo'},
+ca:{bpl:'Compassos per línia',zoom:'Mida dels acords',z_s:'Petita',z_m:'Normal',z_l:'Gran',z_xl:'Molt gran',diag:'Diagrames',dg_off:'No',dg_piano:'Piano',dg_guitar:'Guitarra',diagHint:'Toca aquí per veure els diagrames de piano o guitarra',endT:'Final',end_auto:'Automàtic',end_chord:'Acord final',end_rit:'Ritardando i acord',end_tag:'Repetir la cadència (tag)',end_none:'Sense final',finish:'Acabar',finishing:'Acabant…',loadingSnd:"Carregant sons…",ensemble:"Conjunt",ensNote:"Els conjunts fan servir sons enregistrats d'instruments reals i es baixen la primera vegada que els fas servir. El sintetitzador no baixa res.",en_auto:"Automàtic",en_trio:"Trio de jazz",en_combo:"Combo (guitarra i vibràfon)",en_pop:"Banda pop",en_rock:"Banda rock",en_bossa:"Guitarra brasilera",en_rhodes:"Soul (piano elèctric)",en_organo:"Trio d'orgue",en_bigband:"Big band (metalls)",en_orq:"Orquestral",en_coro:"Cor i piano",en_folk:"Folk (acordió i gaita)",en_sinte:"Sintetitzador (sense baixades)",newStyle:"Estil nou",editStyle:"Edita aquest estil",myStyle:"Estil",myStyleT:"Estil propi",feel:"Pols",fe_swing:"Swing",fe_8:"Corxeres",fe_16:"Semicorxeres",fe_3:"Ternari",startFrom:"Partir de",copyFrom:"Copia",hits:"Cops",noteLen:"Durada",len_s:"Molt curta",len_m:"Curta",len_l:"Llarga",len_xl:"Molt llarga",useStyle:"Fes-lo servir en aquesta cançó",listen:"Escolta",dr_k:"Bombo",dr_s:"Caixa",dr_h:"Charles",dr_o:"Charles ob.",dr_r:"Ride",dr_m:"Aro",dr_b:"Escombretes",skin:"Aparença",sk_verde:"Verd",sk_azul:"Blau",sk_papel:"Paper",sk_noite:"Nit",sk_neon:"Neó",sk_contraste:"Alt contrast",cf_clas:"Clàssic (I V⁷ V⁶₅ V⁷/V)",fn1:"Tònica",fn2:"Supertònica",fn3:"Mediant",fn4:"Subdominant",fn5:"Dominant",fn6:"Superdominant",fn7:"Sensible",fnSub:"Subtònica",fnSec:"Dominant secundària",fnSecL:"Sensible secundària",tabMine:"Les meves",tabModels:"Models",all2:"Tots",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop i rock",cat_didac:"Harmonia i didàctica",cat_folk:"Folk i tradicional",cat_latin:"Llatí",cat_modal:"Modal i vamps",inMine:"ja a les teves",credits:"Sons: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Patró',vAuto:'Automàtic (varia a cada volta)',variety:'Varietat',vy0:'Poca (sempre igual)',vy1:'Mitjana',vy2:'Molta',vyNote:'Amb més varietat la banda canvia de patró entre compassos i voltes i fa redoblaments al final de les frases.',trInst:'Instrument',trL0:'En Do (so real)',trL2:'Si♭ (trompeta, clarinet, saxo tenor)',trL9:'Mi♭ (saxo alt i baríton)',trL7:'Fa (trompa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'A dos (two feel)',v_four:'Walking (a quatre)',v_busy:'Walking actiu',v_clasica:'Clàssica',v_variada:'Variada',v_rock:'Rock en corxeres',v_pop:'Pop',v_half:'Mig temps',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpegis',v_acordes:'Acords',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Vals jazz',v_trad:'Tradicional',v_redobre:'Amb redoblaments',v_padv:'Acords llargs',kTon:'To',major:'major',minor:'menor',form:'Estructura',formhint:'És l\'ordre en què sonen les seccions. Cada secció pot aparèixer diverses vegades i repetir-se (×2, ×3…).',addToForm:'Afegeix a l\'estructura',resetForm:'Posa les seccions en ordre',emptyForm:'L\'estructura és buida: afegeix-hi alguna secció.',tabChord:'Acord',tabBar:'Compàs',repeat:'Repetició',ending:'Casella',fx:'Efecte',fx_none:'Normal',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoblament',label:'Etiqueta',lblph:'Solo, Tutti, Rit.…',insBefore:'+ abans',insAfter:'+ després',asSong:'Com la cançó',dyn:'Dinàmica',notation:'Notació',nNames:'Noms de les notes',n_en:'Americà (C D E)',n_lat:'Llatí (Do Re Mi)',n_de:'Alemany (C D E H)',cifra:'Xifrat',cf_notes:'Notes',cf_roman:'Graus romans (I IV V)',cf_nash:'Números Nashville (1 4 5)',sym:'Símbols',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mixt (m7 Δ7 ø7 °7)',sy_txt:'Text (m7 maj7 m7♭5 dim7)',tap:'Toca al pols',mix:'Mescla',practice:'Pràctica',playback:'Reproducció',notInForm:'fora de l\'estructura',barsShort:'comp.',chordphL:'o escriu: Fa#m7b5/Mi',transpNote:'En canviar de to es transporten tots els acords. Major/menor només canvia el mode (afecta les escales i els graus).',meterNote:'Cada secció pot tenir el seu compàs: toca el nom de la secció.',hint:'Toca un compàs per escriure acords o posar repeticions, caselles i etiquetes. Toca el nom d\'una secció per canviar-la.',secNames:'Intro|A|B|C|Estrofa|Tornada|Pont|Solo|Coda|Outro',sample:'Exemple'},
+eu:{bpl:'Konpasak lerroko',zoom:'Akordeen tamaina',z_s:'Txikia',z_m:'Normala',z_l:'Handia',z_xl:'Oso handia',diag:'Diagramak',dg_off:'Ez',dg_piano:'Pianoa',dg_guitar:'Gitarra',diagHint:'Ukitu hemen pianoaren edo gitarraren diagramak ikusteko',endT:'Amaiera',end_auto:'Automatikoa',end_chord:'Amaierako akordea',end_rit:'Ritardandoa eta akordea',end_tag:'Amaiera errepikatu (tag)',end_none:'Amaierarik gabe',finish:'Amaitu',finishing:'Amaitzen…',loadingSnd:"Soinuak kargatzen…",ensemble:"Taldea",ensNote:"Taldeek benetako instrumentuen soinu grabatuak erabiltzen dituzte eta lehen aldian deskargatzen dira. Sintetizadoreak ez du ezer deskargatzen.",en_auto:"Automatikoa",en_trio:"Jazz hirukotea",en_combo:"Konboa (gitarra eta bibrafonoa)",en_pop:"Pop taldea",en_rock:"Rock taldea",en_bossa:"Gitarra brasildarra",en_rhodes:"Soul (piano elektrikoa)",en_organo:"Organo hirukotea",en_bigband:"Big band (metalak)",en_orq:"Orkestrala",en_coro:"Abesbatza eta pianoa",en_folk:"Folk (akordeoia eta gaita)",en_sinte:"Sintetizadorea (deskargarik gabe)",newStyle:"Estilo berria",editStyle:"Editatu estilo hau",myStyle:"Estiloa",myStyleT:"Estilo propioa",feel:"Pultsua",fe_swing:"Swing",fe_8:"Kortxeak",fe_16:"Kortxe erdiak",fe_3:"Hirutarra",startFrom:"Abiapuntua",copyFrom:"Kopiatu",hits:"Kolpeak",noteLen:"Iraupena",len_s:"Oso laburra",len_m:"Laburra",len_l:"Luzea",len_xl:"Oso luzea",useStyle:"Erabili abesti honetan",listen:"Entzun",dr_k:"Bonboa",dr_s:"Kaxa",dr_h:"Charlesa",dr_o:"Charles irek.",dr_r:"Ride",dr_m:"Ertza",dr_b:"Eskobilak",skin:"Itxura",sk_verde:"Berdea",sk_azul:"Urdina",sk_papel:"Papera",sk_noite:"Gaua",sk_neon:"Neoia",sk_contraste:"Kontraste handia",cf_clas:"Klasikoa (I V⁷ V⁶₅ V⁷/V)",fn1:"Tonika",fn2:"Supertonika",fn3:"Medianta",fn4:"Subdominantea",fn5:"Dominantea",fn6:"Superdominantea",fn7:"Sentikorra",fnSub:"Subtonika",fnSec:"Bigarren mailako dominantea",fnSecL:"Bigarren mailako sentikorra",tabMine:"Nireak",tabModels:"Ereduak",all2:"Denak",cat_jazz:"Jazz",cat_blues:"Blues",cat_pop:"Pop eta rock",cat_didac:"Harmonia eta didaktika",cat_folk:"Folk eta tradizionala",cat_latin:"Latinoa",cat_modal:"Modala eta vampak",inMine:"dagoeneko zureetan",credits:"Soinuak: FluidR3 GM (Frank Wen), CC BY 3.0.",pattern:'Eredua',vAuto:'Automatikoa (itzuli bakoitzean aldatzen da)',variety:'Aldakortasuna',vy0:'Gutxi (beti berdin)',vy1:'Ertaina',vy2:'Asko',vyNote:'Aldakortasun handiagoarekin bandak eredua aldatzen du konpas eta itzulien artean eta redobleak egiten ditu esaldien amaieran.',trInst:'Instrumentua',trL0:'Do-n (soinu erreala)',trL2:'Si♭ (tronpeta, klarinetea, saxo tenorra)',trL9:'Mi♭ (saxo altua eta baritonoa)',trL7:'Fa (tronpa)',trS2:'Si♭',trS9:'Mi♭',trS7:'Fa',v_two:'Bitan (two feel)',v_four:'Walking (lautan)',v_busy:'Walking bizia',v_clasica:'Klasikoa',v_variada:'Aldakorra',v_rock:'Rock kortxeatan',v_pop:'Pop',v_half:'Tempo erdia',v_grooveA:'Groove A',v_grooveB:'Groove B',v_arp:'Arpegioak',v_acordes:'Akordeak',v_boogie:'Boogie',v_walking:'Walking',v_umpapa:'Um-pa-pa',v_jazzvals:'Jazz balsa',v_trad:'Tradizionala',v_redobre:'Redobleekin',v_padv:'Akorde luzeak',kTon:'Tonua',major:'maiorra',minor:'minorra',form:'Egitura',formhint:'Atalak jotzen diren ordena da. Atal bakoitza hainbat aldiz ager daiteke eta errepika daiteke (×2, ×3…).',addToForm:'Gehitu egiturara',resetForm:'Jarri atalak ordenan',emptyForm:'Egitura hutsik dago: gehitu atalen bat.',tabChord:'Akordea',tabBar:'Konpasa',repeat:'Errepikapena',ending:'Kasila',fx:'Efektua',fx_none:'Normala',fx_stop:'Stop',fx_break:'Break',fx_fill:'Redoblea',label:'Etiketa',lblph:'Solo, Tutti, Rit.…',insBefore:'+ aurretik',insAfter:'+ ondoren',asSong:'Abestiaren berdina',dyn:'Dinamika',notation:'Notazioa',nNames:'Noten izenak',n_en:'Amerikarra (C D E)',n_lat:'Latinoa (Do Re Mi)',n_de:'Alemana (C D E H)',cifra:'Zifratua',cf_notes:'Notak',cf_roman:'Gradu erromatarrak (I IV V)',cf_nash:'Nashville zenbakiak (1 4 5)',sym:'Ikurrak',sy_jazz:'Jazz (−7 Δ7 ø7 °7)',sy_mix:'Mistoa (m7 Δ7 ø7 °7)',sy_txt:'Testua (m7 maj7 m7♭5 dim7)',tap:'Ukitu pultsuan',mix:'Nahasketa',practice:'Praktika',playback:'Erreprodukzioa',notInForm:'egituratik kanpo',barsShort:'konp.',chordphL:'edo idatzi: Fa#m7b5/Mi',transpNote:'Tonua aldatzean akorde guztiak transposatzen dira. Maiorra/minorra moduak bakarrik aldatzen du (eskaletan eta graduetan eragiten du).',meterNote:'Atal bakoitzak bere konpasa izan dezake: ukitu atalaren izena.',hint:'Ukitu konpas bat akordeak idazteko edo errepikapenak, kasilak eta etiketak jartzeko. Ukitu atal baten izena aldatzeko.',secNames:'Intro|A|B|C|Ahapaldia|Leloa|Zubia|Bakarra|Koda|Outro',sample:'Adibidea'}};
 for(const l in T2)Object.assign(T[l],T2[l]);
 
 /* ================= notación ================= */
@@ -563,7 +610,20 @@ function cparts(str,nx){
   let b=''; if(c.bass!=null){const [ba,bn]=deg(c.bass);b=ba+bn;}
   return {r,q,b};
 }
-function chordHTML(s,nx){const c=cparts(s,nx);return `<span class="r">${esc(c.r)}</span><span class="q">${esc(c.q)}${c.b?'/'+esc(c.b):''}</span>`;}
+function chordHTML(s,nx){
+  if(s==='NC') return '<span class="cs"><span class="nc">N.C.</span></span>';
+  const c=cparts(s,nx); let r=c.r, pre='', acc='', m=/^([♭♯]+)(.+)$/.exec(r);
+  if(m){pre=m[1];r=m[2];} m=/^(.+?)([♭♯𝄫𝄪]+)$/.exec(r); if(m){r=m[1];acc=m[2];}
+  return `<span class="cs${DB.set.cifra==='clas'?' cl':''}">${pre?`<span class="ca">${esc(pre)}</span>`:''}<span class="cr">${esc(r)}</span>${acc?`<span class="ca">${esc(acc)}</span>`:''}${c.q?`<span class="cq">${esc(c.q)}</span>`:''}${c.b?`<span class="cb">/${esc(c.b)}</span>`:''}</span>`;
+}
+function chordEm(s){
+  if(s==='NC') return 1.3;
+  const c=cparts(s); let r=c.r, w=0;
+  for(const ch of r){ w+= /[♭♯𝄫𝄪]/.test(ch)?.34 : /[ivIV]/.test(ch)?.36 : /[a-z]/.test(ch)?.46 : .56; }
+  w+=[...(c.q||'')].length*.27+(c.b?([...c.b].length+1)*.3:0)+.18;
+  return w;
+}
+const SIM='<svg class="sim" viewBox="0 0 24 24" aria-label="%"><path d="M18 4 6 20" stroke-width="3" stroke-linecap="round"/><circle cx="7.5" cy="7" r="2.4" stroke="none"/><circle cx="16.5" cy="17" r="2.4" stroke="none"/></svg>';
 function chordTxt(s,nx){const c=cparts(s,nx);return c.r+c.q+(c.b?'/'+c.b:'');}
 function inputChord(str){
   if(!str) return ''; if(str==='NC') return 'NC';
@@ -586,7 +646,7 @@ function secC(name){
 
 /* ================= datos ================= */
 const KEY='vamp.v1';
-const DEFSET=()=>({lang:'gl',vol:{drums:.8,bass:.8,keys:.7},click:false,countIn:true,showScale:true,prTempo:0,prKey:'',notes:'en',cifra:'notes',sym:'mix',variety:1,tr:0,skin:'verde',diag:'off'});
+const DEFSET=()=>({lang:'gl',vol:{drums:.8,bass:.8,keys:.7},click:false,countIn:true,showScale:true,prTempo:0,prKey:'',notes:'en',cifra:'notes',sym:'mix',variety:1,tr:0,skin:'verde'});
 let DB={songs:[],cur:null,pv:3,set:DEFSET()};
 let song=null, E=null, loopSec=null, CLIP=null;
 const uid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1109,10 +1169,11 @@ function showNow(v){
   const el=document.querySelector(`.bar[data-s="${v.s}"][data-b="${v.bi}"]`);
   if(!el||!el.classList.contains('now')){
     document.querySelectorAll('.bar.now').forEach(x=>x.classList.remove('now'));
-    if(el){el.classList.add('now');if(!E)el.scrollIntoView({block:'nearest'});}
+    if(el){el.classList.add('now');if(!E)el.scrollIntoView({block:'nearest',behavior:'smooth'});}
     document.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('on',x.dataset.f!=null&&+x.dataset.f===v.f));
     const fc=document.querySelector('.fchip.on'); if(fc)fc.scrollIntoView({block:'nearest',inline:'nearest'});
   }
+  if(el)el.style.setProperty('--beat',v.b);
   if(v.ch!==NOW.ch||v.nx!==NOW.nx){NOW={ch:v.ch,nx:v.nx};paintNow();}
   const lap=document.getElementById('lap'); if(lap)lap.textContent=t('lap')+' '+(v.pass+1)+(song.loops?'/'+song.loops:'')+' · '+keyLabel(song.key)+' · '+song.tempo;
 }
@@ -1390,7 +1451,7 @@ function pianoSVG(str){
 }
 function diagNotes(str){const c=parseChord(str);if(!c||c.nc)return '';const ns=[...new Set(chordPcs(c.q).map(x=>(c.root+x)%12))];const fl=useFlats(song.key);return (c.bass!=null&&!ns.includes(c.bass)?pcName(c.bass,fl)+' · ':'')+ns.map(p=>pcName(p,fl)).join(' ');}
 function paintDiag(){
-  const el=$('#diag'); if(!el) return; const md=DB.set.diag||'off';
+  const el=$('#diag'); if(!el) return; const md=diagMode();
   el.hidden=md==='off'; if(md==='off') return;
   let a='', b='';
   if(E){const bar=song.sections[E.s]&&song.sections[E.s].bars[E.b];a=bar?(bar[E.i]||bar.find(x=>x)||''):'';}
@@ -1401,6 +1462,8 @@ function paintDiag(){
 }
 
 /* ================= finais ================= */
+const WIDEQ='(min-width:900px), (orientation:landscape) and (max-height:560px) and (min-width:560px)';
+const diagMode=()=>DB.set.diag||(matchMedia(WIDEQ).matches&&!matchMedia('(max-height:560px)').matches?'piano':'off');
 const ENDDEF={swing:'tag',shuffle:'tag',vals:'rit',balada:'rit',pad:'rit',bossa:'rit',pop:'chord',funk:'chord',muineira:'chord'};
 function endType(st){return song.end&&song.end!=='auto'?song.end:(ENDDEF[st]||'chord');}
 function lastIdxForEnd(){
@@ -1469,22 +1532,24 @@ function endRegions(sec){
 function barHTML(sec,si,bar,bi,er,NX){
   const n=bar.length, m=sec.meta[bi]||{}, idx=[]; bar.forEach((c,i)=>{if(c)idx.push(i);});
   let inner=idx.map((i,k)=>`<span class="ch" style="grid-column:${i+1}/${(k+1<idx.length?idx[k+1]:n)+1}">${chordHTML(bar[i],NX&&NX[si+'.'+bi+'.'+i])}</span>`).join('');
-  if(!idx.length) inner='<span class="rep" style="grid-column:1/-1">%</span>';
-  const cls=['bar']; if(idx.length>=3)cls.push('c3');else if(idx.length===2)cls.push('c2');
+  if(!idx.length) inner='<span class="ch" style="grid-column:1/-1">'+SIM+'</span>';
+  let wEm=1.6; idx.forEach((i,k)=>{const span=((k+1<idx.length?idx[k+1]:n)-i)/n;wEm=Math.max(wEm,chordEm(bar[i])/span);});
+  const cls=['bar']; if(idx.length>=4)cls.push('c4');else if(idx.length===3)cls.push('c3');else if(idx.length===2)cls.push('c2');
   if(m.rs)cls.push('rs'); if(m.re)cls.push('re'); if(er)cls.push(er); if(E&&E.s===si&&E.b===bi)cls.push('sel');
   const top=(m.end?`<span class="endn">${m.end}.</span>`:'')+(m.fx?`<span class="fxb">${esc(t('fx_'+m.fx))}</span>`:'')+(m.lbl?`<span class="lbl">${esc(m.lbl)}</span>`:'')+(m.re&&m.re!==2?`<span class="rex">×${m.re}</span>`:'');
-  return `<button class="${cls.join(' ')}" data-a="bar" data-s="${si}" data-b="${bi}">${top?`<span class="bt">${top}</span>`:''}${m.rs?'<i class="rg s"></i>':''}${m.re?'<i class="rg e"></i>':''}<span class="chs" style="--n:${n}">${inner}</span></button>`;
+  return `<button class="${cls.join(' ')}" data-a="bar" data-s="${si}" data-b="${bi}" style="--nb:${n};--w:${wEm.toFixed(2)}">${top?`<span class="bt">${top}</span>`:''}${m.rs?'<i class="rg s"></i>':''}${m.re?'<i class="rg e"></i>':''}<span class="chs" style="--n:${n}">${inner}</span><span class="tk" style="--n:${n}">${'<i></i>'.repeat(n)}</span></button>`;
 }
 function nextMap(){
   const pos=[]; song.sections.forEach((sec,si)=>sec.bars.forEach((b,bi)=>b.forEach((c,i)=>{if(c)pos.push([si+'.'+bi+'.'+i,c]);})));
   const NX={}; pos.forEach(([k,c],j)=>{for(let x=1;x<=pos.length;x++){const o=pos[(j+x)%pos.length];if(o[1]!==c){NX[k]=o[1];break;}}}); return NX;
 }
 function renderChart(){
+  const ch=$('#chart'); ch.style.setProperty('--bpl',DB.set.bpl||4); ch.style.setProperty('--zf',{s:.82,m:1,l:1.22,xl:1.45}[DB.set.zoom||'m']);
   let h=''; const NX=DB.set.cifra==='clas'?nextMap():null;
   song.sections.forEach((sec,si)=>{
     const ms=sec.meter||song.meter, [ta,tb]=ms.split('/'), st=sec.style&&STY[sec.style]?sec.style:'', er=endRegions(sec), inForm=song.form.some(f=>f.id===sec.id);
     h+=`<section class="sec${loopSec===si?' looping':''}" style="--c:var(--c${secC(sec.name)})"><div class="sech">
-      <button class="sname" data-a="secMenu" data-s="${si}">${esc(sec.name||'·')}</button>
+      <button class="mark" data-a="secMenu" data-s="${si}">${esc(sec.name||'·')}</button>
       <span class="ts" title="${esc(t('meter')+' '+ms)}"><b>${esc(ta)}</b><b>${esc(tb)}</b></span>
       ${st?`<span class="stag">${esc(styleName(st))}</span>`:''}${sec.ens?`<span class="stag">${esc(t('en_'+sec.ens))}</span>`:''}${sec.var!=null&&styleOf(st||song.style).vars[sec.var]?`<span class="stag">${esc(t('v_'+styleOf(st||song.style).vars[sec.var].id))}</span>`:''}${sec.dyn&&sec.dyn!=='mf'?`<span class="stag dyn">${esc(sec.dyn)}</span>`:''}${inForm?'':`<span class="stag warn">${esc(t('notInForm'))}</span>`}
       <span class="sp"></span>
@@ -1606,6 +1671,8 @@ function sheetSettings(){
   openSheet(`<h2>${t('settings')}${closeBtn()}</h2>
   <h3>${t('skin')}</h3>
   <div class="skins">${Object.keys(SKINS).map(s=>`<button class="skin${(DB.set.skin||'verde')===s?' on':''}" data-a="skinPick" data-v="${s}"><i style="background:linear-gradient(135deg,${SKINS[s][0]} 50%,${SKINS[s][1]} 50%)"></i>${esc(t('sk_'+s))}</button>`).join('')}</div>
+  <div class="g2"><label class="fld"><span>${t('bpl')}</span><select id="s-bpl" data-c="bplSel">${[2,3,4,6,8].map(x=>opt(x,String(x),(DB.set.bpl||4)===x)).join('')}</select></label>
+  <label class="fld"><span>${t('zoom')}</span><select id="s-zoom" data-c="zoomSel">${['s','m','l','xl'].map(x=>opt(x,t('z_'+x),(DB.set.zoom||'m')===x)).join('')}</select></label></div>
   <h3>${t('notation')}</h3>
   <label class="srow"><span>${t('nNames')}</span>${sel('s-notes','notes',[['en',t('n_en')],['lat',t('n_lat')],['de',t('n_de')]],DB.set.notes)}</label>
   <label class="srow"><span>${t('cifra')}</span>${sel('s-cifra','cifra',[['notes',t('cf_notes')],['roman',t('cf_roman')],['clas',t('cf_clas')],['nash',t('cf_nash')]],DB.set.cifra)}</label>
@@ -1615,7 +1682,7 @@ function sheetSettings(){
   <h3>${t('playback')}</h3>
   <label class="srow"><span>${t('loops')}</span><select id="s-loops" data-c="loops">${[0,1,2,3,4,6,8,12].map(x=>opt(x,x?String(x):'∞ '+t('inf'),x===(song.loops||0))).join('')}</select></label>
   <label class="srow"><span>${t('endT')}</span><select id="s-end" data-c="endSel">${['auto','chord','rit','tag','none'].map(x=>opt(x,x==='auto'?t('end_auto')+' · '+t('end_'+(ENDDEF[song.style]||'chord')):t('end_'+x),(song.end||'auto')===x)).join('')}</select></label>
-  <label class="srow"><span>${t('diag')}</span><select id="s-diag" data-c="diagSel">${['off','piano','guitar'].map(x=>opt(x,t('dg_'+x),(DB.set.diag||'off')===x)).join('')}</select></label>
+  <label class="srow"><span>${t('diag')}</span><select id="s-diag" data-c="diagSel">${['off','piano','guitar'].map(x=>opt(x,t('dg_'+x),diagMode()===x)).join('')}</select></label>
   <label class="chk"><input type="checkbox" id="s-count" data-c="countIn"${DB.set.countIn?' checked':''}>${t('countin')}</label>
   <label class="chk"><input type="checkbox" id="s-click" data-c="click"${DB.set.click?' checked':''}>${t('click')}</label>
   <label class="chk"><input type="checkbox" id="s-scale" data-c="showScale"${DB.set.showScale?' checked':''}>${t('showScale')}</label>
@@ -1732,7 +1799,7 @@ const ACT={
   meterPick(a){setMeter(a.dataset.v);sheetMeter();},
   stylePick(a){song.sections.forEach(s=>{if(!s.style)delete s.var;});song.style=a.dataset.v;song.sound=STY[song.style].sound;P.pat=null;P.sc=null;changed();renderPills();renderChart();sheetStyle();},
   soundPick(a){song.sound=a.dataset.v;changed();sheetStyle();},
-  cycleDiag(){const o=['off','piano','guitar'];DB.set.diag=o[(o.indexOf(DB.set.diag||'off')+1)%3];persist();paintDiag();},
+  cycleDiag(){const o=['off','piano','guitar'];DB.set.diag=o[(o.indexOf(diagMode())+1)%3];persist();paintDiag();},
   finish(a){if(!P.playing)return;P.finishReq=true;a.textContent=t('finishing');},
   ensPick(a){if(a.dataset.v)song.ens=a.dataset.v;else delete song.ens;changed();loadAllNeeded();sheetStyle();},
   skinPick(a){DB.set.skin=a.dataset.v;persist();renderHead();sheetSettings();},
@@ -1816,6 +1883,8 @@ const CH={
   styCd(e){const d=DB.styles.find(x=>x.id===SED);if(!d)return;d.cd=+e.value;styChanged(d);},
   styBs(e){const d=DB.styles.find(x=>x.id===SED);if(!d)return;d.bs=e.value;styChanged(d);},
   styEns(e){const d=DB.styles.find(x=>x.id===SED);if(!d)return;d.ens=e.value;styChanged(d);loadAllNeeded();},
+  bplSel(e){DB.set.bpl=+e.value;persist();renderChart();},
+  zoomSel(e){DB.set.zoom=e.value;persist();renderChart();},
   endSel(e){if(e.value==='auto')delete song.end;else song.end=e.value;changed();},
   diagSel(e){DB.set.diag=e.value;persist();paintDiag();},
   secVar(e){const s=song.sections[+e.dataset.s];if(e.value!=='')s.var=+e.value;else delete s.var;changed();renderChart();},
@@ -1838,6 +1907,7 @@ document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.datase
 document.addEventListener('input',e=>{const c=e.target.dataset&&e.target.dataset.c;if(['title','vol','impFilter','secName','tempoSl','libQ','styName'].includes(c))CH[c](e.target);});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();ACT.play();}if(e.key==='Escape'&&!$('#modal').hidden)closeSheet();});
 load();renderAll();loadAllNeeded();
+try{matchMedia(WIDEQ).addEventListener('change',()=>paintDiag());}catch(e){}
 if(DB.set.code)sync();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DB.set.code)sync();if(!document.hidden&&P.playing)wake(true);});
 
