@@ -1,0 +1,2 @@
+Sons de instrumentos: FluidR3 GM SoundFont (Frank Wen), licenza Creative Commons Recoñecemento 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/
+Convertidos a MP3 por midi-js-soundfonts (Benjamin Gleitzman, MIT). Recortados, normalizados e mesturados a mono para Acordate.
