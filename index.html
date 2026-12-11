@@ -796,13 +796,13 @@ function presets(){return [
   M('didac','A folía','D-','3/4',96,'vals',[['A',1,'Dm | A7 | Dm | C | F | C | Dm | A7'],['B',1,'Dm | A7 | Dm | C | F | C | Dm A7 . | Dm']],null,{ens:'orq'}),
   M('didac','Lamento (baixo descendente)','A-','4/4',72,'balada',[['A',1,'Am | Am/G | F#m7b5 | F | E | E7 | Am | E7']],null,{ens:'orq'}),
   // Folk e tradicional
-  M('folk','Los peces en el río','E-','2/4',92,'marcha',[
-    ['Intro',1,'Em | Dm | Em | Em',{dyn:'p'}],
-    ['Estrofa',1,'Em | Dm | Dm Em | Em | Am | C | Em | Em',{meta:{0:{lbl:'La Virgen…'},4:{lbl:'y tendiendo…'}},
-      mel:'sol\' sol sol sol | fa mi fa mi | fa re si:4 | -:2 | la\' la la la | sol fa sol fa | sol fa mi:4 | -:2'}],
-    ['Estribillo',1,'Em | Em | C | Dm | Dm | Dm Em | C | C Dm | Dm | Em',{dyn:'f',meta:{0:{lbl:'Pero mira…'},4:{lbl:'por ver…'},6:{lbl:'Beben y beben…'},9:{fx:'fill'}},
-      mel:'mi fa sol sol | sol sol sol sol | sol la sol fa | fa sol la sol | fa mi re mi | fa:8 sol mi:4 | sol la sol la | sol fa fa mi | re mi fa sol | mi:4 -:4'}]],
-    [[0,1,1],[1,2],[2,1]],{ens:'folk',loops:3,end:'rit'}),
+  M('folk','Los peces en el río','E-','2/4',100,'marcha',[
+    ['Intro',1,'Em | B7 | B7 | Em',{dyn:'p'}],
+    ['Estrofa',1,'Em | Em | B7 | B7 | B7 | B7 | Em | Em | Em | Em | B7 | B7 | B7 | B7 | Em | Em',{meta:{0:{lbl:'La Virgen…'},4:{lbl:'entre cortina…'},8:{lbl:'sus cabellos…'},12:{lbl:'y el peine…'}},
+      mel:"sol':8 sol sol:4 | sol:8 fa#:8 mi:4 | fa#:8 mi fa# re# | si:2 | la':8 la:8 la:4 | la:8 sol:8 fa#:4 | sol:8 fa# sol fa# | mi:2 | sol:8 sol sol:4 | sol:8 fa#:8 mi:4 | fa#:8 mi fa# re# | si:2 | la':8 la la:4 | la:8 sol fa#:4 | sol:8 fa# sol fa# | mi:4 -:8 mi:16 fa#"}],
+    ['Estribillo',1,'Em | Em | B7 | B7 | B7 | B7 | B7 | Em | Em | Em | B7 | B7 | B7 | B7 | B7 | Em',{dyn:'f',meta:{0:{lbl:'Pero mira…'},2:{lbl:'los peces…'},4:{lbl:'pero mira…'},6:{lbl:'por ver…'},8:{lbl:'Beben y beben…'},12:{lbl:'los peces…'},14:{lbl:'por ver a Dios…'}},
+      mel:"sol:8 sol sol sol | sol:4 sol:8 sol | la sol la sol | fa#:4 fa#:8 fa#:16 sol | la:8 sol la sol | fa#:4 fa#:8 mi | re# mi fa# sol | mi:4 mi:8 -:8 | sol:4 sol:8 sol | sol:4 sol:8 sol | la sol la sol | fa#:4 -:8 sol | la sol la sol | fa#:4 fa#:8 mi | re# mi fa# sol | mi:2"}]],
+    [[0,1,1],[1,1],[2,1]],{ens:'folk',loops:3,end:'rit'}),
   M('folk','Muiñeira en Re','D','6/8',112,'muineira',[['A',2,'D | D | G | A | D | D | G A | D'],['B',2,'A | A | D | D | A | A | G A | D']]),
   M('folk','Muiñeira en Sol','G','6/8',116,'muineira',[['A',2,'G | G | D | D | G | G | D | G'],['B',2,'C | G | D | G | C | G | D | G',{var:1}]]),
   M('folk','Xota en Sol','G','3/4',160,'vals',[['A',2,'G | G | D7 | D7 | D7 | D7 | G | G']],null,{ens:'folk'}),
@@ -843,11 +843,11 @@ function compactSong(s){
 }
 function load(){
   try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.songs)){DB=d;DB.set=Object.assign(DEFSET(),d.set||{});}}catch(e){}
-  if(!DB.songs.length){DB.songs=presets().filter(p=>SEED.includes(p.id));DB.cur=DB.songs[0].id;DB.pv=5;}
+  if(!DB.songs.length){DB.songs=presets().filter(p=>SEED.includes(p.id));DB.cur=DB.songs[0].id;DB.pv=6;}
   DB.songs.forEach(normSong);
   if((DB.pv|0)<3){const have=new Set(DB.songs.map(s=>s.id));presets().forEach(p=>{if(SEED.includes(p.id)&&!have.has(p.id)&&!DB.songs.some(s=>s.title===p.title))DB.songs.push(p);});}
-  if((DB.pv|0)<5){const np=presets().find(p=>p.id==='pre-los-peces-en-el-r-o'),i=DB.songs.findIndex(x=>x.id==='pre-los-peces-en-el-r-o');if(np&&i>=0){normSong(np);np.upd=Date.now();DB.songs[i]=np;}}
-  DB.pv=5; registerUserStyles();
+  if((DB.pv|0)<6){const np=presets().find(p=>p.id==='pre-los-peces-en-el-r-o'),i=DB.songs.findIndex(x=>x.id==='pre-los-peces-en-el-r-o');if(np&&i>=0){normSong(np);np.upd=Date.now();DB.songs[i]=np;}}
+  DB.pv=6; registerUserStyles();
   song=DB.songs.find(s=>s.id===DB.cur)||DB.songs[0]; DB.cur=song.id;
 }
 
