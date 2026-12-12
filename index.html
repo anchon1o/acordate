@@ -179,7 +179,9 @@ svg.fl{display:block;width:100%;height:100%}
 .nr2{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;min-width:0;font-size:12.5px;padding-top:6px;border-top:1px dashed var(--line)}
 #scale{flex:1;min-width:0;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .recb{flex:none;height:22px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:var(--sunk);font-size:11.5px;font-weight:700;color:var(--danger);display:inline-flex;align-items:center;gap:4px}
-.recb.tk{color:var(--ink,inherit)}
+.li.on .mcat{color:inherit;opacity:.75}
+input[type=file]{min-width:0;width:100%}
+.recb.tks{color:var(--ink,inherit)}
 .recb.on{background:var(--danger);color:#fff;border-color:var(--danger);animation:rp 1.2s ease-in-out infinite}
 @keyframes rp{50%{opacity:.6}}
 .take{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;display:grid;gap:8px;background:var(--sunk)}
@@ -196,6 +198,12 @@ svg.fl{display:block;width:100%;height:100%}
 .ib.melb:not(.on){color:var(--muted)}
 .ib.melb:not(.on) svg .sl{display:inline}.ib.melb svg .sl{display:none}
 .bar.hm{padding-bottom:30px}
+.bar.hst{padding-bottom:58px}.bar.hst .tk{display:none}
+.mst{position:absolute;left:3px;right:3px;bottom:7px;height:46px;pointer-events:none;color:var(--ink);--staff:color-mix(in srgb,var(--ink) 38%,transparent)}
+.mst svg{display:block;overflow:visible}
+.mst .acc{font-size:11px;fill:currentColor;font-family:system-ui,sans-serif}
+.mst .oct{font-size:7px;fill:var(--muted);font-style:italic}
+.bar.now .mst{color:var(--now-ink)}
 .mel{position:absolute;left:10px;right:10px;bottom:11px;height:17px;pointer-events:none;color:var(--accent);opacity:.8}
 .mel svg{display:block;width:100%;height:100%;overflow:visible}
 .bar.now .mel{color:var(--now-ink);opacity:.7}
@@ -637,13 +645,13 @@ function scaleFor(str,nextStr,key){
 
 /* ================= i18n ================= */
 const T={
-gl:{same:'Igual',semi:'+½ ton',fourths:'Ciclo de cuartas',random:'Ao chou',prTempo:'Tempo en cada volta',prKey:'Ton en cada volta',showScale:'Amosar a escala suxerida',paste:'Pegar',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Acordeón',sc_ion:'Jónica',sc_dor:'Dórica',sc_fri:'Frixia',sc_lid:'Lidia',sc_mix:'Mixolidia',sc_eol:'Eolia',sc_loc:'Locria',sc_mmel:'Menor melódica',sc_mhar:'Menor harmónica',sc_lidb7:'Lidia ♭7',sc_alt:'Alterada',sc_frixdom:'Frixia dominante',sc_dimst:'Diminuída S-T',sc_dimts:'Diminuída T-S',sc_tons:'Tons enteiros',sync:'Nube',synchint:'Escribe un código persoal (6 caracteres ou máis) para gardar as cancións na nube e telas noutros dispositivos. Quen saiba o código pode velas e cambialas.',codeph:'O teu código',connect:'Conectar',disconnect:'Desconectar',syncok:'Sincronizado',syncing:'Sincronizando…',syncerr:'Sen conexión coa nube. Dentro de Claude non funciona; na web publicada si.',key:'Tonalidade',style:'Estilo',tempo:'Tempo',meter:'Compás',sound:'Son',loops:'Voltas',inf:'Sen fin',countin:'Conta previa',click:'Claqueta',drums:'Batería',bass:'Baixo',keys:'Harmonía',transpose:'Transportar',settings:'Axustes',library:'Cancións',neu:'Nova',dup:'Duplicar',del:'Eliminar',sure:'Seguro?',exp:'Exportar',imp:'Importar',copy:'Copiar',copied:'Copiado',close:'Pechar',apply:'Aplicar',addsec:'+ Engadir sección',name:'Nome',reps:'Repeticións',onlysec:'Tocar só esta sección',up:'Subir',down:'Baixar',delsec:'Eliminar sección',delbar:'− compás',insbar:'+ compás',clear:'Borrar',restore:'Restaurar modelos',imphint:'Pega unha ligazón irealb:// ou o contido exportado, ou escolle un ficheiro (.html de iReal Pro ou .json de Acordate).',imperr:'Non atopei ningunha canción nese texto.',found:'cancións atopadas. Toca unha para abrila.',all:'Importalas todas',search:'Buscar…',untitled:'Sen título',lap:'Volta',bar:'compás',hint:'Toca un compás para escribir os acordes.',txthint:'Acordes en texto: separa os compases con | e os acordes con espazos.',chordph:'ou escribe: F#m7b5/E',local:'As cancións gárdanse neste navegador. Exporta as que queiras conservar.',section:'Sección',
+gl:{same:'Igual',semi:'+½ ton',fourths:'Ciclo de cuartas',random:'Ao chou',prTempo:'Tempo en cada volta',prKey:'Ton en cada volta',showScale:'Amosar a escala suxerida',paste:'Pegar',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Acordeón',sc_ion:'Jónica',sc_dor:'Dórica',sc_fri:'Frixia',sc_lid:'Lidia',sc_mix:'Mixolidia',sc_eol:'Eolia',sc_loc:'Locria',sc_mmel:'Menor melódica',sc_mhar:'Menor harmónica',sc_lidb7:'Lidia ♭7',sc_alt:'Alterada',sc_frixdom:'Frixia dominante',sc_dimst:'Diminuída S-T',sc_dimts:'Diminuída T-S',sc_tons:'Tons enteiros',sync:'Nube',synchint:'Escribe un código persoal (6 caracteres ou máis) para gardar as cancións na nube e telas noutros dispositivos. Quen saiba o código pode velas e cambialas.',codeph:'O teu código',connect:'Conectar',disconnect:'Desconectar',syncok:'Sincronizado',syncing:'Sincronizando…',syncerr:'Sen conexión coa nube. Dentro de Claude non funciona; na web publicada si.',key:'Tonalidade',style:'Estilo',tempo:'Tempo',meter:'Compás',sound:'Son',loops:'Voltas',inf:'Sen fin',countin:'Conta previa',click:'Claqueta',drums:'Batería',bass:'Baixo',keys:'Harmonía',transpose:'Transportar',settings:'Axustes',library:'Cancións',neu:'Nova',dup:'Duplicar',del:'Eliminar',sure:'Seguro?',exp:'Exportar',imp:'Importar',copy:'Copiar',copied:'Copiado',close:'Pechar',apply:'Aplicar',addsec:'+ Engadir sección',name:'Nome',reps:'Repeticións',onlysec:'Tocar só esta sección',up:'Subir',down:'Baixar',delsec:'Eliminar sección',delbar:'− compás',insbar:'+ compás',clear:'Borrar',restore:'Restaurar modelos',imphint:'Pega unha ligazón irealb:// ou o contido exportado, ou escolle un ficheiro (.html de iReal Pro, .json de Acordate ou un MIDI .mid).',imperr:'Non atopei ningunha canción nese texto.',found:'cancións atopadas. Toca unha para abrila.',all:'Importalas todas',search:'Buscar…',untitled:'Sen título',lap:'Volta',bar:'compás',hint:'Toca un compás para escribir os acordes.',txthint:'Acordes en texto: separa os compases con | e os acordes con espazos.',chordph:'ou escribe: F#m7b5/E',local:'As cancións gárdanse neste navegador. Exporta as que queiras conservar.',section:'Sección',
  st_swing:'Swing',st_bossa:'Bossa',st_pop:'Pop / Rock',st_balada:'Balada',st_shuffle:'Shuffle',st_vals:'Um-pa-pa',st_pad:'Só acordes',so_piano:'Piano',so_rhodes:'Rhodes',so_organ:'Órgano',so_guitar:'Guitarra',so_pad:'Pad'},
-es:{same:'Igual',semi:'+½ tono',fourths:'Ciclo de cuartas',random:'Al azar',prTempo:'Tempo cada vuelta',prKey:'Tono cada vuelta',showScale:'Mostrar la escala sugerida',paste:'Pegar',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Acordeón',sc_ion:'Jónica',sc_dor:'Dórica',sc_fri:'Frigia',sc_lid:'Lidia',sc_mix:'Mixolidia',sc_eol:'Eólica',sc_loc:'Locria',sc_mmel:'Menor melódica',sc_mhar:'Menor armónica',sc_lidb7:'Lidia ♭7',sc_alt:'Alterada',sc_frixdom:'Frigia dominante',sc_dimst:'Disminuida S-T',sc_dimts:'Disminuida T-S',sc_tons:'Tonos enteros',sync:'Nube',synchint:'Escribe un código personal (6 caracteres o más) para guardar las canciones en la nube y tenerlas en otros dispositivos. Quien sepa el código puede verlas y cambiarlas.',codeph:'Tu código',connect:'Conectar',disconnect:'Desconectar',syncok:'Sincronizado',syncing:'Sincronizando…',syncerr:'Sin conexión con la nube. Dentro de Claude no funciona; en la web publicada sí.',key:'Tonalidad',style:'Estilo',tempo:'Tempo',meter:'Compás',sound:'Sonido',loops:'Vueltas',inf:'Sin fin',countin:'Cuenta previa',click:'Claqueta',drums:'Batería',bass:'Bajo',keys:'Armonía',transpose:'Transportar',settings:'Ajustes',library:'Canciones',neu:'Nueva',dup:'Duplicar',del:'Eliminar',sure:'¿Seguro?',exp:'Exportar',imp:'Importar',copy:'Copiar',copied:'Copiado',close:'Cerrar',apply:'Aplicar',addsec:'+ Añadir sección',name:'Nombre',reps:'Repeticiones',onlysec:'Tocar solo esta sección',up:'Subir',down:'Bajar',delsec:'Eliminar sección',delbar:'− compás',insbar:'+ compás',clear:'Borrar',restore:'Restaurar modelos',imphint:'Pega un enlace irealb:// o el contenido exportado, o elige un archivo (.html de iReal Pro o .json de Acordate).',imperr:'No encontré ninguna canción en ese texto.',found:'canciones encontradas. Toca una para abrirla.',all:'Importarlas todas',search:'Buscar…',untitled:'Sin título',lap:'Vuelta',bar:'compás',hint:'Toca un compás para escribir los acordes.',txthint:'Acordes en texto: separa los compases con | y los acordes con espacios.',chordph:'o escribe: F#m7b5/E',local:'Las canciones se guardan en este navegador. Exporta las que quieras conservar.',section:'Sección',
+es:{same:'Igual',semi:'+½ tono',fourths:'Ciclo de cuartas',random:'Al azar',prTempo:'Tempo cada vuelta',prKey:'Tono cada vuelta',showScale:'Mostrar la escala sugerida',paste:'Pegar',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Acordeón',sc_ion:'Jónica',sc_dor:'Dórica',sc_fri:'Frigia',sc_lid:'Lidia',sc_mix:'Mixolidia',sc_eol:'Eólica',sc_loc:'Locria',sc_mmel:'Menor melódica',sc_mhar:'Menor armónica',sc_lidb7:'Lidia ♭7',sc_alt:'Alterada',sc_frixdom:'Frigia dominante',sc_dimst:'Disminuida S-T',sc_dimts:'Disminuida T-S',sc_tons:'Tonos enteros',sync:'Nube',synchint:'Escribe un código personal (6 caracteres o más) para guardar las canciones en la nube y tenerlas en otros dispositivos. Quien sepa el código puede verlas y cambiarlas.',codeph:'Tu código',connect:'Conectar',disconnect:'Desconectar',syncok:'Sincronizado',syncing:'Sincronizando…',syncerr:'Sin conexión con la nube. Dentro de Claude no funciona; en la web publicada sí.',key:'Tonalidad',style:'Estilo',tempo:'Tempo',meter:'Compás',sound:'Sonido',loops:'Vueltas',inf:'Sin fin',countin:'Cuenta previa',click:'Claqueta',drums:'Batería',bass:'Bajo',keys:'Armonía',transpose:'Transportar',settings:'Ajustes',library:'Canciones',neu:'Nueva',dup:'Duplicar',del:'Eliminar',sure:'¿Seguro?',exp:'Exportar',imp:'Importar',copy:'Copiar',copied:'Copiado',close:'Cerrar',apply:'Aplicar',addsec:'+ Añadir sección',name:'Nombre',reps:'Repeticiones',onlysec:'Tocar solo esta sección',up:'Subir',down:'Bajar',delsec:'Eliminar sección',delbar:'− compás',insbar:'+ compás',clear:'Borrar',restore:'Restaurar modelos',imphint:'Pega un enlace irealb:// o el contenido exportado, o elige un archivo (.html de iReal Pro, .json de Acordate o un MIDI .mid).',imperr:'No encontré ninguna canción en ese texto.',found:'canciones encontradas. Toca una para abrirla.',all:'Importarlas todas',search:'Buscar…',untitled:'Sin título',lap:'Vuelta',bar:'compás',hint:'Toca un compás para escribir los acordes.',txthint:'Acordes en texto: separa los compases con | y los acordes con espacios.',chordph:'o escribe: F#m7b5/E',local:'Las canciones se guardan en este navegador. Exporta las que quieras conservar.',section:'Sección',
  st_swing:'Swing',st_bossa:'Bossa',st_pop:'Pop / Rock',st_balada:'Balada',st_shuffle:'Shuffle',st_vals:'Um-pa-pa',st_pad:'Solo acordes',so_piano:'Piano',so_rhodes:'Rhodes',so_organ:'Órgano',so_guitar:'Guitarra',so_pad:'Pad'},
-ca:{same:'Igual',semi:'+½ to',fourths:'Cicle de quartes',random:'A l\'atzar',prTempo:'Tempo a cada volta',prKey:'To a cada volta',showScale:'Mostra l\'escala suggerida',paste:'Enganxa',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Acordió',sc_ion:'Jònica',sc_dor:'Dòrica',sc_fri:'Frígia',sc_lid:'Lídia',sc_mix:'Mixolídia',sc_eol:'Eòlia',sc_loc:'Lòcria',sc_mmel:'Menor melòdica',sc_mhar:'Menor harmònica',sc_lidb7:'Lídia ♭7',sc_alt:'Alterada',sc_frixdom:'Frígia dominant',sc_dimst:'Disminuïda S-T',sc_dimts:'Disminuïda T-S',sc_tons:'Tons sencers',sync:'Núvol',synchint:'Escriu un codi personal (6 caràcters o més) per desar les cançons al núvol i tenir-les en altres dispositius. Qui sàpiga el codi les pot veure i canviar.',codeph:'El teu codi',connect:'Connecta',disconnect:'Desconnecta',syncok:'Sincronitzat',syncing:'Sincronitzant…',syncerr:'Sense connexió amb el núvol. Dins de Claude no funciona; al web publicat sí.',key:'Tonalitat',style:'Estil',tempo:'Tempo',meter:'Compàs',sound:'So',loops:'Voltes',inf:'Sense fi',countin:'Compte previ',click:'Claqueta',drums:'Bateria',bass:'Baix',keys:'Harmonia',transpose:'Transportar',settings:'Ajustos',library:'Cançons',neu:'Nova',dup:'Duplica',del:'Elimina',sure:'Segur?',exp:'Exporta',imp:'Importa',copy:'Copia',copied:'Copiat',close:'Tanca',apply:'Aplica',addsec:'+ Afegeix una secció',name:'Nom',reps:'Repeticions',onlysec:'Toca només aquesta secció',up:'Amunt',down:'Avall',delsec:'Elimina la secció',delbar:'− compàs',insbar:'+ compàs',clear:'Esborra',restore:'Restaura els models',imphint:'Enganxa un enllaç irealb:// o el contingut exportat, o tria un fitxer (.html d\'iReal Pro o .json de Acordate).',imperr:'No he trobat cap cançó en aquest text.',found:'cançons trobades. Toca\'n una per obrir-la.',all:'Importa-les totes',search:'Cerca…',untitled:'Sense títol',lap:'Volta',bar:'compàs',hint:'Toca un compàs per escriure els acords.',txthint:'Acords en text: separa els compassos amb | i els acords amb espais.',chordph:'o escriu: F#m7b5/E',local:'Les cançons es desen en aquest navegador. Exporta les que vulguis conservar.',section:'Secció',
+ca:{same:'Igual',semi:'+½ to',fourths:'Cicle de quartes',random:'A l\'atzar',prTempo:'Tempo a cada volta',prKey:'To a cada volta',showScale:'Mostra l\'escala suggerida',paste:'Enganxa',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Acordió',sc_ion:'Jònica',sc_dor:'Dòrica',sc_fri:'Frígia',sc_lid:'Lídia',sc_mix:'Mixolídia',sc_eol:'Eòlia',sc_loc:'Lòcria',sc_mmel:'Menor melòdica',sc_mhar:'Menor harmònica',sc_lidb7:'Lídia ♭7',sc_alt:'Alterada',sc_frixdom:'Frígia dominant',sc_dimst:'Disminuïda S-T',sc_dimts:'Disminuïda T-S',sc_tons:'Tons sencers',sync:'Núvol',synchint:'Escriu un codi personal (6 caràcters o més) per desar les cançons al núvol i tenir-les en altres dispositius. Qui sàpiga el codi les pot veure i canviar.',codeph:'El teu codi',connect:'Connecta',disconnect:'Desconnecta',syncok:'Sincronitzat',syncing:'Sincronitzant…',syncerr:'Sense connexió amb el núvol. Dins de Claude no funciona; al web publicat sí.',key:'Tonalitat',style:'Estil',tempo:'Tempo',meter:'Compàs',sound:'So',loops:'Voltes',inf:'Sense fi',countin:'Compte previ',click:'Claqueta',drums:'Bateria',bass:'Baix',keys:'Harmonia',transpose:'Transportar',settings:'Ajustos',library:'Cançons',neu:'Nova',dup:'Duplica',del:'Elimina',sure:'Segur?',exp:'Exporta',imp:'Importa',copy:'Copia',copied:'Copiat',close:'Tanca',apply:'Aplica',addsec:'+ Afegeix una secció',name:'Nom',reps:'Repeticions',onlysec:'Toca només aquesta secció',up:'Amunt',down:'Avall',delsec:'Elimina la secció',delbar:'− compàs',insbar:'+ compàs',clear:'Esborra',restore:'Restaura els models',imphint:'Enganxa un enllaç irealb:// o el contingut exportat, o tria un fitxer (.html d\'iReal Pro, .json d\'Acordate o un MIDI .mid).',imperr:'No he trobat cap cançó en aquest text.',found:'cançons trobades. Toca\'n una per obrir-la.',all:'Importa-les totes',search:'Cerca…',untitled:'Sense títol',lap:'Volta',bar:'compàs',hint:'Toca un compàs per escriure els acords.',txthint:'Acords en text: separa els compassos amb | i els acords amb espais.',chordph:'o escriu: F#m7b5/E',local:'Les cançons es desen en aquest navegador. Exporta les que vulguis conservar.',section:'Secció',
  st_swing:'Swing',st_bossa:'Bossa',st_pop:'Pop / Rock',st_balada:'Balada',st_shuffle:'Shuffle',st_vals:'Um-pa-pa',st_pad:'Només acords',so_piano:'Piano',so_rhodes:'Rhodes',so_organ:'Orgue',so_guitar:'Guitarra',so_pad:'Pad'},
-eu:{same:'Berdin',semi:'+½ tonu',fourths:'Laugarrenen zikloa',random:'Ausaz',prTempo:'Tempoa itzuliko',prKey:'Tonua itzuliko',showScale:'Erakutsi proposatutako eskala',paste:'Itsatsi',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Akordeoia',sc_ion:'Jonikoa',sc_dor:'Doriarra',sc_fri:'Frigiarra',sc_lid:'Lidiarra',sc_mix:'Mixolidiarra',sc_eol:'Eoliarra',sc_loc:'Lokriarra',sc_mmel:'Minor melodikoa',sc_mhar:'Minor harmonikoa',sc_lidb7:'Lidiarra ♭7',sc_alt:'Alteratua',sc_frixdom:'Frigiar dominantea',sc_dimst:'Gutxitua S-T',sc_dimts:'Gutxitua T-S',sc_tons:'Tonu osoak',sync:'Hodeia',synchint:'Idatzi kode pertsonal bat (6 karaktere edo gehiago) abestiak hodeian gordetzeko eta beste gailuetan izateko. Kodea dakienak ikusi eta alda ditzake.',codeph:'Zure kodea',connect:'Konektatu',disconnect:'Deskonektatu',syncok:'Sinkronizatuta',syncing:'Sinkronizatzen…',syncerr:'Ez dago konexiorik hodeiarekin. Claude barruan ez dabil; argitaratutako webean bai.',key:'Tonalitatea',style:'Estiloa',tempo:'Tempoa',meter:'Konpasa',sound:'Soinua',loops:'Itzuliak',inf:'Amaigabea',countin:'Aurre-kontaketa',click:'Klaketa',drums:'Bateria',bass:'Baxua',keys:'Harmonia',transpose:'Transposatu',settings:'Ezarpenak',library:'Abestiak',neu:'Berria',dup:'Bikoiztu',del:'Ezabatu',sure:'Ziur?',exp:'Esportatu',imp:'Inportatu',copy:'Kopiatu',copied:'Kopiatuta',close:'Itxi',apply:'Aplikatu',addsec:'+ Gehitu atala',name:'Izena',reps:'Errepikapenak',onlysec:'Jo atal hau bakarrik',up:'Gora',down:'Behera',delsec:'Ezabatu atala',delbar:'− konpasa',insbar:'+ konpasa',clear:'Garbitu',restore:'Berrezarri ereduak',imphint:'Itsatsi irealb:// esteka bat edo esportatutako edukia, edo aukeratu fitxategi bat (iReal Pro-ren .html edo Acordate-en .json).',imperr:'Ez dut abestirik aurkitu testu horretan.',found:'abesti aurkitu dira. Ukitu bat irekitzeko.',all:'Inportatu denak',search:'Bilatu…',untitled:'Izenbururik gabe',lap:'Itzulia',bar:'konpasa',hint:'Ukitu konpas bat akordeak idazteko.',txthint:'Akordeak testuan: bereizi konpasak | ikurrarekin eta akordeak zuriuneekin.',chordph:'edo idatzi: F#m7b5/E',local:'Abestiak nabigatzaile honetan gordetzen dira. Esportatu gorde nahi dituzunak.',section:'Atala',
+eu:{same:'Berdin',semi:'+½ tonu',fourths:'Laugarrenen zikloa',random:'Ausaz',prTempo:'Tempoa itzuliko',prKey:'Tonua itzuliko',showScale:'Erakutsi proposatutako eskala',paste:'Itsatsi',st_funk:'Funk',st_muineira:'Muiñeira',so_acordeon:'Akordeoia',sc_ion:'Jonikoa',sc_dor:'Doriarra',sc_fri:'Frigiarra',sc_lid:'Lidiarra',sc_mix:'Mixolidiarra',sc_eol:'Eoliarra',sc_loc:'Lokriarra',sc_mmel:'Minor melodikoa',sc_mhar:'Minor harmonikoa',sc_lidb7:'Lidiarra ♭7',sc_alt:'Alteratua',sc_frixdom:'Frigiar dominantea',sc_dimst:'Gutxitua S-T',sc_dimts:'Gutxitua T-S',sc_tons:'Tonu osoak',sync:'Hodeia',synchint:'Idatzi kode pertsonal bat (6 karaktere edo gehiago) abestiak hodeian gordetzeko eta beste gailuetan izateko. Kodea dakienak ikusi eta alda ditzake.',codeph:'Zure kodea',connect:'Konektatu',disconnect:'Deskonektatu',syncok:'Sinkronizatuta',syncing:'Sinkronizatzen…',syncerr:'Ez dago konexiorik hodeiarekin. Claude barruan ez dabil; argitaratutako webean bai.',key:'Tonalitatea',style:'Estiloa',tempo:'Tempoa',meter:'Konpasa',sound:'Soinua',loops:'Itzuliak',inf:'Amaigabea',countin:'Aurre-kontaketa',click:'Klaketa',drums:'Bateria',bass:'Baxua',keys:'Harmonia',transpose:'Transposatu',settings:'Ezarpenak',library:'Abestiak',neu:'Berria',dup:'Bikoiztu',del:'Ezabatu',sure:'Ziur?',exp:'Esportatu',imp:'Inportatu',copy:'Kopiatu',copied:'Kopiatuta',close:'Itxi',apply:'Aplikatu',addsec:'+ Gehitu atala',name:'Izena',reps:'Errepikapenak',onlysec:'Jo atal hau bakarrik',up:'Gora',down:'Behera',delsec:'Ezabatu atala',delbar:'− konpasa',insbar:'+ konpasa',clear:'Garbitu',restore:'Berrezarri ereduak',imphint:'Itsatsi irealb:// esteka bat edo esportatutako edukia, edo aukeratu fitxategi bat (iReal Pro-ren .html edo Acordate-en .json edo MIDI .mid).',imperr:'Ez dut abestirik aurkitu testu horretan.',found:'abesti aurkitu dira. Ukitu bat irekitzeko.',all:'Inportatu denak',search:'Bilatu…',untitled:'Izenbururik gabe',lap:'Itzulia',bar:'konpasa',hint:'Ukitu konpas bat akordeak idazteko.',txthint:'Akordeak testuan: bereizi konpasak | ikurrarekin eta akordeak zuriuneekin.',chordph:'edo idatzi: F#m7b5/E',local:'Abestiak nabigatzaile honetan gordetzen dira. Esportatu gorde nahi dituzunak.',section:'Atala',
  st_swing:'Swing',st_bossa:'Bossa',st_pop:'Pop / Rock',st_balada:'Balada',st_shuffle:'Shuffle',st_vals:'Um-pa-pa',st_pad:'Akordeak soilik',so_piano:'Pianoa',so_rhodes:'Rhodes',so_organ:'Organoa',so_guitar:'Gitarra',so_pad:'Pad'}
 };
 const t=k=>(T[DB.set.lang]||T.gl)[k]||T.gl[k]||k;
@@ -671,6 +679,12 @@ es:{recAuto:'Automática',rec:'Grabar',recNew:'Nueva grabación',takes:'Tomas',t
 ca:{recAuto:'Automàtica',rec:'Enregistra',recNew:'Nou enregistrament',takes:'Preses',take:'presa',recDl:'Descarrega',recDel:'Esborra',noTakes:'Encara no has enregistrat res.',recHint:'Enregistra el micro juntament amb l\'acompanyament. Millor amb auriculars. Si la teva veu o instrument queda endarrerit o avançat, canvia la compensació i torna a enregistrar. Les preses es desen en aquest dispositiu.',recLat:'Compensació',micErr:'No s\'ha pogut obrir el micro. Revisa els permisos del navegador.',recNo:'Aquest navegador no permet enregistrar.',melMode:'Quan sona la melodia',mm_all:'A totes les voltes',mm_first:'Només a la primera',mm_alt:'Una sí, una no (la toques tu)',yourTurn:'Toca tu'},
 eu:{recAuto:'Automatikoa',rec:'Grabatu',recNew:'Grabazio berria',takes:'Hartualdiak',take:'hartualdia',recDl:'Deskargatu',recDel:'Ezabatu',noTakes:'Oraindik ez duzu ezer grabatu.',recHint:'Mikrofonoa eta laguntza batera grabatzen ditu. Hobe entzungailuekin. Zure ahotsa edo instrumentua atzeratuta edo aurreratuta geratzen bada, aldatu konpentsazioa eta grabatu berriro. Hartualdiak gailu honetan gordetzen dira.',recLat:'Konpentsazioa',micErr:'Ezin izan da mikrofonoa ireki. Begiratu nabigatzailearen baimenak.',recNo:'Nabigatzaile honek ez du grabatzen uzten.',melMode:'Noiz jotzen da melodia',mm_all:'Itzuli guztietan',mm_first:'Lehenengoan bakarrik',mm_alt:'Bat bai, bestea ez (zuk jotzen duzu)',yourTurn:'Zure txanda'}};
 for(const l in T8)Object.assign(T[l],T8[l]);
+const T9={
+gl:{midiErr:'Non se puido ler o MIDI.',midiPick:'Escolle a pista que leva a melodía (os acordes sácanse das outras):',midiAuto:'proposta',midiNotes:'notas',midiChords:'con acordes',midiNoMel:'Sen melodía, só acordes',melView:'Ver a melodía',mv_staff:'Pentagrama',mv_line:'Liña',mv_off:'Non'},
+es:{midiErr:'No se pudo leer el MIDI.',midiPick:'Elige la pista que lleva la melodía (los acordes se sacan de las demás):',midiAuto:'propuesta',midiNotes:'notas',midiChords:'con acordes',midiNoMel:'Sin melodía, solo acordes',melView:'Ver la melodía',mv_staff:'Pentagrama',mv_line:'Línea',mv_off:'No'},
+ca:{midiErr:'No s\'ha pogut llegir el MIDI.',midiPick:'Tria la pista que porta la melodia (els acords es treuen de les altres):',midiAuto:'proposta',midiNotes:'notes',midiChords:'amb acords',midiNoMel:'Sense melodia, només acords',melView:'Veure la melodia',mv_staff:'Pentagrama',mv_line:'Línia',mv_off:'No'},
+eu:{midiErr:'Ezin izan da MIDIa irakurri.',midiPick:'Aukeratu melodia duen pista (akordeak besteetatik ateratzen dira):',midiAuto:'proposamena',midiNotes:'nota',midiChords:'akordeekin',midiNoMel:'Melodiarik gabe, akordeak bakarrik',melView:'Melodia ikusi',mv_staff:'Pentagrama',mv_line:'Lerroa',mv_off:'Ez'}};
+for(const l in T9)Object.assign(T[l],T9[l]);
 
 /* ================= notación ================= */
 const TRO=()=>DB.set.tr|0;
@@ -847,11 +861,141 @@ function normSong(s){
   s.form=s.form.filter(f=>f&&ids.has(f.id)).map(f=>({id:f.id,rep:Math.max(1,Math.min(16,f.rep|0)),...(f.once?{once:1}:{})}));
   return s;
 }
+/* ================= importar MIDI ================= */
+function readMidi(buf){
+  const d=new DataView(buf); let p=0;
+  const str=n=>{let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(d.getUint8(p+i));p+=n;return s;};
+  const u32=()=>{const v=d.getUint32(p);p+=4;return v;}, u16=()=>{const v=d.getUint16(p);p+=2;return v;}, u8=()=>d.getUint8(p++);
+  const vlq=()=>{let v=0,b;do{b=u8();v=(v<<7)|(b&127);}while(b&128);return v;};
+  if(str(4)!=='MThd') throw new Error('midi');
+  const hl=u32(), fmt=u16(), ntr=u16(), div=u16(); p=8+hl;
+  if(div&0x8000) throw new Error('smpte');
+  const tracks=[], meta={tempo:[],ts:[],ks:[]};
+  for(let ti=0;ti<ntr&&p<d.byteLength-8;ti++){
+    const id=str(4), len=u32(), end=p+len;
+    if(id!=='MTrk'){p=end;continue;}
+    let t=0, rs=0; const on={}, notes=[]; let name='', prog=-1, chs=new Set();
+    while(p<end){
+      t+=vlq(); let st=d.getUint8(p);
+      if(st&0x80)p++; else st=rs;
+      if(st===0xFF){const ty=u8(),l=vlq(),s0=p;
+        if(ty===0x51&&l===3)meta.tempo.push([t,(d.getUint8(p)<<16)|(d.getUint8(p+1)<<8)|d.getUint8(p+2)]);
+        else if(ty===0x58&&l>=2)meta.ts.push([t,d.getUint8(p),1<<d.getUint8(p+1)]);
+        else if(ty===0x59&&l>=2)meta.ks.push([t,d.getInt8(p),d.getUint8(p+1)]);
+        else if(ty===0x03&&!name){try{name=new TextDecoder('latin1').decode(new Uint8Array(buf,p,l)).trim();}catch(e){}}
+        p=s0+l; continue;}
+      if(st===0xF0||st===0xF7){const l=vlq();p+=l;continue;}
+      rs=st; const ty=st&0xF0, ch=st&15;
+      if(ty===0x90||ty===0x80){const k=u8(),v=u8();const key=ch*128+k;
+        if(ty===0x90&&v>0){(on[key]=on[key]||[]).push([t,v]);chs.add(ch);}
+        else if(on[key]&&on[key].length){const [t0,v0]=on[key].shift();if(t>t0)notes.push({t:t0,d:t-t0,k,v:v0,ch});}}
+      else if(ty===0xC0){prog=u8();}
+      else if(ty===0xD0){u8();}
+      else{u8();u8();}
+    }
+    p=end;
+    if(notes.length)tracks.push({name:name||('#'+(ti+1)),notes:notes.sort((a,b)=>a.t-b.t||b.k-a.k),drums:chs.has(9)&&chs.size===1,prog,ti});
+  }
+  // en formato 0 todo vai nunha pista: separar por canle
+  if(tracks.length===1&&new Set(tracks[0].notes.map(n=>n.ch)).size>1){
+    const tr=tracks.pop(), by={};
+    tr.notes.forEach(n=>(by[n.ch]=by[n.ch]||[]).push(n));
+    Object.keys(by).forEach(c=>tracks.push({name:tr.name+' · '+(+c+1),notes:by[c],drums:+c===9,prog:-1,ti:+c}));
+  }
+  return {fmt,div,tracks,meta};
+}
+function midiTrackInfo(tr){
+  const ks=tr.notes.map(n=>n.k), avg=ks.reduce((a,b)=>a+b,0)/ks.length;
+  let ov=0; for(let i=1;i<tr.notes.length;i++){if(tr.notes[i].t<tr.notes[i-1].t+tr.notes[i-1].d-2)ov++;}
+  return {avg,lo:Math.min(...ks),hi:Math.max(...ks),n:ks.length,poly:ov/ks.length};
+}
+function midiPickMelody(m){
+  let best=-1,bs=-1e9;
+  m.tracks.forEach((tr,i)=>{if(tr.drums)return;const f=midiTrackInfo(tr);const s=f.avg-60*f.poly-(f.n<8?50:0)+Math.min(10,f.n/20);if(s>bs){bs=s;best=i;}});
+  return best;
+}
+const CHT=[['',[0,4,7]],['m',[0,3,7]],['7',[0,4,7,10]],['m7',[0,3,7,10]],['maj7',[0,4,7,11]],['o',[0,3,6]],['ø',[0,3,6,10]],['sus4',[0,5,7]]];
+function bestChord(w,bassPc,fl){
+  let best=null,bs=-1e9; const tot=w.reduce((a,b)=>a+b,0); if(tot<=0) return '';
+  for(let r=0;r<12;r++) for(const [q,iv] of CHT){
+    let s=0; const set=new Set(iv.map(x=>(x+r)%12));
+    for(let pc=0;pc<12;pc++) s+=set.has(pc)?w[pc]:-w[pc]*.6;
+    s-=iv.length*.04*tot; if(bassPc===r)s+=.25*tot; if(q==='')s+=.02*tot;
+    if(s>bs){bs=s;best=(fl?FLAT:SHARP)[r]+q;}
+  }
+  return best;
+}
+function estKey(w){
+  const MA=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],MI=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+  let best={pc:0,minor:false},bs=-1e9;
+  for(let r=0;r<12;r++)for(const [mi,pr] of [[false,MA],[true,MI]]){let s=0;for(let i=0;i<12;i++)s+=pr[i]*w[(i+r)%12];if(s>bs){bs=s;best={pc:r,minor:mi};}}
+  return best;
+}
+function midiToSong(m,title,melIdx){
+  const div=m.div, ts=m.meta.ts[0]||[0,4,4];
+  let meter=ts[1]+'/'+ts[2]; if(!/^(2\/4|3\/4|4\/4|5\/4|6\/8|7\/8|9\/8|12\/8|3\/8|2\/2|5\/8)$/.test(meter))meter='4/4';
+  if(meter==='2/2')meter='4/4';
+  const mi=meterInfo(meter), n=mi.beats, qpb=melQPB(meter), tpb=div*qpb, barT=tpb*n;
+  const t0=m.meta.tempo.length?m.meta.tempo[0][1]:500000; let tempo=Math.round(60e6/t0/qpb*(mi.tern?1:1)); tempo=Math.max(40,Math.min(300,tempo));
+  const all=m.tracks.filter(x=>!x.drums);
+  const mel=melIdx>=0?m.tracks[melIdx]:null, acc=all.filter(x=>x!==mel);
+  let lastT=0; m.tracks.forEach(tr=>tr.notes.forEach(nn=>lastT=Math.max(lastT,nn.t+nn.d)));
+  // primeira nota: se hai compases baleiros ao principio, saltámolos
+  let first=Infinity; all.forEach(tr=>tr.notes.forEach(nn=>first=Math.min(first,nn.t)));
+  const skip=Math.floor(first/barT)*barT;
+  const nb=Math.max(1,Math.min(400,Math.ceil((lastT-skip)/barT-.02)));
+  // tonalidade
+  const kw=new Array(12).fill(0); all.forEach(tr=>tr.notes.forEach(nn=>kw[nn.k%12]+=nn.d));
+  let key=estKey(kw); const ks=m.meta.ks[0];
+  if(ks){const sf=ks[1],minor=!!ks[2];const pc=((sf*7)%12+12+(minor?9:0))%12;key={pc,minor};}
+  const fl=useFlats(key);
+  // acordes: por compás ou medio compás
+  const src=acc.length?acc:all, halves=(n===4||n===2&&!mi.tern)&&!mi.tern?2:1, segT=barT/halves;
+  const bars=[];
+  for(let b=0;b<nb;b++){
+    const segs=[];
+    for(let h=0;h<halves;h++){
+      const a=skip+b*barT+h*segT, z=a+segT, w=new Array(12).fill(0); let lo=999,lpc=-1;
+      src.forEach(tr=>tr.notes.forEach(nn=>{const o=Math.min(z,nn.t+nn.d)-Math.max(a,nn.t);if(o>0){w[nn.k%12]+=o*(nn.t>=a-2?1.2:1);if(nn.k<lo){lo=nn.k;lpc=nn.k%12;}}}));
+      segs.push(bestChord(w,lpc,fl));
+    }
+    let row=emptyBar(n);
+    if(halves===2&&segs[0]&&segs[1]&&segs[0]!==segs[1]){row[0]=segs[0];row[n/2]=segs[1];}
+    else row[0]=segs[0]||segs[1]||'';
+    bars.push(row);
+  }
+  for(let i=1;i<bars.length;i++){if(!bars[i].some(Boolean)){const prev=bars[i-1].filter(Boolean).pop();if(prev)bars[i][0]=prev;}}
+  // melodía cuantizada a semicorcheas, monofónica (nota máis aguda)
+  let melBars=null;
+  if(mel){
+    const q=tpb/(mi.tern?6:4), byStart={};
+    mel.notes.forEach(nn=>{const s=Math.round((nn.t-skip)/q);if(s<0)return;const e=Math.max(s+1,Math.round((nn.t+nn.d-skip)/q));if(!byStart[s]||byStart[s].k<nn.k)byStart[s]={s,e,k:nn.k};});
+    const ev=Object.values(byStart).sort((a,b)=>a.s-b.s);
+    for(let i=0;i<ev.length-1;i++)if(ev[i].e>ev[i+1].s)ev[i].e=ev[i+1].s;
+    const perBar=barT/q; melBars=Array.from({length:nb},()=>[]);
+    ev.forEach(x=>{const bi=Math.floor(x.s/perBar);if(bi>=nb)return;const st=(x.s-bi*perBar)*q/tpb;let du=(x.e-x.s)*q/tpb;melBars[bi].push([+st.toFixed(4),+du.toFixed(4),x.k]);});
+    const all2=melBars.flat(); if(all2.length){const av=all2.reduce((a,e)=>a+e[2],0)/all2.length;const sh=av>84?-12:av<57?12:0;if(sh)melBars=melBars.map(b=>b.map(e=>[e[0],e[1],e[2]+sh]));}
+  }
+  // seccións de 8 compases
+  const L=nb%8===0||nb>12?8:nb, sections=[], form=[]; let si=0;
+  for(let b=0;b<nb;b+=L){
+    const id='m'+si, s={id,name:String.fromCharCode(65+Math.min(si,25)),bars:bars.slice(b,b+L),meta:[]};
+    if(melBars)s.mel=melBars.slice(b,b+L);
+    sections.push(s); form.push({id,rep:1}); si++;
+  }
+  // seccións iguais: reutilízanse
+  const seen={}, defs=[], form2=[];
+  sections.forEach(sc=>{const k=JSON.stringify([sc.bars,sc.mel||null]);let d=seen[k];if(!d){d=sc;seen[k]=d;d.name=String.fromCharCode(65+Math.min(defs.length,25));defs.push(d);}
+    const last=form2[form2.length-1];if(last&&last.id===d.id)last.rep++;else form2.push({id:d.id,rep:1});});
+  sections.length=0; sections.push(...defs); form.length=0; form.push(...form2);
+  const style=mi.tern?'muineira':meter==='3/4'?'vals':meter==='2/4'?'marcha':'pop';
+  return {title:title||'MIDI',key,meter,tempo,style,sections,form,loops:0};
+}
 function compactSong(s){
   const byKey={}, defs=[], form=[];
   s.form.forEach(f=>{
     const sec=s.sections.find(x=>x.id===f.id); if(!sec) return;
-    const key=sec.name+'|'+JSON.stringify(sec.bars)+'|'+JSON.stringify(sec.meta);
+    const key=sec.name+'|'+JSON.stringify(sec.bars)+'|'+JSON.stringify(sec.meta)+'|'+JSON.stringify(sec.mel||null);
     let d=byKey[key];
     if(!d){d=sec;byKey[key]=d;let nm=d.name;while(defs.some(x=>x.name===nm))nm+='′';d.name=nm;defs.push(d);}
     const last=form[form.length-1]; if(last&&last.id===d.id) last.rep+=f.rep; else form.push({id:d.id,rep:f.rep});
@@ -1746,10 +1890,87 @@ function barHTML(sec,si,bar,bi,er,NX){
   const cls=['bar']; if(idx.length>=4)cls.push('c4');else if(idx.length===3)cls.push('c3');else if(idx.length===2)cls.push('c2');
   if(m.rs)cls.push('rs'); if(m.re)cls.push('re'); if(er)cls.push(er); if(E&&E.s===si&&E.b===bi)cls.push('sel');
   const top=(m.end?`<span class="endn">${m.end}.</span>`:'')+(m.fx?`<span class="fxb">${esc(t('fx_'+m.fx))}</span>`:'')+(m.lbl?`<span class="lbl">${esc(m.lbl)}</span>`:'')+(m.re&&m.re!==2?`<span class="rex">×${m.re}</span>`:'');
-  const mv=melSVG(sec,bi,n); if(mv||(sec.mel&&sec.mel.some(b=>b&&b.length)))cls.push('hm');
+  const mv=melSVG(sec,bi,n); if(mv||(DB.set.melView!=='off'&&sec.mel&&sec.mel.some(b=>b&&b.length)))cls.push((DB.set.melView||'staff')==='staff'?'hst':'hm');
   return `<button class="${cls.join(' ')}" data-a="bar" data-s="${si}" data-b="${bi}" style="--nb:${n};--w:${wEm.toFixed(2)}">${mv}${top?`<span class="bt">${top}</span>`:''}${m.rs?'<i class="rg s"></i>':''}${m.re?'<i class="rg e"></i>':''}<span class="chs" style="--n:${n}">${inner}</span><span class="tk" style="--n:${n}">${'<i></i>'.repeat(n)}</span></button>`;
 }
+/* ================= melodía en pentagrama ================= */
+const LET='CDEFGAB', SHO='FCGDAEB', FLO='BEADGCF';
+const KS_SH={F:38,C:35,G:39,D:36,A:33,E:37,B:34}, KS_FL={B:34,E:37,A:33,D:36,G:32,C:35,F:31};
+function keySig(k){const mp=(k.pc+(k.minor?3:0))%12;let nn=(mp*7)%12;const fl=useFlats(k);if(fl&&nn)return {fl:true,n:12-nn};return {fl:false,n:nn};}
+function spell(m,fl){const nm=(fl?FLAT:SHARP)[((m%12)+12)%12];const L=nm[0],a=nm[1]==='#'?1:nm[1]==='b'?-1:0;let oc=Math.floor(m/12)-1;return {L,a,step:oc*7+LET.indexOf(L)};}
+function restSplit(q){const out=[];for(const v of [4,3,2,1.5,1,.75,.5,.25,.125]){while(q>=v-.001){out.push(v);q-=v;}}return out;}
+function drawStaves(){
+  const els=document.querySelectorAll('#chart .mst'); if(!els.length) return;
+  const ks=keySig(song.key), fl=useFlats(song.key), ksL={};
+  (ks.fl?FLO:SHO).slice(0,ks.n).split('').forEach(L=>ksL[L]=ks.fl?-1:1);
+  let prevTop=null; const secShift={};
+  els.forEach(el=>{
+    const si=+el.dataset.s, bi=+el.dataset.b, sec=song.sections[si]; if(!sec) return;
+    const bar=el.parentElement, top=bar.offsetTop, rowStart=prevTop===null||Math.abs(top-prevTop)>4; prevTop=top;
+    const W0=Math.max(30,el.clientWidth), k=Math.max(1,Math.min(1.7,W0/150)), w=W0/k, H=46, meter=sec.meter||song.meter, n=meterInfo(meter).beats, qpb=melQPB(meter);
+    if(secShift[si]==null){let lo=99,hi=0;(sec.mel||[]).forEach(b=>(b||[]).forEach(e=>{const st=spell(e[2],fl).step;lo=Math.min(lo,st);hi=Math.max(hi,st);}));
+      secShift[si]=hi>42&&lo>32?-7:lo<24&&hi<36?7:0;}
+    const sh=secShift[si], Y=st=>31-(st+sh-30)*2.5;
+    let o=''; const ln=(x1,y1,x2,y2,wd=1,c='currentColor')=>o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${wd}"/>`;
+    for(let i=0;i<5;i++)ln(0,11+i*5,w,11+i*5,.8,'var(--staff)');
+    let left=7;
+    if(rowStart&&ks.n){const pos=ks.fl?KS_FL:KS_SH;(ks.fl?FLO:SHO).slice(0,ks.n).split('').forEach((L,i)=>{o+=`<text x="${left+i*5.2}" y="${Y(pos[L]-sh)+(ks.fl?2.5:4)}" class="acc">${ks.fl?'♭':'♯'}</text>`;});left+=ks.n*5.2+5;}
+    if(sh)o+=`<text x="${w-3}" y="${sh<0?8:H-1}" class="oct" text-anchor="end">${sh<0?'8va':'8vb'}</text>`;
+    const ev=(sec.mel&&sec.mel[bi])||[], right=6;
+    const mem={}, notes=[];
+    // silencios
+    let t=0; const gaps=[];
+    ev.forEach(([s,d])=>{if(s>t+.01)gaps.push([t,s-t]);t=Math.max(t,s+d);});
+    if(t<n-.01)gaps.push([t,n-t]);
+    if(!ev.length){gaps.length=0;o+=`<rect x="${w/2-4}" y="16" width="8" height="2.8" fill="currentColor"/>`;}
+    // espazado semiproporcional
+    const pts=new Set([0,n]); ev.forEach(([s])=>pts.add(+s.toFixed(4)));
+    gaps.forEach(([s,d])=>{let x=s;restSplit(d*qpb).forEach(q=>{pts.add(+x.toFixed(4));x+=q/qpb;});});
+    const tl=[...pts].filter(v=>v<=n).sort((a,b)=>a-b), cw=[0];
+    for(let i=1;i<tl.length;i++)cw.push(cw[i-1]+Math.pow((tl[i]-tl[i-1])*qpb,.55)+.35);
+    const tot=cw[cw.length-1]||1, span=w-left-right-8;
+    const X=s=>{let i=tl.findIndex(v=>v>=s-1e-4);if(i<0)i=tl.length-1;if(i>0&&tl[i]>s+1e-4){const f=(s-tl[i-1])/(tl[i]-tl[i-1]);return left+4+(cw[i-1]+f*(cw[i]-cw[i-1]))/tot*span;}return left+4+cw[i]/tot*span;};
+    gaps.forEach(([s,d])=>{let x=s;restSplit(d*qpb).forEach(q=>{const cx=X(x)+2;
+      if(q>=4)o+=`<rect x="${cx-3}" y="16" width="7" height="2.6" fill="currentColor"/>`;
+      else if(q>=2)o+=`<rect x="${cx-3}" y="18.4" width="7" height="2.6" fill="currentColor"/>`;
+      else if(q>=1)o+=`<path d="M${cx-1} 13 l3 4 -3 4 3 4 c-3 -1 -4 1 -2 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      else{o+=`<circle cx="${cx-1}" cy="19" r="1.5" fill="currentColor"/><path d="M${cx-1} 20 q2 1 3.5 -1 L${cx} 29" fill="none" stroke="currentColor" stroke-width="1.2"/>`;if(q<.5)o+=`<circle cx="${cx-2.4}" cy="23.6" r="1.4" fill="currentColor"/>`;}
+      x+=q/qpb;});});
+    ev.forEach(([s,d,m])=>{
+      const sp=spell(m,fl), st=sp.step, y=Y(st), x=X(s), q=Math.min(d,n-s)*qpb;
+      const eff=mem[st]!=null?mem[st]:(ksL[sp.L]||0);
+      if(sp.a!==eff){o+=`<text x="${x-8.5}" y="${y+(sp.a<0?2.4:3.6)}" class="acc">${sp.a>0?'♯':sp.a<0?'♭':'♮'}</text>`;mem[st]=sp.a;}
+      const yE=L=>31-(L-30)*2.5, ef=st+sh;
+      for(let L=28;L>=ef;L-=2)ln(x-5,yE(L),x+5,yE(L),.9);
+      for(let L=40;L<=ef;L+=2)ln(x-5,yE(L),x+5,yE(L),.9);
+      const open=q>=1.99, dot=[.375,.75,1.5,3].some(v=>Math.abs(q-v)<.02);
+      o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.3" ry="2.4" transform="rotate(-20 ${x.toFixed(1)} ${y.toFixed(1)})" ${open?'fill="none" stroke="currentColor" stroke-width="1.3"':'fill="currentColor"'}/>`;
+      if(dot)o+=`<circle cx="${x+5.5}" cy="${y-((st+sh)%2===0?1.2:0)}" r="1.1" fill="currentColor"/>`;
+      notes.push({x,y,st:st+sh,q,s,beat:Math.floor(s+.001),stem:q<3.99});
+    });
+    // plicas e barras
+    const groups=[]; let g=null;
+    notes.forEach(nt=>{if(nt.q<.99){if(g&&g.beat===nt.beat&&Math.abs(g.end-nt.s)<.01){g.list.push(nt);g.end=nt.s+nt.q/qpb;}else{g={beat:nt.beat,list:[nt],end:nt.s+nt.q/qpb};groups.push(g);}}else g=null;});
+    const inBeam=new Set(); groups.filter(gr=>gr.list.length>1).forEach(gr=>gr.list.forEach(nt=>inBeam.add(nt)));
+    notes.forEach(nt=>{if(!nt.stem||inBeam.has(nt))return;const up=nt.st<34, sx=up?nt.x+3:nt.x-3, sy=up?nt.y-15:nt.y+15;ln(sx,nt.y,sx,sy,1.1);
+      const nf=nt.q<.49?2:nt.q<.99?1:0;for(let k=0;k<nf;k++){const fy=sy+(up?k*4:-k*4);o+=`<path d="M${sx} ${fy} q${up?4:4} ${up?4:-4} 3 ${up?9:-9}" fill="none" stroke="currentColor" stroke-width="1.3"/>`;}});
+    groups.filter(gr=>gr.list.length>1).forEach(gr=>{
+      const L=gr.list, avg=L.reduce((a,b)=>a+b.st,0)/L.length, up=avg<34;
+      const ends=L.map(nt=>({x:up?nt.x+3:nt.x-3,y:nt.y})), ext=up?Math.min(...ends.map(e=>e.y))-14:Math.max(...ends.map(e=>e.y))+14;
+      ends.forEach(e=>ln(e.x,e.y,e.x,ext,1.1));
+      ln(ends[0].x-.5,ext,ends[ends.length-1].x+.5,ext,2.6);
+      for(let i=0;i<L.length-1;i++)if(L[i].q<.49&&L[i+1].q<.49)ln(ends[i].x,ext+(up?4:-4),ends[i+1].x,ext+(up?4:-4),2.4);
+      L.forEach((nt,i)=>{if(nt.q<.49&&!(L[i-1]&&L[i-1].q<.49)&&!(L[i+1]&&L[i+1].q<.49)){const e=ends[i],dx=i===L.length-1?-5:5;ln(e.x,ext+(up?4:-4),e.x+dx,ext+(up?4:-4),2.4);}});
+    });
+    el.style.height=(H*k).toFixed(1)+'px'; bar.style.paddingBottom=(14+H*k).toFixed(1)+'px';
+    el.innerHTML=`<svg viewBox="0 0 ${w.toFixed(1)} ${H}" width="${W0}" height="${(H*k).toFixed(1)}" aria-hidden="true">${o}</svg>`;
+  });
+}
+let staffRO=null;
+function watchStaves(){if(staffRO||!window.ResizeObserver)return;let lw=0;staffRO=new ResizeObserver(()=>{const w=$('#chart').clientWidth;if(w!==lw){lw=w;drawStaves();}});staffRO.observe($('#chart'));}
 function melSVG(sec,bi,n){
+  const vw=DB.set.melView||'staff'; if(vw==='off') return '';
+  if(vw==='staff'){if(!sec.mel||!sec.mel.some(b=>b&&b.length))return '';return `<span class="mst" data-s="${song.sections.indexOf(sec)}" data-b="${bi}"></span>`;}
   const ev=sec.mel&&sec.mel[bi]; if(!ev||!ev.length) return '';
   let lo=127,hi=0; sec.mel.forEach(b=>(b||[]).forEach(e=>{lo=Math.min(lo,e[2]);hi=Math.max(hi,e[2]);}));
   const sp=Math.max(5,hi-lo), W=n*20, y=m=>2+(1-(m-lo)/sp)*13;
@@ -1776,7 +1997,7 @@ function renderChart(){
     h+=`<button class="bar add" data-a="addBar" data-s="${si}" aria-label="${esc(t('insbar'))}">+</button></div></section>`;
   });
   h+=`<button id="addsec" data-a="addSec">${t('addsec')}</button><p class="hint">${t('hint')}</p>`;
-  $('#chart').innerHTML=h;
+  $('#chart').innerHTML=h; drawStaves(); watchStaves();
 }
 function renderTransport(){
   const s0=P.playing?null:buildSeq()[0], n=s0?song.sections[s0[0]].bars[s0[1]].length:meterInfo(song.meter).beats;
@@ -1787,7 +2008,7 @@ function renderTransport(){
   $('#tp').innerHTML=`<button id="play" data-a="play" aria-label="Play / Stop">${P.playing?ICON.stop:ICON.play}</button>
    <div id="now" data-a="cycleDiag" title="${esc(t('diagHint'))}"><div class="nr"><b id="nowch"></b><span id="nextch"></span><span id="dots">${'<i></i>'.repeat(n)}</span></div></div>
    ${hm?`<button class="ib melb${DB.set.melOn!==false?' on':''}" data-a="melToggle" aria-pressed="${DB.set.melOn!==false}" aria-label="${esc(t('melOn'))}" title="${esc(t('melOn'))}">${ICON.mel}</button>`:''}<button class="ib" data-a="openSettings" aria-label="${esc(t('settings'))}" title="${esc(t('settings'))}">${ICON.set}</button><button class="ib" data-a="openLib" aria-label="${esc(t('library'))}" title="${esc(t('library'))}">${ICON.lib}</button>
-   <div class="nr2"><span id="scale"></span>${REC.on?`<button class="recb on" id="recb" data-a="recStop">■ <span>${fmtT((Date.now()-REC.t0)/1000)}</span></button>`:`<button class="recb" id="recb" data-a="rec" title="${esc(t('rec'))}">● <span>${t('rec')}</span></button>${REC.takes.length?`<button class="recb tk" data-a="takes">${t('takes')} ${REC.takes.length}</button>`:''}`}${P.playing?`<button class="fin" data-a="finish">${esc(t(P.finishReq?'finishing':'finish'))}</button>`:''}<span id="lap">${esc(lap)}</span></div>`;
+   <div class="nr2"><span id="scale"></span>${REC.on?`<button class="recb on" id="recb" data-a="recStop">■ <span>${fmtT((Date.now()-REC.t0)/1000)}</span></button>`:`<button class="recb" id="recb" data-a="rec" title="${esc(t('rec'))}">● <span>${t('rec')}</span></button>${REC.takes.length?`<button class="recb tks" data-a="takes">${t('takes')} ${REC.takes.length}</button>`:''}`}${P.playing?`<button class="fin" data-a="finish">${esc(t(P.finishReq?'finishing':'finish'))}</button>`:''}<span id="lap">${esc(lap)}</span></div>`;
   if(!P.playing)NOW=restingNow();
   paintNow();
 }
@@ -1917,6 +2138,7 @@ function sheetSettings(){
   ${sl('drums')}${sl('bass')}${sl('keys')}
   <label class="sl"><span>${t('mel')}</span><input type="range" min="0" max="1" step="0.05" id="v-mel" data-c="vol" data-k="mel" value="${melVol()}"></label>
   <label class="srow"><span>${t('melInst')}</span>${sel('s-melinst','melInst',['flauta','piano','vibes','accordion','choir','nylon','strings'].map(x=>[x,t('mi_'+x)]),DB.set.melInst||'flauta')}</label>
+  <label class="srow"><span>${t('melView')}</span>${sel('s-melview','melView',[['staff',t('mv_staff')],['line',t('mv_line')],['off',t('mv_off')]],DB.set.melView||'staff')}</label>
   <label class="srow"><span>${t('melMode')}</span>${sel('s-melmode','melMode',[['all',t('mm_all')],['first',t('mm_first')],['alt',t('mm_alt')]],DB.set.melMode||'all')}</label>
   <label class="chk"><input type="checkbox" id="s-melon" data-c="melOn"${DB.set.melOn!==false?' checked':''}>${t('melOn')}</label>`);
 }
@@ -1930,7 +2152,7 @@ function sheetLib(mode){
   SHEET='lib'; let body='';
   if(mode==='exp') body=`<textarea id="exp-txt" readonly aria-label="${t('exp')}">${esc(JSON.stringify(song))}</textarea><button class="btn pri" data-a="copyExp">${t('copy')}</button>`;
   else if(mode==='imp') body=`<p class="note">${t('imphint')}</p><textarea id="imp-txt" spellcheck="false" aria-label="${t('imp')}"></textarea>
-     <div class="g2"><input type="file" id="imp-file" data-c="impFile" accept=".html,.htm,.json,.txt,text/html,application/json" aria-label="${t('imp')}"><button class="btn pri" data-a="doImport">${t('imp')}</button></div><div id="imp-res"></div>`;
+     <div class="g2"><input type="file" id="imp-file" data-c="impFile" accept=".html,.htm,.json,.txt,.mid,.midi,text/html,application/json,audio/midi,audio/x-midi" aria-label="${t('imp')}"><button class="btn pri" data-a="doImport">${t('imp')}</button></div><div id="imp-res"></div>`;
   const tabs=`<div class="tabs2"><button class="btn${LIBTAB==='mine'?' pri':''}" data-a="libTab" data-v="mine">${t('tabMine')} · ${DB.songs.length}</button><button class="btn${LIBTAB==='models'?' pri':''}" data-a="libTab" data-v="models">${t('tabModels')} · ${presets().length}</button></div>`;
   if(LIBTAB==='models'){
     openSheet(`<h2>${t('library')}${closeBtn()}</h2>${tabs}
@@ -1959,7 +2181,7 @@ function addSong(s,open,imp){
   if(!ns.sound||!SOUNDS.includes(ns.sound))ns.sound=STY[ns.style].sound;
   const n=meterInfo(ns.meter).beats;
   ns.sections=(ns.sections||[]).map(x=>{const nn=x.meter?meterInfo(x.meter).beats:n;const o={id:x.id||sid(),name:String(x.name||'A'),bars:(x.bars||[]).map(b=>Array.isArray(b)?resizeBar(b.map(c=>normChord(String(c||''))),nn):emptyBar(nn)),meta:Array.isArray(x.meta)?x.meta:[]};
-    if(x.rep)o.rep=x.rep; if(x.style&&STY[x.style])o.style=x.style; if(x.dyn)o.dyn=x.dyn; if(x.meter)o.meter=x.meter; return o;});
+    if(x.rep)o.rep=x.rep; if(Array.isArray(x.mel))o.mel=x.mel; if(x.style&&STY[x.style])o.style=x.style; if(x.dyn)o.dyn=x.dyn; if(x.meter)o.meter=x.meter; return o;});
   if(!ns.sections.length){const id=sid();ns.sections=[{id,name:'A',bars:[emptyBar(n),emptyBar(n),emptyBar(n),emptyBar(n)],meta:[]}];ns.form=[{id,rep:1}];}
   normSong(ns); if(imp)compactSong(ns);
   ns.upd=Date.now(); DB.songs.unshift(ns); if(open)openSong(ns.id); persist(); if(DB.set.code){clearTimeout(syncT);syncT=setTimeout(sync,1500);}
@@ -1975,6 +2197,17 @@ function doImport(text){
   impList=list;
   res.innerHTML=`<p class="note">${list.length} ${t('found')}</p><input type="text" id="imp-q" data-c="impFilter" placeholder="${t('search')}" aria-label="${t('search')}" style="width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);padding:0 8px;margin-bottom:6px"><div class="list" id="imp-list"></div><button class="btn" style="margin-top:6px;width:100%" data-a="impAll">${t('all')}</button>`;
   renderImpList('');
+}
+let MIDI=null;
+function midiImport(buf,name){
+  const res=$('#imp-res');
+  try{MIDI={m:readMidi(buf),name};}catch(e){res.innerHTML=`<p class="note" style="color:var(--danger)">${t('midiErr')}</p>`;return;}
+  const m=MIDI.m, auto=midiPickMelody(m);
+  if(!m.tracks.length){res.innerHTML=`<p class="note" style="color:var(--danger)">${t('midiErr')}</p>`;return;}
+  const nm=k=>melNoteName(k,false,DB.set.notes==='lat'?'lat':'en')+(Math.floor(k/12)-1);
+  res.innerHTML=`<p class="note">${esc(t('midiPick'))}</p><div class="list">${m.tracks.map((tr,i)=>{if(tr.drums)return '';const f=midiTrackInfo(tr);
+    return `<button class="li${i===auto?' on':''}" data-a="midiGo" data-i="${i}"><span>${esc(tr.name)}${i===auto?` <small class="mcat">· ${esc(t('midiAuto'))}</small>`:''}</span><small>${f.n} ${esc(t('midiNotes'))} · ${nm(f.lo)}–${nm(f.hi)}${f.poly>.25?' · '+esc(t('midiChords')):''}</small></button>`;}).join('')}
+    <button class="li" data-a="midiGo" data-i="-1"><span>${esc(t('midiNoMel'))}</span><small></small></button></div>`;
 }
 function renderImpList(q){
   q=q.toLowerCase(); const el=$('#imp-list'); if(!el)return;
@@ -2019,6 +2252,7 @@ const ACT={
   rec(){closeSheet();recStart();},
   recStop(){stop();},
   takes(){sheetTakes();},
+  midiGo(a){if(!MIDI)return;const sg=midiToSong(MIDI.m,MIDI.name,+a.dataset.i);addSong(sg,true,false);closeSheet();MIDI=null;},
   takeDel(a){const id=a.dataset.id;REC.takes=REC.takes.filter(x=>x.id!==id);if(TAKEURL[id]){URL.revokeObjectURL(TAKEURL[id]);delete TAKEURL[id];}idbDel(id);sheetTakes();renderTransport();},
   lang(){$('#flags').hidden=!$('#flags').hidden;},
   setlang(a){DB.set.lang=a.dataset.l;$('#flags').hidden=true;persist();renderAll();},
@@ -2126,6 +2360,7 @@ const CH={
   melOn(e){DB.set.melOn=e.checked;persist();renderTransport();loadAllNeeded();},
   melInst(e){DB.set.melInst=e.value;persist();loadAllNeeded();},
   melMode(e){DB.set.melMode=e.value;persist();},
+  melView(e){DB.set.melView=e.value;persist();renderChart();},
   recLat(e){DB.set.recLat=e.value;persist();},
   vol(e){DB.set.vol[e.dataset.k]=+e.value;if(bus[e.dataset.k])bus[e.dataset.k].gain.value=+e.value*(P.playing?P.dyn||1:1);persist();},
   secName(e){song.sections[+e.dataset.s].name=e.value;changed();renderForm();renderChart();renderTransport();},
@@ -2135,7 +2370,8 @@ const CH={
   secLoop(e){loopSec=e.checked?+e.dataset.s:null;structChanged();renderChart();renderTransport();},
   chordText(e){const v=normChord(e.value,DB.set.notes);if(v||!e.value.trim())edSet(Cn(v));},
   lblText(e){setMeta({lbl:e.value.trim()});},
-  impFile(e){const f=e.files&&e.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#imp-txt').value=String(r.result).slice(0,200000);doImport(String(r.result));};r.readAsText(f);},
+  impFile(e){const f=e.files&&e.files[0];if(!f)return;
+    if(/\.midi?$/i.test(f.name)||/midi/.test(f.type)){const r=new FileReader();r.onload=()=>midiImport(r.result,f.name.replace(/\.midi?$/i,''));r.readAsArrayBuffer(f);return;}const r=new FileReader();r.onload=()=>{$('#imp-txt').value=String(r.result).slice(0,200000);doImport(String(r.result));};r.readAsText(f);},
   impFilter(e){renderImpList(e.value);}
 };
 document.addEventListener('click',e=>{
