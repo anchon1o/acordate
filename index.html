@@ -201,6 +201,9 @@ input[type=file]{min-width:0;width:100%}
 .ib.melb:not(.on){color:var(--muted)}
 .ib.melb:not(.on) svg .sl{display:inline}.ib.melb svg .sl{display:none}
 .bar.hm{padding-bottom:30px}
+.ch.an{position:relative}.ch.an::after{content:'';position:absolute;left:0;right:6px;bottom:-1px;height:3px;border-radius:2px;background:var(--accent);opacity:.55}
+.ch.an.anm::after{background:var(--c3,#c66)}.ch.an-I::after{opacity:.3}
+.anl{position:absolute;right:6px;bottom:3px;font:700 9.5px/1 var(--fb,system-ui);font-style:normal;color:var(--accent);white-space:nowrap;opacity:.9}.ch.anm .anl{color:var(--c3,#c66)}
 .g2b{display:grid;grid-template-columns:1fr auto;gap:6px}.g2b input,.g2b select{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:inherit;font:inherit;padding:0 8px;min-width:0}
 .bi.op{background:var(--sunk)}.bi .li{width:100%}.bi small br{display:block}
 .ba{display:grid;grid-template-columns:2fr 1.2fr auto;gap:6px;padding:0 10px 10px}
@@ -705,6 +708,12 @@ es:{tabBaul:'Baúl',baulSearch:'Título, compositor, autor, género…',sort:'Or
 ca:{tabBaul:'Bagul',baulSearch:'Títol, compositor, autor, gènere…',sort:'Ordre',s_new:'Noves',s_likes:'Més agradades',s_down:'Més baixades',kind_tema:'Tema',kind_estrutura:'Estructura',kind_exercicio:'Exercici',kind_temas:'Temes',kind_estruturas:'Estructures',kind_exercicios:'Exercicis',kindH_tema:'una cançó concreta',kindH_estrutura:'una forma genèrica: blues, II-V-I, anatole…',kindH_exercicio:'pràctica d\'escales, acords, ritme…',baulMine:'Les meves',by:'de',baulAdd:'Afegeix a les meves',like:'M\'agrada',report:'Denuncia',reportConfirm:'Toca una altra vegada ⚑ per denunciar aquesta publicació.',reported:'Gràcies, es revisarà.',delConfirm:'Toca una altra vegada per esborrar-la del bagul.',baulErr:'No s\'ha pogut connectar amb el bagul.',baulEmpty:'Encara no hi ha res. Sigues la primera persona a publicar!',baulAdded:'Afegida a les teves cançons.',more:'Veure\'n més',loading:'Carregant…',pubThis:'Publica aquesta cançó al bagul',pubUpd:'Actualitza al bagul',publish:'Publica al bagul',baulHint:'El bagul és comú: tothom pot veure i baixar el que s\'hi publica. Per publicar només cal un codi (el mateix de la sincronització), que fa de compte: amb ell pots editar o esborrar el que has publicat.',pubNeedCode:'Per publicar cal un codi personal. És el mateix que serveix per sincronitzar les teves cançons entre dispositius: inventa\'n un (mínim 6 caràcters) i guarda\'l bé, perquè és el teu compte.',pubIntro:'Comparteix els acords i l\'estructura. No copiïs lletres amb drets; les melodies, només si són teves o tradicionals.',title:'Títol',composer:'Compositor/a',composerPh:'Tradicional, Jobim, la teva…',kind:'Tipus',genre:'Gènere',author:'El teu nom o sobrenom',authorPh:'Com vols signar',pubOk:'Confirmo que puc compartir això i que no porta lletres amb drets.',pubOkNeed:'Marca la confirmació per publicar.',pubFill:'Falta el títol o el teu nom.',sending:'Enviant…',pubDone:'Publicada al bagul!',pubErr:'No s\'ha pogut publicar. Torna-ho a provar més tard.'},
 eu:{tabBaul:'Kutxa',baulSearch:'Izenburua, konpositorea, egilea, generoa…',sort:'Ordena',s_new:'Berriak',s_likes:'Gustukoenak',s_down:'Deskargatuenak',kind_tema:'Kanta',kind_estrutura:'Egitura',kind_exercicio:'Ariketa',kind_temas:'Kantak',kind_estruturas:'Egiturak',kind_exercicios:'Ariketak',kindH_tema:'kanta zehatz bat',kindH_estrutura:'forma orokor bat: bluesa, II-V-I, anatole…',kindH_exercicio:'eskalak, akordeak, erritmoa lantzeko…',baulMine:'Nireak',by:'egilea:',baulAdd:'Gehitu nireetara',like:'Gustuko dut',report:'Salatu',reportConfirm:'Sakatu berriro ⚑ argitalpen hau salatzeko.',reported:'Eskerrik asko, berrikusiko da.',delConfirm:'Sakatu berriro kutxatik ezabatzeko.',baulErr:'Ezin izan da kutxarekin konektatu.',baulEmpty:'Oraindik ez dago ezer. Izan zaitez argitaratzen lehena!',baulAdded:'Zure kantetara gehituta.',more:'Gehiago ikusi',loading:'Kargatzen…',pubThis:'Argitaratu kanta hau kutxan',pubUpd:'Eguneratu kutxan',publish:'Argitaratu kutxan',baulHint:'Kutxa denona da: edonork ikus eta deskarga dezake argitaratzen dena. Argitaratzeko kode bat besterik ez duzu behar (sinkronizaziokoa bera), kontu gisa balio duena: harekin argitaratutakoa edita edo ezaba dezakezu.',pubNeedCode:'Argitaratzeko kode pertsonal bat behar duzu. Zure kantak gailuen artean sinkronizatzeko erabiltzen dena da: asmatu bat (gutxienez 6 karaktere) eta gorde ondo, zure kontua baita.',pubIntro:'Partekatu akordeak eta egitura. Ez kopiatu eskubidedun letrarik; melodiak, zureak edo tradizionalak badira bakarrik.',title:'Izenburua',composer:'Konpositorea',composerPh:'Tradizionala, Jobim, zurea…',kind:'Mota',genre:'Generoa',author:'Zure izena edo ezizena',authorPh:'Nola sinatu nahi duzun',pubOk:'Baieztatzen dut parteka dezakedala eta ez duela eskubidedun letrarik.',pubOkNeed:'Markatu baieztapena argitaratzeko.',pubFill:'Izenburua edo zure izena falta da.',sending:'Bidaltzen…',pubDone:'Kutxan argitaratuta!',pubErr:'Ezin izan da argitaratu. Saiatu geroago.'}};
 for(const l in T10)Object.assign(T[l],T10[l]);
+const T11={
+gl:{mi_brass:'Metais',solo:'Solista automático',so_off:'Non',so_all:'Improvisa sempre',so_t4:'Cambiar de 4 en 4 compases',so_t2:'Cambiar de 2 en 2 compases',soloInst:'Son do solista',build:'Medrar en intensidade en cada volta',anal:'Marcar ii–V–I'},
+es:{mi_brass:'Metales',solo:'Solista automático',so_off:'No',so_all:'Improvisa siempre',so_t4:'Cambiar cada 4 compases',so_t2:'Cambiar cada 2 compases',soloInst:'Sonido del solista',build:'Crecer en intensidad en cada vuelta',anal:'Marcar ii–V–I'},
+ca:{mi_brass:'Metalls',solo:'Solista automàtic',so_off:'No',so_all:'Improvisa sempre',so_t4:'Canviar cada 4 compassos',so_t2:'Canviar cada 2 compassos',soloInst:'So del solista',build:'Créixer en intensitat a cada volta',anal:'Marca ii–V–I'},
+eu:{mi_brass:'Metalak',solo:'Bakarlari automatikoa',so_off:'Ez',so_all:'Beti inprobisatzen du',so_t4:'Txandakatu 4 konpasetik behin',so_t2:'Txandakatu 2 konpasetik behin',soloInst:'Bakarlariaren soinua',build:'Intentsitatea handitu itzuli bakoitzean',anal:'Markatu ii–V–I'}};
+for(const l in T11)Object.assign(T[l],T11[l]);
 Object.assign(T.gl,{chg:'Cambio'});Object.assign(T.es,{chg:'Cambio'});Object.assign(T.ca,{chg:'Canvi'});Object.assign(T.eu,{chg:'Aldaketa'});
 
 /* ================= notación ================= */
@@ -1417,7 +1426,7 @@ function stepBeat0(){
   const m=(sec.meta&&sec.meta[pos[1]])||{}, st=sec.style&&STY[sec.style]?sec.style:song.style;
   if(P.beat===0){
     P.ens=ensKeyFor(sec); const dl=(ENS[P.ens]&&ENS[P.ens].d!=null)?ENS[P.ens].d:1;
-    const dyn={p:.55,mf:1,f:1.3}[sec.dyn]||1;
+    const dyn=({p:.55,mf:1,f:1.3}[sec.dyn]||1)*(DB.set.build?[.72,.88,1.02,1.14][Math.min(3,P.pass|0)]:1);
     if(dyn!==P.dyn||dl!==P.dlv){P.dyn=dyn;P.dlv=dl;['drums','bass','keys'].forEach(k=>bus[k].gain.setValueAtTime(DB.set.vol[k]*dyn*(k==='drums'?dl:1),tt));}
     if(P.crashNext){crash(tt,.8);P.crashNext=false;}
     if(st!==P.st){P.st=st;P.var=null;}
@@ -1447,8 +1456,9 @@ function stepBeat0(){
   }
   if(DB.set.click)clickSnd(tt,P.beat===0);
   if(melActive()&&sec.mel&&sec.mel[pos[1]]){const mq=P.beat, vl=.75+.25*Math.min(1.3,P.dyn||1);
-    for(const [ms,md,mm] of sec.mel[pos[1]]) if(ms>=mq-.001&&ms<mq+.999) melNote(mm,tt+(ms-mq)*bd,Math.max(.06,md*bd*.94),vl);}
-  P.vis.push({t:tt,s:pos[0],bi:pos[1],f:pos[2],b:P.beat,n,pass:P.pass,ch:P.cur?P.cur.k:'',nx:P.nx});
+    for(const [ms,md,mm] of sec.mel[pos[1]]) if(ms>=mq-.001&&ms<mq+.999){let fr=ms-mq;if(swingy&&!mi.tern&&Math.abs(fr-.5)<.01)fr=off;melNote(mm,tt+fr*bd,Math.max(.06,md*bd*.94),vl);}}
+  if(fx!=='break'&&fx!=='stop'&&soloOn(P.bar)&&!(melActive()&&sec.mel&&sec.mel.some(b=>b&&b.length))){try{soloBeat(c,swingy&&!mi.tern,sec,pos);}catch(e){console.error(e);}}
+  P.vis.push({t:tt,s:pos[0],bi:pos[1],f:pos[2],b:P.beat,n,pass:P.pass,ch:P.cur?P.cur.k:'',nx:P.nx,you:soloYou(P.bar)});
   P.beat++;
   if(P.beat>=n){P.beat=0;P.si++;P.bar++;
     if(P.finishReq&&!P.tag&&P.si<P.seq.length){const pv=P.seq[P.si-1],nx=P.seq[P.si];if(pv&&nx&&(nx[2]!==pv[2]||nx[0]!==pv[0]||nx[1]<=pv[1]))P.seq=P.seq.slice(0,P.si);}
@@ -1494,7 +1504,7 @@ function showNow(v){
   }
   if(el)el.style.setProperty('--beat',v.b);
   if(v.ch!==NOW.ch||v.nx!==NOW.nx){NOW={ch:v.ch,nx:v.nx};paintNow();}
-  const lap=document.getElementById('lap'); if(lap)lap.textContent=t('lap')+' '+(v.pass+1)+(song.loops?'/'+song.loops:'')+' · '+keyLabel(song.key)+' · '+song.tempo;
+  const lap=document.getElementById('lap'); if(lap)lap.textContent=(v.you||(hasMel(song)&&DB.set.melOn!==false&&!melActive())?'🎷 '+t('yourTurn')+' · ':'')+t('lap')+' '+(v.pass+1)+(song.loops?'/'+song.loops:'')+' · '+keyLabel(song.key)+' · '+song.tempo;
 }
 function restingNow(){
   const flat=[]; buildSeq().forEach(([si,bi])=>{const b=song.sections[si].bars[bi];b.forEach(c=>{if(c)flat.push(c);});});
@@ -1550,7 +1560,7 @@ function loadInst(id){
   return o.p;
 }
 function ensInst(k){const e=ENS[k];if(!e||!e.h)return [];return [...e.h.map(p=>p.i),e.b].filter(Boolean);}
-function loadAllNeeded(){const ks=new Set([ensKeyFor(null),...song.sections.map(s=>ensKeyFor(s))]);ks.forEach(k=>ensInst(k).forEach(loadInst));if(hasMel(song)&&DB.set.melOn!==false&&(DB.set.melInst||'flauta')!=='flauta')loadInst(DB.set.melInst);loadStatus();}
+function loadAllNeeded(){const ks=new Set([ensKeyFor(null),...song.sections.map(s=>ensKeyFor(s))]);ks.forEach(k=>ensInst(k).forEach(loadInst));if(hasMel(song)&&DB.set.melOn!==false&&(DB.set.melInst||'flauta')!=='flauta')loadInst(DB.set.melInst);if((DB.set.solo||'off')!=='off'&&(DB.set.soloInst||'vibes')!=='flauta')loadInst(DB.set.soloInst||'vibes');loadStatus();}
 function loadStatus(){
   const busy=Object.values(SAMP).some(o=>o.state==='loading'), el=document.getElementById('lap');
   if(el&&busy) el.textContent=t('loadingSnd');
@@ -1913,7 +1923,7 @@ function endRegions(sec){
 function barHTML(sec,si,bar,bi,er,NX){return withKey(keyAt(si,bi),()=>barHTML0(sec,si,bar,bi,er,NX));}
 function barHTML0(sec,si,bar,bi,er,NX){
   const n=bar.length, m=sec.meta[bi]||{}, idx=[]; bar.forEach((c,i)=>{if(c)idx.push(i);});
-  let inner=idx.map((i,k)=>`<span class="ch" style="grid-column:${i+1}/${(k+1<idx.length?idx[k+1]:n)+1}">${chordHTML(bar[i],NX&&NX[si+'.'+bi+'.'+i])}</span>`).join('');
+  let inner=idx.map((i,k)=>{const an=ANM[si+'.'+bi+'.'+i];return `<span class="ch${an?' an an-'+an.r+(an.mn?' anm':''):''}" style="grid-column:${i+1}/${(k+1<idx.length?idx[k+1]:n)+1}">${chordHTML(bar[i],NX&&NX[si+'.'+bi+'.'+i])}${an&&an.lab?`<i class="anl">${an.lab}</i>`:''}</span>`;}).join('');
   if(!idx.length) inner='<span class="ch" style="grid-column:1/-1">'+SIM+'</span>';
   let wEm=1.6; idx.forEach((i,k)=>{const span=((k+1<idx.length?idx[k+1]:n)-i)/n;wEm=Math.max(wEm,chordEm(bar[i])/span);});
   const cls=['bar']; if(idx.length>=4)cls.push('c4');else if(idx.length===3)cls.push('c3');else if(idx.length===2)cls.push('c2');
@@ -1921,6 +1931,37 @@ function barHTML0(sec,si,bar,bi,er,NX){
   const top=(m.ts?`<span class="tsb"><b>${m.ts.split('/')[0]}</b><b>${m.ts.split('/')[1]}</b></span>`:'')+(m.key?`<span class="kyb">${esc(keyLabel({pc:(m.key.pc+TRO())%12,minor:m.key.minor}))}</span>`:'')+(m.end?`<span class="endn">${m.end}.</span>`:'')+(m.fx?`<span class="fxb">${esc(t('fx_'+m.fx))}</span>`:'')+(m.lbl?`<span class="lbl">${esc(m.lbl)}</span>`:'')+(m.re&&m.re!==2?`<span class="rex">×${m.re}</span>`:'');
   const mv=melSVG(sec,bi,n); if(mv||(DB.set.melView!=='off'&&sec.mel&&sec.mel.some(b=>b&&b.length)))cls.push((DB.set.melView||'staff')==='staff'?'hst':'hm');
   return `<button class="${cls.join(' ')}" data-a="bar" data-s="${si}" data-b="${bi}" style="--nb:${n};--w:${wEm.toFixed(2)}">${mv}${top?`<span class="bt">${top}</span>`:''}${m.rs?'<i class="rg s"></i>':''}${m.re?'<i class="rg e"></i>':''}<span class="chs" style="--n:${n}">${inner}</span><span class="tk" style="--n:${n}">${'<i></i>'.repeat(n)}</span></button>`;
+}
+/* ================= solista automático ================= */
+function soloOn(bar){const m=DB.set.solo||'off';if(m==='off')return false;if(m==='all')return true;const L=m==='t2'?2:4;return Math.floor(bar/L)%2===0;}
+function soloYou(bar){const m=DB.set.solo||'off';return (m==='t2'||m==='t4')&&!soloOn(bar);}
+function soloNote(m,t,d,v){const id=DB.set.soloInst||'vibes';if(id==='flauta'||!sNote(id,m,t,d,v*.55,bus.mel))fluteNote(m,t,d,v);}
+function soloBeat(c,swingy,sec,pos){
+  const ch=c.ch; if(!ch||ch.nc) {P.solo=null;return;}
+  const S=P.solo||(P.solo={last:72,dir:1,rest:0}), R=Math.random;
+  const root=ch.root, cts=chordPcs(ch.q).filter(x=>x<12).map(x=>(root+x)%12);
+  const sc=scaleFor(ch.k,P.nx||null,curKey()), sps=(sc?SCALES[sc.id]:[0,2,4,5,7,9,10]).map(x=>(root+x)%12);
+  const lo=62, hi=84;
+  const near=(pcs,from,dir)=>{let best=null,bd=99;for(let m=lo;m<=hi;m++){if(!pcs.includes(m%12))continue;const d=m-from;if(dir&&Math.sign(d)!==dir&&d!==0)continue;const a=Math.abs(d)+(d===0?2.5:0);if(a<bd){bd=a;best=m;}}return best==null?from:best;};
+  // fin de frase: descanso
+  const phraseEnd=(c.b===c.n-1)&&((P.bar+1)%2===0);
+  if(S.rest>0){S.rest--;return;}
+  if(phraseEnd&&R()<.55){S.rest=R()<.4?1:0;return;}
+  const jazz=swingy, cells=jazz?[[[0,.5],[.5,.5]],[[0,.5],[.5,.5]],[[0,.5],[.5,.5]],[[0,1]],[[.5,.5]],[[0,1/3],[1/3,1/3],[2/3,1/3]],[]]:
+    [[[0,.5],[.5,.5]],[[0,.5],[.5,.5]],[[0,1]],[[0,1]],[[.5,.5]],[[0,.25],[.25,.25],[.5,.5]],[]];
+  const cell=cells[Math.floor(R()*cells.length)];
+  const nxch=c.next&&!c.next.nc?c.next:null, nxCts=nxch?chordPcs(nxch.q).filter(x=>x<12).map(x=>(nxch.root+x)%12):null;
+  cell.forEach(([o,d],i)=>{
+    let m; const strong=o===0, lastOfBeat=i===cell.length-1&&o+d>=.99;
+    if(S.last>=hi-3)S.dir=-1; else if(S.last<=lo+3)S.dir=1; else if(R()<.22)S.dir=-S.dir;
+    if(strong) m=near(cts,S.last+S.dir*2,0);
+    else if(lastOfBeat&&nxCts&&c.b===c.n-1&&R()<.5){const tgt=near(nxCts,S.last,0);m=tgt+(S.dir>0?-1:1);}
+    else{m=near(sps,S.last,S.dir); if(Math.abs(m-S.last)>4) m=near(sps,S.last,-S.dir);}
+    if(R()<.12&&strong) m=near(cts,S.last+S.dir*5,0);
+    S.last=m;
+    const t=c.t+(jazz&&Math.abs(o-.5)<.01?c.off:o)*c.bd, acc=jazz&&Math.abs(o-.5)<.01?1:.86;
+    soloNote(m,t,Math.max(.07,d*c.bd*(jazz?.9:.85)),(.62+R()*.18)*acc);
+  });
 }
 /* ================= melodía en pentagrama ================= */
 const LET='CDEFGAB', SHO='FCGDAEB', FLO='BEADGCF';
@@ -2008,7 +2049,21 @@ function nextMap(){
   const pos=[]; song.sections.forEach((sec,si)=>sec.bars.forEach((b,bi)=>b.forEach((c,i)=>{if(c)pos.push([si+'.'+bi+'.'+i,c]);})));
   const NX={}; pos.forEach(([k,c],j)=>{for(let x=1;x<=pos.length;x++){const o=pos[(j+x)%pos.length];if(o[1]!==c){NX[k]=o[1];break;}}}); return NX;
 }
-function renderChart(){
+let ANM={};
+function analMap(){
+  const M={}; if(DB.set.anal===false) return M;
+  song.sections.forEach((sec,si)=>{
+    const L=[]; sec.bars.forEach((b,bi)=>b.forEach((c,i)=>{if(c&&c!=='NC'){const p=parseChord(c);if(p&&!p.nc)L.push({k:si+'.'+bi+'.'+i,p});}}));
+    const isII=p=>/^(m7|m9|m11|m7b5|ø)/.test(normQ(p.q))||normQ(p.q)==='m', isV=p=>/^(7|9|13|7b9|7#9|7alt|7#11|7b13|7sus)/.test(normQ(p.q)), isI=p=>!isV(p)&&!/dim|b5/.test(normQ(p.q));
+    for(let j=0;j<L.length-1;j++){
+      const a=L[j].p,b=L[j+1].p; if(!(isII(a)&&isV(b)&&(b.root-a.root+12)%12===5))continue;
+      const c=L[j+2]&&L[j+2].p, full=c&&isI(c)&&(c.root-b.root+12)%12===5, mn=/b5|ø/.test(normQ(a.q))||(full&&/^m(?!aj)/.test(normQ(c.q)));
+      M[L[j].k]={r:'ii',lab:full?(mn?'ii–V–i':'ii–V–I'):'ii–V',mn};M[L[j+1].k]={r:'V',mn};if(full)M[L[j+2].k]={r:'I',mn};
+    }
+  });
+  return M;
+}
+function renderChart(){ANM=analMap();
   const ch=$('#chart'); ch.style.setProperty('--bpl',DB.set.bpl||4); ch.style.setProperty('--zf',{s:.82,m:1,l:1.22,xl:1.45}[DB.set.zoom||'m']);
   let h=''; const NX=DB.set.cifra==='clas'?nextMap():null;
   song.sections.forEach((sec,si)=>{
@@ -2168,6 +2223,10 @@ function sheetSettings(){
   <label class="sl"><span>${t('mel')}</span><input type="range" min="0" max="1" step="0.05" id="v-mel" data-c="vol" data-k="mel" value="${melVol()}"></label>
   <label class="srow"><span>${t('melInst')}</span>${sel('s-melinst','melInst',['flauta','piano','vibes','accordion','choir','nylon','strings'].map(x=>[x,t('mi_'+x)]),DB.set.melInst||'flauta')}</label>
   <label class="srow"><span>${t('melView')}</span>${sel('s-melview','melView',[['staff',t('mv_staff')],['line',t('mv_line')],['off',t('mv_off')]],DB.set.melView||'staff')}</label>
+  <label class="srow"><span>${t('solo')}</span>${sel('s-solo','solo',[['off',t('so_off')],['all',t('so_all')],['t4',t('so_t4')],['t2',t('so_t2')]],DB.set.solo||'off')}</label>
+  <label class="srow"><span>${t('soloInst')}</span>${sel('s-soloinst','soloInst',['vibes','piano','flauta','accordion','nylon','brass'].map(x=>[x,t('mi_'+x)]),DB.set.soloInst||'vibes')}</label>
+  <label class="chk"><input type="checkbox" data-c="build"${DB.set.build?' checked':''}>${t('build')}</label>
+  <label class="chk"><input type="checkbox" data-c="anal"${DB.set.anal!==false?' checked':''}>${t('anal')}</label>
   <label class="srow"><span>${t('melMode')}</span>${sel('s-melmode','melMode',[['all',t('mm_all')],['first',t('mm_first')],['alt',t('mm_alt')]],DB.set.melMode||'all')}</label>
   <label class="chk"><input type="checkbox" id="s-melon" data-c="melOn"${DB.set.melOn!==false?' checked':''}>${t('melOn')}</label>`);
 }
@@ -2248,7 +2307,7 @@ gl:[
 ['Escribir acordes','<p>Toca un compás para abrir o editor. Na lapela <b>Acorde</b> escolles o tempo do compás, a nota, a alteración e o tipo (m, 7, maj7, ø…), ou escríbelo directamente: <code>Am7</code>, <code>Lam7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> é sen acorde. Un compás baleiro repite o anterior (%).</p><p>En Axustes podes ver os acordes con nomes americanos (C D E), latinos (Do Re Mi) ou alemáns, en graos romanos, cifrado clásico ou números de Nashville, e para instrumentos transpositores (Si♭, Mi♭, Fa).</p>'],
 ['Repeticións, casillas e cambios','<p>Na lapela <b>Compás</b> do editor pos barras de repetición (‖: :‖ e ×2, ×3, ×4), casillas de 1.ª, 2.ª e 3.ª vez, efectos (stop, break, redobre) e unha etiqueta de texto (por exemplo, un anaco da letra).</p><p><b>Cambio</b>: desde ese compás ata o final da sección pódese cambiar o <b>compás</b> (por exemplo, un 3/4 dentro dun 4/4) ou a <b>tonalidade</b> (unha modulación). O cambio de ton serve para os graos, as escalas suxeridas e a armadura da melodía; non transporta os acordes. Se queres que unha sección enteira estea noutro ton ou compás, pon o cambio no seu primeiro compás.</p>'],
 ['Melodía','<p>Cada sección pode levar melodía. Nos tres puntos da sección, no recadro <b>Melodía</b>, escribe as notas separadas por espazos e os compases con <code>|</code>: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Duracións: <code>:1</code> redonda, <code>:2</code> branca, <code>:4</code> negra, <code>:8</code> corchea, <code>:16</code> semicorchea, e un punto para o puntiño (<code>:4.</code>). Se un compás non leva duracións, as notas repártense por igual. <code>-</code> é silencio, <code>_</code> alonga a nota anterior, <code>\'</code> sobe unha oitava e <code>,</code> baixa. Cada nota vai á máis próxima da anterior.</p><p>O botón <b>♪</b> acende ou apaga a melodía. En Axustes escolles o seu son, o volume, como se ve (pentagrama, liña ou nada) e cando soa: sempre, só na 1.ª volta, ou unha si e outra non para que a toques ti.</p>'],
-['Practicar','<p>As frechas en círculo dunha sección fan que soe só ela en bucle. En Axustes podes subir o tempo ou cambiar de ton en cada volta (medio ton, ciclo de cuartas ou ao chou), poñer conta previa e escoller o final automático (coda, ritardando, acorde final).</p><p>Abaixo vese a <b>escala suxerida</b> para improvisar sobre o acorde que soa. Tocando o acorde grande do reprodutor ves como se toca no piano ou na guitarra.</p>'],
+['Practicar','<p>As frechas en círculo dunha sección fan que soe só ela en bucle. En Axustes podes subir o tempo ou cambiar de ton en cada volta (medio ton, ciclo de cuartas ou ao chou), poñer conta previa e escoller o final automático (coda, ritardando, acorde final).</p><p>Abaixo vese a <b>escala suxerida</b> para improvisar sobre o acorde que soa. Tocando o acorde grande do reprodutor ves como se toca no piano ou na guitarra.</p><p>O <b>solista automático</b> improvisa liñas sobre os acordes: sempre, ou cambiando contigo cada 4 ou 2 compases (cando che toca a ti, abaixo pon «Toca ti»). <b>Medrar en intensidade</b> fai que cada volta soe un pouco máis forte. <b>Marcar ii–V–I</b> subliña as cadencias (verde en maior, laranxa en menor).</p>'],
 ['Son e estilos','<p>O <b>conxunto</b> escolle os instrumentos (trío de jazz, combo, orquestra, pop, rock, folk…). En Axustes axustas o volume de batería, baixo, harmonía e melodía, e canta <b>variedade</b> ten o acompañamento: cada estilo ten varios patróns que se van alternando.</p><p>Tamén podes crear <b>estilos propios</b> debuxando o ritmo da batería, do baixo e da harmonía nunha grella.</p>'],
 ['Gravar','<p>O botón <b>● Gravar</b> grava o micro xunto co acompañamento. Mellor con auriculares. Se a túa parte queda atrasada, cambia a <b>compensación</b> en <i>Tomas</i>. As tomas gárdanse no dispositivo e pódense escoitar, descargar ou borrar.</p>'],
 ['Importar e exportar','<p>En Cancións → <b>Importar</b> podes pegar unha ligazón <code>irealb://</code> de iReal Pro ou escoller un ficheiro: o <code>.html</code> que exporta iReal Pro, un <code>.json</code> de Acordarche ou un <b>MIDI</b> (<code>.mid</code>). Do MIDI escolles a pista da melodía; os acordes sácanse das outras pistas e conviña revisalos.</p><p><b>Exportar</b> dá o texto da canción para copialo e pasalo a outra persoa.</p>'],
@@ -2261,7 +2320,7 @@ es:[
 ['Escribir acordes','<p>Toca un compás para abrir el editor. En la pestaña <b>Acorde</b> eliges el tiempo del compás, la nota, la alteración y el tipo (m, 7, maj7, ø…), o lo escribes directamente: <code>Am7</code>, <code>Lam7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> es sin acorde. Un compás vacío repite el anterior (%).</p><p>En Ajustes puedes ver los acordes con nombres americanos (C D E), latinos (Do Re Mi) o alemanes, en grados romanos, cifrado clásico o números de Nashville, y para instrumentos transpositores (Si♭, Mi♭, Fa).</p>'],
 ['Repeticiones, casillas y cambios','<p>En la pestaña <b>Compás</b> del editor pones barras de repetición (‖: :‖ y ×2, ×3, ×4), casillas de 1.ª, 2.ª y 3.ª vez, efectos (stop, break, redoble) y una etiqueta de texto (por ejemplo, un trozo de la letra).</p><p><b>Cambio</b>: desde ese compás hasta el final de la sección se puede cambiar el <b>compás</b> (por ejemplo, un 3/4 dentro de un 4/4) o la <b>tonalidad</b> (una modulación). El cambio de tono sirve para los grados, las escalas sugeridas y la armadura de la melodía; no transporta los acordes. Si quieres que una sección entera esté en otro tono o compás, pon el cambio en su primer compás.</p>'],
 ['Melodía','<p>Cada sección puede llevar melodía. En los tres puntos de la sección, en el recuadro <b>Melodía</b>, escribe las notas separadas por espacios y los compases con <code>|</code>: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Duraciones: <code>:1</code> redonda, <code>:2</code> blanca, <code>:4</code> negra, <code>:8</code> corchea, <code>:16</code> semicorchea, y un punto para el puntillo (<code>:4.</code>). Si un compás no lleva duraciones, las notas se reparten por igual. <code>-</code> es silencio, <code>_</code> alarga la nota anterior, <code>\'</code> sube una octava y <code>,</code> baja. Cada nota va a la más cercana de la anterior.</p><p>El botón <b>♪</b> enciende o apaga la melodía. En Ajustes eliges su sonido, el volumen, cómo se ve (pentagrama, línea o nada) y cuándo suena: siempre, solo en la 1.ª vuelta, o una sí y otra no para que la toques tú.</p>'],
-['Practicar','<p>Las flechas en círculo de una sección hacen que suene solo ella en bucle. En Ajustes puedes subir el tempo o cambiar de tono en cada vuelta (medio tono, ciclo de cuartas o al azar), poner cuenta previa y elegir el final automático (coda, ritardando, acorde final).</p><p>Abajo se ve la <b>escala sugerida</b> para improvisar sobre el acorde que suena. Tocando el acorde grande del reproductor ves cómo se toca en el piano o en la guitarra.</p>'],
+['Practicar','<p>Las flechas en círculo de una sección hacen que suene solo ella en bucle. En Ajustes puedes subir el tempo o cambiar de tono en cada vuelta (medio tono, ciclo de cuartas o al azar), poner cuenta previa y elegir el final automático (coda, ritardando, acorde final).</p><p>Abajo se ve la <b>escala sugerida</b> para improvisar sobre el acorde que suena. Tocando el acorde grande del reproductor ves cómo se toca en el piano o en la guitarra.</p><p>El <b>solista automático</b> improvisa líneas sobre los acordes: siempre, o cambiando contigo cada 4 o 2 compases (cuando te toca a ti, abajo pone «Toca tú»). <b>Crecer en intensidad</b> hace que cada vuelta suene un poco más fuerte. <b>Marcar ii–V–I</b> subraya las cadencias (verde en mayor, naranja en menor).</p>'],
 ['Sonido y estilos','<p>El <b>conjunto</b> elige los instrumentos (trío de jazz, combo, orquesta, pop, rock, folk…). En Ajustes ajustas el volumen de batería, bajo, armonía y melodía, y cuánta <b>variedad</b> tiene el acompañamiento: cada estilo tiene varios patrones que se van alternando.</p><p>También puedes crear <b>estilos propios</b> dibujando el ritmo de la batería, del bajo y de la armonía en una cuadrícula.</p>'],
 ['Grabar','<p>El botón <b>● Grabar</b> graba el micro junto con el acompañamiento. Mejor con auriculares. Si tu parte queda retrasada, cambia la <b>compensación</b> en <i>Tomas</i>. Las tomas se guardan en el dispositivo y se pueden escuchar, descargar o borrar.</p>'],
 ['Importar y exportar','<p>En Canciones → <b>Importar</b> puedes pegar un enlace <code>irealb://</code> de iReal Pro o elegir un archivo: el <code>.html</code> que exporta iReal Pro, un <code>.json</code> de Acordarche o un <b>MIDI</b> (<code>.mid</code>). Del MIDI eliges la pista de la melodía; los acordes se sacan de las otras pistas y conviene revisarlos.</p><p><b>Exportar</b> da el texto de la canción para copiarlo y pasárselo a otra persona.</p>'],
@@ -2274,7 +2333,7 @@ ca:[
 ['Escriure acords','<p>Toca un compàs per obrir l\'editor. A la pestanya <b>Acord</b> tries el temps, la nota, l\'alteració i el tipus (m, 7, maj7, ø…), o l\'escrius directament: <code>Am7</code>, <code>Lam7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> és sense acord. Un compàs buit repeteix l\'anterior (%).</p><p>A Configuració pots veure els acords amb noms americans (C D E), llatins (Do Re Mi) o alemanys, en graus romans, xifrat clàssic o números de Nashville, i per a instruments transpositors.</p>'],
 ['Repeticions, caselles i canvis','<p>A la pestanya <b>Compàs</b> de l\'editor poses barres de repetició (‖: :‖ i ×2, ×3, ×4), caselles de 1a, 2a i 3a vegada, efectes (stop, break, redoble) i una etiqueta de text.</p><p><b>Canvi</b>: des d\'aquell compàs fins al final de la secció pots canviar el <b>compàs</b> (per exemple, un 3/4 dins d\'un 4/4) o la <b>tonalitat</b> (una modulació). El canvi de to serveix per als graus, les escales suggerides i l\'armadura de la melodia; no transporta els acords. Si vols tota una secció en un altre to o compàs, posa el canvi al primer compàs.</p>'],
 ['Melodia','<p>Cada secció pot portar melodia. Als tres punts de la secció, al requadre <b>Melodia</b>, escriu les notes separades per espais i els compassos amb <code>|</code>: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Durades: <code>:1</code> rodona, <code>:2</code> blanca, <code>:4</code> negra, <code>:8</code> corxera, <code>:16</code> semicorxera, i un punt per al punt (<code>:4.</code>). Si un compàs no porta durades, les notes es reparteixen igual. <code>-</code> és silenci, <code>_</code> allarga la nota anterior, <code>\'</code> puja una octava i <code>,</code> baixa.</p><p>El botó <b>♪</b> encén o apaga la melodia. A Configuració tries el so, el volum, com es veu (pentagrama, línia o res) i quan sona: sempre, només a la 1a volta, o una sí i una no perquè la toquis tu.</p>'],
-['Practicar','<p>Les fletxes en cercle d\'una secció la fan sonar sola en bucle. A Configuració pots pujar el tempo o canviar de to a cada volta, posar compte previ i triar el final automàtic.</p><p>A baix es veu l\'<b>escala suggerida</b> per improvisar sobre l\'acord que sona. Tocant l\'acord gran del reproductor veus com es toca al piano o a la guitarra.</p>'],
+['Practicar','<p>Les fletxes en cercle d\'una secció la fan sonar sola en bucle. A Configuració pots pujar el tempo o canviar de to a cada volta, posar compte previ i triar el final automàtic.</p><p>A baix es veu l\'<b>escala suggerida</b> per improvisar sobre l\'acord que sona. Tocant l\'acord gran del reproductor veus com es toca al piano o a la guitarra.</p><p>El <b>solista automàtic</b> improvisa línies sobre els acords: sempre, o canviant amb tu cada 4 o 2 compassos. <b>Créixer en intensitat</b> fa que cada volta soni una mica més fort. <b>Marca ii–V–I</b> subratlla les cadències.</p>'],
 ['So i estils','<p>El <b>conjunt</b> tria els instruments (trio de jazz, combo, orquestra, pop, rock, folk…). A Configuració ajustes el volum de bateria, baix, harmonia i melodia, i quanta <b>varietat</b> té l\'acompanyament.</p><p>També pots crear <b>estils propis</b> dibuixant el ritme en una graella.</p>'],
 ['Enregistrar','<p>El botó <b>● Enregistra</b> grava el micro juntament amb l\'acompanyament. Millor amb auriculars. Si la teva part queda endarrerida, canvia la <b>compensació</b> a <i>Preses</i>. Les preses es desen al dispositiu.</p>'],
 ['Importar i exportar','<p>A Cançons → <b>Importa</b> pots enganxar un enllaç <code>irealb://</code> o triar un fitxer: el <code>.html</code> d\'iReal Pro, un <code>.json</code> d\'Acordarche o un <b>MIDI</b> (<code>.mid</code>). Del MIDI tries la pista de la melodia; els acords es treuen de les altres pistes i convé revisar-los.</p>'],
@@ -2287,7 +2346,7 @@ eu:[
 ['Akordeak idatzi','<p>Sakatu konpas bat editorea irekitzeko. <b>Akordea</b> fitxan denbora, nota, alterazioa eta mota (m, 7, maj7, ø…) aukeratzen dituzu, edo zuzenean idazten duzu: <code>Am7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> akorderik gabe da. Konpas hutsak aurrekoa errepikatzen du (%).</p><p>Ezarpenetan akordeak izen amerikarrekin (C D E), latinoekin (Do Re Mi) edo alemanekin ikus ditzakezu, gradu erromatarretan edo Nashville zenbakietan, eta instrumentu transposatzaileetarako.</p>'],
 ['Errepikapenak, laukiak eta aldaketak','<p>Editorearen <b>Konpasa</b> fitxan errepikapen barrak (‖: :‖ eta ×2, ×3, ×4), 1., 2. eta 3. aldiko laukiak, efektuak (stop, break, danbor-hotsa) eta testu-etiketa bat jartzen dituzu.</p><p><b>Aldaketa</b>: konpas horretatik atalaren amaierara arte <b>konpasa</b> (adibidez, 3/4 bat 4/4 baten barruan) edo <b>tonalitatea</b> (modulazio bat) alda daiteke. Tonu-aldaketak graduetarako, iradokitako eskaletarako eta melodiaren armadurarako balio du; ez ditu akordeak transposatzen. Atal osoa beste tonu edo konpas batean nahi baduzu, jarri aldaketa bere lehen konpasean.</p>'],
 ['Melodia','<p>Atal bakoitzak melodia izan dezake. Atalaren hiru puntuetan, <b>Melodia</b> koadroan, idatzi notak zuriunez bereizita eta konpasak <code>|</code> ikurrarekin: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Iraupenak: <code>:1</code> biribila, <code>:2</code> zuria, <code>:4</code> beltza, <code>:8</code> kortxea, <code>:16</code> kortxea erdia, eta puntu bat puntuarentzat (<code>:4.</code>). Konpas batek iraupenik ez badu, notek berdin banatzen dute. <code>-</code> isilunea da, <code>_</code> aurreko nota luzatzen du, <code>\'</code> zortzidun bat igotzen du eta <code>,</code> jaisten.</p><p><b>♪</b> botoiak melodia pizten edo itzaltzen du. Ezarpenetan soinua, bolumena, nola ikusten den eta noiz jotzen den aukeratzen dituzu.</p>'],
-['Praktikatu','<p>Atal baten zirkuluko geziek bera bakarrik begizta batean jotzen dute. Ezarpenetan itzuli bakoitzean tempoa igo edo tonua alda dezakezu, aurretiko kontaketa jarri eta amaiera automatikoa aukeratu.</p><p>Behean jotzen ari den akordearen gainean inprobisatzeko <b>iradokitako eskala</b> ikusten da. Erreproduzigailuko akorde handia sakatuta pianoan edo gitarran nola jotzen den ikusten duzu.</p>'],
+['Praktikatu','<p>Atal baten zirkuluko geziek bera bakarrik begizta batean jotzen dute. Ezarpenetan itzuli bakoitzean tempoa igo edo tonua alda dezakezu, aurretiko kontaketa jarri eta amaiera automatikoa aukeratu.</p><p>Behean jotzen ari den akordearen gainean inprobisatzeko <b>iradokitako eskala</b> ikusten da. Erreproduzigailuko akorde handia sakatuta pianoan edo gitarran nola jotzen den ikusten duzu.</p><p><b>Bakarlari automatikoak</b> akordeen gainean inprobisatzen du: beti, edo zurekin txandakatuz 4 edo 2 konpasetik behin. <b>Intentsitatea handitu</b> aukerak itzuli bakoitza apur bat indartsuago jotzen du. <b>Markatu ii–V–I</b> aukerak kadentziak azpimarratzen ditu.</p>'],
 ['Soinua eta estiloak','<p><b>Taldeak</b> instrumentuak aukeratzen ditu (jazz hirukotea, orkestra, pop, rock, folk…). Ezarpenetan bateriaren, baxuaren, harmoniaren eta melodiaren bolumena eta laguntzaren <b>aniztasuna</b> doitzen dituzu.</p><p><b>Estilo propioak</b> ere sor ditzakezu erritmoa sare batean marraztuz.</p>'],
 ['Grabatu','<p><b>● Grabatu</b> botoiak mikrofonoa eta laguntza batera grabatzen ditu. Hobe entzungailuekin. Zure zatia atzeratuta geratzen bada, aldatu <b>konpentsazioa</b> <i>Hartualdiak</i> atalean. Hartualdiak gailuan gordetzen dira.</p>'],
 ['Inportatu eta esportatu','<p>Kantak → <b>Inportatu</b> atalean iReal Proren <code>irealb://</code> esteka bat itsats dezakezu edo fitxategi bat aukeratu: iReal Proren <code>.html</code>a, Acordarcheren <code>.json</code> bat edo <b>MIDI</b> bat (<code>.mid</code>). MIDItik melodiaren pista aukeratzen duzu; akordeak beste pistetatik ateratzen dira eta berrikustea komeni da.</p>'],
@@ -2532,6 +2591,10 @@ const CH={
   melOn(e){DB.set.melOn=e.checked;persist();renderTransport();loadAllNeeded();},
   melInst(e){DB.set.melInst=e.value;persist();loadAllNeeded();},
   melMode(e){DB.set.melMode=e.value;persist();},
+  solo(e){DB.set.solo=e.value;P.solo=null;persist();loadAllNeeded();},
+  soloInst(e){DB.set.soloInst=e.value;persist();loadAllNeeded();},
+  build(e){DB.set.build=e.checked;persist();},
+  anal(e){DB.set.anal=e.checked;persist();renderChart();},
   melView(e){DB.set.melView=e.value;persist();renderChart();},
   recLat(e){DB.set.recLat=e.value;persist();},
   vol(e){DB.set.vol[e.dataset.k]=+e.value;if(bus[e.dataset.k])bus[e.dataset.k].gain.value=+e.value*(P.playing?P.dyn||1:1);persist();},
