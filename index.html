@@ -46,6 +46,8 @@ button:disabled{opacity:.4;cursor:default}
 #title{flex:1;min-width:0;border:0;border-bottom:1px dashed transparent;background:none;font:700 18px/1.2 var(--fd);padding:4px 2px;text-overflow:ellipsis}
 #title:focus{outline:0;border-bottom-color:var(--accent)}
 #langbox{position:relative}
+#help{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);background:none;font:800 15px/1 var(--fd);display:grid;place-items:center;padding:0;flex:none}
+.man p{margin:0 0 12px;line-height:1.5}.man code{background:var(--sunk);padding:1px 5px;border-radius:4px;font-size:.92em}
 #flag,.flagopt{display:block;width:30px;height:21px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 #flags{position:absolute;right:0;top:27px;z-index:5;display:flex;flex-direction:column;gap:6px;background:var(--surface);padding:6px;border-radius:6px;box-shadow:0 4px 16px #0004}
 svg.fl{display:block;width:100%;height:100%}
@@ -53,6 +55,7 @@ svg.fl{display:block;width:100%;height:100%}
 <header id="hd">
   <span class="logo">Acordarche</span>
   <input id="title" data-c="title" autocomplete="off" spellcheck="false" aria-label="Título">
+  <button id="help" data-a="help" aria-label="Manual" title="Manual">?</button>
   <div id="langbox"><button id="flag" data-a="lang" aria-label="Idioma"></button><div id="flags" hidden></div></div>
 </header>
 
@@ -198,6 +201,15 @@ input[type=file]{min-width:0;width:100%}
 .ib.melb:not(.on){color:var(--muted)}
 .ib.melb:not(.on) svg .sl{display:inline}.ib.melb svg .sl{display:none}
 .bar.hm{padding-bottom:30px}
+.g2b{display:grid;grid-template-columns:1fr auto;gap:6px}.g2b input,.g2b select{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:inherit;font:inherit;padding:0 8px;min-width:0}
+.bi.op{background:var(--sunk)}.bi .li{width:100%}.bi small br{display:block}
+.ba{display:grid;grid-template-columns:2fr 1.2fr auto;gap:6px;padding:0 10px 10px}
+.btn.on{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}
+.kd{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 5px;border-radius:4px;background:var(--line);color:var(--ink);margin-right:3px}
+.kd.k-estrutura{background:var(--c3,#d9a)}.kd.k-exercicio{background:var(--c5,#9cd)}
+.g2s{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}.g2s select{min-width:0;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:inherit;font:inherit;font-size:13px;padding:0 4px}
+.tsb{display:inline-grid;line-height:.82;font-family:var(--fc);font-weight:800;font-size:12px;text-align:center;margin-right:3px;vertical-align:middle}
+.kyb{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--accent);color:var(--accent-ink,#fff);margin-right:4px;vertical-align:middle}
 .bar.hst{padding-bottom:58px}.bar.hst .tk{display:none}
 .mst{position:absolute;left:3px;right:3px;bottom:7px;height:46px;pointer-events:none;color:var(--ink);--staff:color-mix(in srgb,var(--ink) 38%,transparent)}
 .mst svg{display:block;overflow:visible}
@@ -255,7 +267,7 @@ input[type=file]{min-width:0;width:100%}
 .mini{font-size:12px}
 .frep{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
 .chip.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
-.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .skin{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--sunk);font-size:13px;font-weight:600;text-align:left}
 .skin.on{outline:2px solid var(--accent)}
@@ -444,9 +456,10 @@ function melTok(tk,de,qpb){
     else if(/^es/.test(rest)){acc--;rest=rest.slice(2);}else if(/^(b|♭|s)/.test(rest)){acc--;rest=rest.slice(1);}else return null;}
   return {pc:((pc+acc)%12+12)%12,oc,d};
 }
-function parseMel(text,n,meter,de){
-  const qpb=melQPB(meter); let prev=MEL_REF, lastEv=null;
-  return String(text||'').split('|').map(seg=>{
+function parseMel(text,N,MT,de){
+  let prev=MEL_REF, lastEv=null;
+  return String(text||'').split('|').map((seg,bi)=>{
+    const n=typeof N==='function'?N(bi):N, qpb=melQPB(typeof MT==='function'?MT(bi):MT);
     const items=seg.trim().split(/\s+/).filter(Boolean).map(x=>melTok(x,de,qpb)).filter(Boolean);
     if(!items.length) return [];
     const fe=items.findIndex(x=>x.d!=null);
@@ -473,9 +486,10 @@ function durTok(beats,qpb){
   const q=beats*qpb; for(const den of [1,2,4,8,16,32]){if(Math.abs(q-4/den)<.01)return ':'+den;if(Math.abs(q-6/den)<.01)return ':'+den+'.';}
   let best=4,bd=9;for(const den of [1,2,4,8,16,32]){const e=Math.abs(q-4/den);if(e<bd){bd=e;best=den;}}return ':'+best;
 }
-function melText(mel,nbars,n,meter,fl,nm){
-  const qpb=melQPB(meter); let prev=MEL_REF, carry=0; const bars=[];
+function melText(mel,nbars,N,MT,fl,nm){
+  let prev=MEL_REF, carry=0; const bars=[];
   for(let bi=0;bi<nbars;bi++){
+    const n=typeof N==='function'?N(bi):N, qpb=melQPB(typeof MT==='function'?MT(bi):MT);
     const ev=(mel&&mel[bi])||[], items=[]; let t=0;
     if(carry>0){const d=Math.min(carry,n);items.push({h:1,d});t=d;carry-=d;}
     for(const [s,du,m] of ev){
@@ -685,10 +699,22 @@ es:{midiErr:'No se pudo leer el MIDI.',midiPick:'Elige la pista que lleva la mel
 ca:{midiErr:'No s\'ha pogut llegir el MIDI.',midiPick:'Tria la pista que porta la melodia (els acords es treuen de les altres):',midiAuto:'proposta',midiNotes:'notes',midiChords:'amb acords',midiNoMel:'Sense melodia, només acords',melView:'Veure la melodia',mv_staff:'Pentagrama',mv_line:'Línia',mv_off:'No'},
 eu:{midiErr:'Ezin izan da MIDIa irakurri.',midiPick:'Aukeratu melodia duen pista (akordeak besteetatik ateratzen dira):',midiAuto:'proposamena',midiNotes:'nota',midiChords:'akordeekin',midiNoMel:'Melodiarik gabe, akordeak bakarrik',melView:'Melodia ikusi',mv_staff:'Pentagrama',mv_line:'Lerroa',mv_off:'Ez'}};
 for(const l in T9)Object.assign(T[l],T9[l]);
+const T10={
+gl:{tabBaul:'Baúl',baulSearch:'Título, compositor, autor, xénero…',sort:'Orde',s_new:'Novas',s_likes:'Máis gustadas',s_down:'Máis baixadas',kind_tema:'Tema',kind_estrutura:'Estrutura',kind_exercicio:'Exercicio',kind_temas:'Temas',kind_estruturas:'Estruturas',kind_exercicios:'Exercicios',kindH_tema:'unha canción concreta',kindH_estrutura:'unha forma xenérica: blues, II-V-I, anatole…',kindH_exercicio:'práctica de escalas, acordes, ritmo…',baulMine:'As miñas',by:'de',baulAdd:'Engadir ás miñas',like:'Gústame',report:'Denunciar',reportConfirm:'Toca outra vez ⚑ para denunciar esta publicación.',reported:'Grazas, revisarase.',delConfirm:'Toca outra vez para borrala do baúl.',baulErr:'Non se puido conectar co baúl.',baulEmpty:'Aínda non hai nada aquí. Sé a primeira persoa en publicar!',baulAdded:'Engadida ás túas cancións.',more:'Ver máis',loading:'Cargando…',pubThis:'Publicar esta canción no baúl',pubUpd:'Actualizar no baúl',publish:'Publicar no baúl',baulHint:'O baúl é común: todo o mundo pode ver e baixar o que se publica. Para publicar só precisas un código (o mesmo da sincronización), que fai de conta: con el podes editar ou borrar o que publicaches.',pubNeedCode:'Para publicar precisas un código persoal. É o mesmo que se usa para sincronizar as túas cancións entre dispositivos: inventa un (mínimo 6 caracteres) e gárdao ben, porque é a túa conta.',pubIntro:'Comparte os acordes e a estrutura. Non copies letras con dereitos; as melodías, só se son túas ou tradicionais.',title:'Título',composer:'Compositor/a',composerPh:'Tradicional, Jobim, a túa…',kind:'Tipo',genre:'Xénero',author:'O teu nome ou alcume',authorPh:'Como queres asinar',pubOk:'Confirmo que podo compartir isto e que non leva letras con dereitos.',pubOkNeed:'Marca a confirmación para publicar.',pubFill:'Falta o título ou o teu nome.',sending:'Enviando…',pubDone:'Publicada no baúl!',pubErr:'Non se puido publicar. Téntao máis tarde.'},
+es:{tabBaul:'Baúl',baulSearch:'Título, compositor, autor, género…',sort:'Orden',s_new:'Nuevas',s_likes:'Más gustadas',s_down:'Más descargadas',kind_tema:'Tema',kind_estrutura:'Estructura',kind_exercicio:'Ejercicio',kind_temas:'Temas',kind_estruturas:'Estructuras',kind_exercicios:'Ejercicios',kindH_tema:'una canción concreta',kindH_estrutura:'una forma genérica: blues, II-V-I, anatole…',kindH_exercicio:'práctica de escalas, acordes, ritmo…',baulMine:'Las mías',by:'de',baulAdd:'Añadir a las mías',like:'Me gusta',report:'Denunciar',reportConfirm:'Toca otra vez ⚑ para denunciar esta publicación.',reported:'Gracias, se revisará.',delConfirm:'Toca otra vez para borrarla del baúl.',baulErr:'No se pudo conectar con el baúl.',baulEmpty:'Aún no hay nada aquí. ¡Sé la primera persona en publicar!',baulAdded:'Añadida a tus canciones.',more:'Ver más',loading:'Cargando…',pubThis:'Publicar esta canción en el baúl',pubUpd:'Actualizar en el baúl',publish:'Publicar en el baúl',baulHint:'El baúl es común: todo el mundo puede ver y descargar lo que se publica. Para publicar solo necesitas un código (el mismo de la sincronización), que hace de cuenta: con él puedes editar o borrar lo que publicaste.',pubNeedCode:'Para publicar necesitas un código personal. Es el mismo que se usa para sincronizar tus canciones entre dispositivos: invéntate uno (mínimo 6 caracteres) y guárdalo bien, porque es tu cuenta.',pubIntro:'Comparte los acordes y la estructura. No copies letras con derechos; las melodías, solo si son tuyas o tradicionales.',title:'Título',composer:'Compositor/a',composerPh:'Tradicional, Jobim, la tuya…',kind:'Tipo',genre:'Género',author:'Tu nombre o apodo',authorPh:'Cómo quieres firmar',pubOk:'Confirmo que puedo compartir esto y que no lleva letras con derechos.',pubOkNeed:'Marca la confirmación para publicar.',pubFill:'Falta el título o tu nombre.',sending:'Enviando…',pubDone:'¡Publicada en el baúl!',pubErr:'No se pudo publicar. Inténtalo más tarde.'},
+ca:{tabBaul:'Bagul',baulSearch:'Títol, compositor, autor, gènere…',sort:'Ordre',s_new:'Noves',s_likes:'Més agradades',s_down:'Més baixades',kind_tema:'Tema',kind_estrutura:'Estructura',kind_exercicio:'Exercici',kind_temas:'Temes',kind_estruturas:'Estructures',kind_exercicios:'Exercicis',kindH_tema:'una cançó concreta',kindH_estrutura:'una forma genèrica: blues, II-V-I, anatole…',kindH_exercicio:'pràctica d\'escales, acords, ritme…',baulMine:'Les meves',by:'de',baulAdd:'Afegeix a les meves',like:'M\'agrada',report:'Denuncia',reportConfirm:'Toca una altra vegada ⚑ per denunciar aquesta publicació.',reported:'Gràcies, es revisarà.',delConfirm:'Toca una altra vegada per esborrar-la del bagul.',baulErr:'No s\'ha pogut connectar amb el bagul.',baulEmpty:'Encara no hi ha res. Sigues la primera persona a publicar!',baulAdded:'Afegida a les teves cançons.',more:'Veure\'n més',loading:'Carregant…',pubThis:'Publica aquesta cançó al bagul',pubUpd:'Actualitza al bagul',publish:'Publica al bagul',baulHint:'El bagul és comú: tothom pot veure i baixar el que s\'hi publica. Per publicar només cal un codi (el mateix de la sincronització), que fa de compte: amb ell pots editar o esborrar el que has publicat.',pubNeedCode:'Per publicar cal un codi personal. És el mateix que serveix per sincronitzar les teves cançons entre dispositius: inventa\'n un (mínim 6 caràcters) i guarda\'l bé, perquè és el teu compte.',pubIntro:'Comparteix els acords i l\'estructura. No copiïs lletres amb drets; les melodies, només si són teves o tradicionals.',title:'Títol',composer:'Compositor/a',composerPh:'Tradicional, Jobim, la teva…',kind:'Tipus',genre:'Gènere',author:'El teu nom o sobrenom',authorPh:'Com vols signar',pubOk:'Confirmo que puc compartir això i que no porta lletres amb drets.',pubOkNeed:'Marca la confirmació per publicar.',pubFill:'Falta el títol o el teu nom.',sending:'Enviant…',pubDone:'Publicada al bagul!',pubErr:'No s\'ha pogut publicar. Torna-ho a provar més tard.'},
+eu:{tabBaul:'Kutxa',baulSearch:'Izenburua, konpositorea, egilea, generoa…',sort:'Ordena',s_new:'Berriak',s_likes:'Gustukoenak',s_down:'Deskargatuenak',kind_tema:'Kanta',kind_estrutura:'Egitura',kind_exercicio:'Ariketa',kind_temas:'Kantak',kind_estruturas:'Egiturak',kind_exercicios:'Ariketak',kindH_tema:'kanta zehatz bat',kindH_estrutura:'forma orokor bat: bluesa, II-V-I, anatole…',kindH_exercicio:'eskalak, akordeak, erritmoa lantzeko…',baulMine:'Nireak',by:'egilea:',baulAdd:'Gehitu nireetara',like:'Gustuko dut',report:'Salatu',reportConfirm:'Sakatu berriro ⚑ argitalpen hau salatzeko.',reported:'Eskerrik asko, berrikusiko da.',delConfirm:'Sakatu berriro kutxatik ezabatzeko.',baulErr:'Ezin izan da kutxarekin konektatu.',baulEmpty:'Oraindik ez dago ezer. Izan zaitez argitaratzen lehena!',baulAdded:'Zure kantetara gehituta.',more:'Gehiago ikusi',loading:'Kargatzen…',pubThis:'Argitaratu kanta hau kutxan',pubUpd:'Eguneratu kutxan',publish:'Argitaratu kutxan',baulHint:'Kutxa denona da: edonork ikus eta deskarga dezake argitaratzen dena. Argitaratzeko kode bat besterik ez duzu behar (sinkronizaziokoa bera), kontu gisa balio duena: harekin argitaratutakoa edita edo ezaba dezakezu.',pubNeedCode:'Argitaratzeko kode pertsonal bat behar duzu. Zure kantak gailuen artean sinkronizatzeko erabiltzen dena da: asmatu bat (gutxienez 6 karaktere) eta gorde ondo, zure kontua baita.',pubIntro:'Partekatu akordeak eta egitura. Ez kopiatu eskubidedun letrarik; melodiak, zureak edo tradizionalak badira bakarrik.',title:'Izenburua',composer:'Konpositorea',composerPh:'Tradizionala, Jobim, zurea…',kind:'Mota',genre:'Generoa',author:'Zure izena edo ezizena',authorPh:'Nola sinatu nahi duzun',pubOk:'Baieztatzen dut parteka dezakedala eta ez duela eskubidedun letrarik.',pubOkNeed:'Markatu baieztapena argitaratzeko.',pubFill:'Izenburua edo zure izena falta da.',sending:'Bidaltzen…',pubDone:'Kutxan argitaratuta!',pubErr:'Ezin izan da argitaratu. Saiatu geroago.'}};
+for(const l in T10)Object.assign(T[l],T10[l]);
+Object.assign(T.gl,{chg:'Cambio'});Object.assign(T.es,{chg:'Cambio'});Object.assign(T.ca,{chg:'Canvi'});Object.assign(T.eu,{chg:'Aldaketa'});
 
 /* ================= notación ================= */
 const TRO=()=>DB.set.tr|0;
-const dispKey=()=>({pc:(song.key.pc+TRO())%12,minor:song.key.minor});
+let KCTX=null; const curKey=()=>KCTX||song.key;
+function withKey(k,fn){const sv=KCTX;KCTX=k;try{return fn();}finally{KCTX=sv;}}
+function barMeter(sec,bi){let m=sec.meter||song.meter;const M=sec.meta||[];for(let j=0;j<=bi&&j<M.length;j++)if(M[j]&&M[j].ts)m=M[j].ts;return m;}
+function keyAt(si,bi){const sec=song.sections[si];let k=song.key;if(!sec)return k;const M=sec.meta||[];for(let j=0;j<=bi&&j<M.length;j++)if(M[j]&&M[j].key)k=M[j].key;return k;}
+function resizeSec(sec){sec.bars=sec.bars.map((b,i)=>resizeBar(b,meterInfo(barMeter(sec,i)).beats));}
+const dispKey=()=>({pc:(curKey().pc+TRO())%12,minor:curKey().minor});
 const W=s=>{const o=TRO();return o&&s&&s!=='NC'?transposeChord(s,o,useFlats(dispKey())):s;};
 const Cn=s=>{const o=TRO();return o&&s&&s!=='NC'?transposeChord(s,12-o,useFlats(song.key)):s;};
 const LATN={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
@@ -722,7 +748,7 @@ function cparts(str,nx){
   const cf=DB.set.cifra;
   if(cf!=='roman'&&cf!=='nash'&&TRO()){const w=partsOf(W(str));if(w)return {r:noteName(w.l,w.a),q:fmtQ(w.q),b:w.bass?noteName(w.bass[0],w.bass.slice(1)):''};}
   if(cf!=='roman'&&cf!=='nash') return {r:noteName(p.l,p.a),q:fmtQ(p.q),b:p.bass?noteName(p.bass[0],p.bass.slice(1)):''};
-  const c=parseChord(str), deg=pc=>DEG[((pc-song.key.pc)%12+12)%12];
+  const c=parseChord(str), deg=pc=>DEG[((pc-curKey().pc)%12+12)%12];
   const [a,num]=deg(c.root); let q=p.q, r;
   if(cf==='roman'){
     const lower=/^m(?!aj)|^dim/.test(q);
@@ -1247,7 +1273,7 @@ function walkNote(c,nxc){
   if(c.changed||P.wkK!==ch.k){P.wkK=ch.k;return bassPitch(rootOf(ch),last>45?38:last);}
   if(nxc) return approachTo(nxc,last);
   const strong=c.b%2===0;
-  const sc=scaleFor(ch.k,null,song.key);
+  const sc=scaleFor(ch.k,null,curKey());
   const iv=strong||!sc?chordPcs(ch.q).filter(x=>x<12):SCALES[sc.id];
   const cands=[];
   for(const x of iv){const pc=(ch.root+x)%12;for(let m=28;m<=55;m++)if(m%12===pc&&m!==last&&Math.abs(m-last)<=7)cands.push(m);}
@@ -1380,11 +1406,12 @@ function upcoming(si,b,cur){
   return '';
 }
 function tick(){ if(!P.playing||P.done)return; let guard=0; while(P.nextT<AC.currentTime+.16&&!P.done&&guard++<64)stepBeat(); }
-function stepBeat(){
+function stepBeat(){const ps=P.seq&&P.seq[P.si];withKey(ps?keyAt(ps[0],ps[1]):null,stepBeat0);}
+function stepBeat0(){
   const tt=P.nextT; let pos=P.seq[P.si];
   if(!pos||!barAt(P.si)){P.seq=buildSeq();P.si=0;P.beat=0;pos=P.seq[0];if(!pos||!barAt(0)){P.done=true;P.vis.push({t:tt,stop:true});return;}}
   const sec=song.sections[pos[0]], bar=sec.bars[pos[1]];
-  const mi=meterInfo(sec.meter||song.meter), n=bar.length, stE=sec.style&&STY[sec.style]?sec.style:song.style, bd=60/Math.max(30,song.tempo)*(P.count>0?1:ritFactor(stE,n));
+  const mi=meterInfo(barMeter(sec,pos[1])), n=bar.length, stE=sec.style&&STY[sec.style]?sec.style:song.style, bd=60/Math.max(30,song.tempo)*(P.count>0?1:ritFactor(stE,n));
   if(P.count>0){clickSnd(tt,P.count===n);P.vis.push({t:tt,cnt:n-P.count,n});P.count--;P.nextT+=bd;return;}
   if(P.beat>=n)P.beat=0;
   const m=(sec.meta&&sec.meta[pos[1]])||{}, st=sec.style&&STY[sec.style]?sec.style:song.style;
@@ -1473,7 +1500,8 @@ function restingNow(){
   const flat=[]; buildSeq().forEach(([si,bi])=>{const b=song.sections[si].bars[bi];b.forEach(c=>{if(c)flat.push(c);});});
   const ch=flat[0]||''; return {ch,nx:flat.find(x=>x!==ch)||''};
 }
-function paintNow(){
+function paintNow(){withKey(NOW&&NOW.s!=null&&NOW.s>=0?keyAt(NOW.s,NOW.bi):null,paintNow0);}
+function paintNow0(){
   const a=$('#nowch'),b=$('#nextch'),s=$('#scale'); if(!a)return;
   a.innerHTML=NOW.ch?chordHTML(NOW.ch,NOW.nx):'–';
   b.innerHTML=NOW.nx?'→ '+chordHTML(NOW.nx):'';
@@ -1567,13 +1595,13 @@ function playPads(c){
 function playDrone(c){
   const E=curEns(); if(!E.h||c.b!==0||P.bar%2) return;
   const dr=E.h.find(p=>p.mode==='drone'); if(!dr) return;
-  const m=55+((song.key.pc-55)%12+12)%12, d=c.bd*c.n*2+.4;
+  const m=55+((curKey().pc-55)%12+12)%12, d=c.bd*c.n*2+.4;
   sNote(dr.i,m,c.t,d,.24*dr.v,bus.keys); sNote(dr.i,m+7<=67?m+7:m-5,c.t,d,.14*dr.v,bus.keys);
 }
 
 /* ================= cifrado clásico ================= */
 const ROMM={0:['',1],1:['♭',2],2:['',2],3:['',3],4:['♯',3],5:['',4],6:['♯',4],7:['',5],8:['',6],9:['♯',6],10:['♭',7],11:['',7]};
-function clasDeg(pc){const d=((pc-song.key.pc)%12+12)%12;return song.key.minor?ROMM[d]:DEG[d];}
+function clasDeg(pc){const k=curKey(),d=((pc-k.pc)%12+12)%12;return k.minor?ROMM[d]:DEG[d];}
 function romanBase(c,q){const [a,num]=clasDeg(c.root);return a+(/^m(?!aj)|^dim/.test(q)?ROM[num-1].toLowerCase():ROM[num-1]);}
 function clasInfo(str,nx){
   const c=parseChord(str); if(!c||c.nc) return null;
@@ -1770,7 +1798,7 @@ function ritFactor(st,n){
   const left=(li-P.si)*n+(n-P.beat), tot=span*n; return 1+.5*(1-left/tot);
 }
 function finale(te,bd,st){
-  const k=song.key, S=STY[st], jazz=!!(S&&S.jazz);
+  const k=curKey(), S=STY[st], jazz=!!(S&&S.jazz);
   const q=k.minor?(jazz?'m6':'m'):(jazz?'69':''), root=(useFlats(k)?FLAT:SHARP)[k.pc];
   const ch=parseChord(root+q), hold=bd*4;
   if(['balada','pad','vals'].includes(st)){voicing(ch,false).forEach((m,i)=>harm([m],te+i*.07,hold,.62,ch));}
@@ -1882,14 +1910,15 @@ function endRegions(sec){
     for(let x=i;x<=j;x++)res[x]=x===i?'en':'enc';}
   return res;
 }
-function barHTML(sec,si,bar,bi,er,NX){
+function barHTML(sec,si,bar,bi,er,NX){return withKey(keyAt(si,bi),()=>barHTML0(sec,si,bar,bi,er,NX));}
+function barHTML0(sec,si,bar,bi,er,NX){
   const n=bar.length, m=sec.meta[bi]||{}, idx=[]; bar.forEach((c,i)=>{if(c)idx.push(i);});
   let inner=idx.map((i,k)=>`<span class="ch" style="grid-column:${i+1}/${(k+1<idx.length?idx[k+1]:n)+1}">${chordHTML(bar[i],NX&&NX[si+'.'+bi+'.'+i])}</span>`).join('');
   if(!idx.length) inner='<span class="ch" style="grid-column:1/-1">'+SIM+'</span>';
   let wEm=1.6; idx.forEach((i,k)=>{const span=((k+1<idx.length?idx[k+1]:n)-i)/n;wEm=Math.max(wEm,chordEm(bar[i])/span);});
   const cls=['bar']; if(idx.length>=4)cls.push('c4');else if(idx.length===3)cls.push('c3');else if(idx.length===2)cls.push('c2');
   if(m.rs)cls.push('rs'); if(m.re)cls.push('re'); if(er)cls.push(er); if(E&&E.s===si&&E.b===bi)cls.push('sel');
-  const top=(m.end?`<span class="endn">${m.end}.</span>`:'')+(m.fx?`<span class="fxb">${esc(t('fx_'+m.fx))}</span>`:'')+(m.lbl?`<span class="lbl">${esc(m.lbl)}</span>`:'')+(m.re&&m.re!==2?`<span class="rex">×${m.re}</span>`:'');
+  const top=(m.ts?`<span class="tsb"><b>${m.ts.split('/')[0]}</b><b>${m.ts.split('/')[1]}</b></span>`:'')+(m.key?`<span class="kyb">${esc(keyLabel({pc:(m.key.pc+TRO())%12,minor:m.key.minor}))}</span>`:'')+(m.end?`<span class="endn">${m.end}.</span>`:'')+(m.fx?`<span class="fxb">${esc(t('fx_'+m.fx))}</span>`:'')+(m.lbl?`<span class="lbl">${esc(m.lbl)}</span>`:'')+(m.re&&m.re!==2?`<span class="rex">×${m.re}</span>`:'');
   const mv=melSVG(sec,bi,n); if(mv||(DB.set.melView!=='off'&&sec.mel&&sec.mel.some(b=>b&&b.length)))cls.push((DB.set.melView||'staff')==='staff'?'hst':'hm');
   return `<button class="${cls.join(' ')}" data-a="bar" data-s="${si}" data-b="${bi}" style="--nb:${n};--w:${wEm.toFixed(2)}">${mv}${top?`<span class="bt">${top}</span>`:''}${m.rs?'<i class="rg s"></i>':''}${m.re?'<i class="rg e"></i>':''}<span class="chs" style="--n:${n}">${inner}</span><span class="tk" style="--n:${n}">${'<i></i>'.repeat(n)}</span></button>`;
 }
@@ -1901,14 +1930,13 @@ function spell(m,fl){const nm=(fl?FLAT:SHARP)[((m%12)+12)%12];const L=nm[0],a=nm
 function restSplit(q){const out=[];for(const v of [4,3,2,1.5,1,.75,.5,.25,.125]){while(q>=v-.001){out.push(v);q-=v;}}return out;}
 function drawStaves(){
   const els=document.querySelectorAll('#chart .mst'); if(!els.length) return;
-  const ks=keySig(song.key), fl=useFlats(song.key), ksL={};
-  (ks.fl?FLO:SHO).slice(0,ks.n).split('').forEach(L=>ksL[L]=ks.fl?-1:1);
-  let prevTop=null; const secShift={};
+  let prevTop=null, prevKey=null; const secShift={};
   els.forEach(el=>{
     const si=+el.dataset.s, bi=+el.dataset.b, sec=song.sections[si]; if(!sec) return;
-    const bar=el.parentElement, top=bar.offsetTop, rowStart=prevTop===null||Math.abs(top-prevTop)>4; prevTop=top;
-    const W0=Math.max(30,el.clientWidth), k=Math.max(1,Math.min(1.7,W0/150)), w=W0/k, H=46, meter=sec.meter||song.meter, n=meterInfo(meter).beats, qpb=melQPB(meter);
-    if(secShift[si]==null){let lo=99,hi=0;(sec.mel||[]).forEach(b=>(b||[]).forEach(e=>{const st=spell(e[2],fl).step;lo=Math.min(lo,st);hi=Math.max(hi,st);}));
+    const kk=keyAt(si,bi), ks=keySig(kk), fl=useFlats(kk), ksL={}; (ks.fl?FLO:SHO).slice(0,ks.n).split('').forEach(L=>ksL[L]=ks.fl?-1:1);
+    const bar=el.parentElement, top=bar.offsetTop, kch=prevKey!==null&&(prevKey.pc!==kk.pc||prevKey.minor!==kk.minor), rowStart=prevTop===null||Math.abs(top-prevTop)>4||kch; prevTop=top; prevKey=kk;
+    const W0=Math.max(30,el.clientWidth), k=Math.max(1,Math.min(1.7,W0/150)), w=W0/k, H=46, meter=barMeter(sec,bi), n=meterInfo(meter).beats, qpb=melQPB(meter);
+    if(secShift[si]==null){let lo=99,hi=0;(sec.mel||[]).forEach(b=>(b||[]).forEach(e=>{const st=spell(e[2],useFlats(song.key)).step;lo=Math.min(lo,st);hi=Math.max(hi,st);}));
       secShift[si]=hi>42&&lo>32?-7:lo<24&&hi<36?7:0;}
     const sh=secShift[si], Y=st=>31-(st+sh-30)*2.5;
     let o=''; const ln=(x1,y1,x2,y2,wd=1,c='currentColor')=>o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${wd}"/>`;
@@ -2021,6 +2049,7 @@ function renderEditor(){
     body=`<div class="row rr">${lab('repeat')}<div class="seg"><button class="k${m.rs?' on':''}" data-a="tglRs" aria-label="‖:">‖:</button><button class="k${m.re?' on':''}" data-a="tglRe" aria-label=":‖">:‖</button>${[2,3,4].map(x=>`<button class="k${m.re===x?' on':''}" data-a="reTimes" data-v="${x}">×${x}</button>`).join('')}</div></div>
     <div class="row rr">${lab('ending')}<div class="seg">${[0,1,2,3].map(x=>`<button class="k${(m.end|0)===x?' on':''}" data-a="setEnd" data-v="${x}">${x?x+'.':'–'}</button>`).join('')}</div></div>
     <div class="row rr">${lab('fx')}<div class="seg">${['','stop','break','fill'].map(x=>`<button class="k txt${(m.fx||'')===x?' on':''}" data-a="setFx" data-v="${x}">${esc(t(x?'fx_'+x:'fx_none'))}</button>`).join('')}</div></div>
+    <div class="row rr">${lab('chg')}<div class="g2s"><select data-c="barTs" aria-label="${esc(t('meter'))}"><option value="">${esc(t('meter'))}: –</option>${METERS.map(x=>`<option value="${x}"${m.ts===x?' selected':''}>${t('meter')}: ${x}</option>`).join('')}</select><select data-c="barKey" aria-label="${esc(t('key'))}"><option value="">${esc(t('key'))}: –</option>${[0,1].map(mn=>[...Array(12)].map((_,pc)=>`<option value="${pc}${mn?'m':''}"${m.key&&m.key.pc===pc&&!!m.key.minor===!!mn?' selected':''}>${esc(t('key'))}: ${esc(keyLabel({pc:(pc+TRO())%12,minor:!!mn}))}</option>`).join('')).join('')}</select></div></div>
     <div class="row rr">${lab('label')}<input id="lbltxt" data-c="lblText" value="${esc(m.lbl||'')}" placeholder="${esc(t('lblph'))}" maxlength="24" autocomplete="off" aria-label="${esc(t('label'))}"></div>
     <div class="row" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button class="k txt" data-a="insBefore">${esc(t('insBefore'))}</button><button class="k txt" data-a="insAfter">${esc(t('insAfter'))}</button><button class="k txt" data-a="delBar"${sec.bars.length<2?' disabled':''}>${esc(t('delbar'))}</button><button class="k txt" data-a="copyBar">${esc(t('copy'))}</button><button class="k txt" data-a="pasteBar"${CLIP?'':' disabled'}>${esc(t('paste'))}</button></div>`;
   }else{
@@ -2096,7 +2125,7 @@ function sheetSection(si){
   <p class="note">${t('txthint')}</p>
   <textarea id="sec-txt" spellcheck="false" autocapitalize="off" aria-label="${esc(t('txthint'))}">${esc(sec.bars.map(b=>barText(b.map(c=>inputChord(W(c))))).join(' | '))}</textarea>
   <p class="note">${esc(t('melHint'))}</p>
-  <textarea id="sec-mel" class="mel-t" spellcheck="false" autocapitalize="off" aria-label="${esc(t('mel'))}" placeholder="${esc(t('mel'))}">${esc(melText(sec.mel,sec.bars.length,meterInfo(sec.meter||song.meter).beats,sec.meter||song.meter,useFlats(song.key),DB.set.notes==='en'?'en':DB.set.notes))}</textarea>
+  <textarea id="sec-mel" class="mel-t" spellcheck="false" autocapitalize="off" aria-label="${esc(t('mel'))}" placeholder="${esc(t('mel'))}">${esc(melText(sec.mel,sec.bars.length,i=>sec.bars[i]?sec.bars[i].length:meterInfo(barMeter(sec,i)).beats,i=>barMeter(sec,Math.min(i,sec.bars.length-1)),useFlats(song.key),DB.set.notes==='en'?'en':DB.set.notes))}</textarea>
   <button class="btn pri" data-a="secApply" data-s="${si}">${t('apply')}</button>
   <div class="g4"><button class="btn" data-a="secUp" data-s="${si}"${si?'':' disabled'}>${t('up')}</button><button class="btn" data-a="secDown" data-s="${si}"${si<song.sections.length-1?'':' disabled'}>${t('down')}</button><button class="btn" data-a="secDup" data-s="${si}">${t('dup')}</button><button class="btn" data-a="secToForm" data-s="${si}">+ ${esc(t('form'))}</button></div>
   <button class="btn dng" data-a="secDel" data-s="${si}"${song.sections.length<2?' disabled':''}>${t('delsec')}</button>`);
@@ -2143,6 +2172,135 @@ function sheetSettings(){
   <label class="chk"><input type="checkbox" id="s-melon" data-c="melOn"${DB.set.melOn!==false?' checked':''}>${t('melOn')}</label>`);
 }
 let impList=[];
+/* ================= baúl común ================= */
+const BAUL={q:'',kind:'',sort:'new',rows:[],busy:false,err:'',open:null,more:false};
+const KINDS=['tema','estrutura','exercicio'];
+const GENRES=['Jazz','Blues','Bossa nova','Latin','Pop','Rock','Funk','Soul','Folk','Tradicional','Clásica','Música galega','Infantil','Villancico'];
+const normTxt=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function devId(){if(!DB.set.dev){DB.set.dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);persist();}return DB.set.dev;}
+let baulT=0;
+async function baulLoad(more){
+  BAUL.busy=true; BAUL.err=''; if(!more)BAUL.rows=[]; paintBaul();
+  try{
+    const rows=await rpc('vamp_pub_list',{p_q:normTxt(BAUL.q).trim(),p_kind:BAUL.kind,p_sort:BAUL.sort,p_owner_code:DB.set.code||null,p_limit:40,p_offset:more?BAUL.rows.length:0});
+    BAUL.rows=(more?BAUL.rows:[]).concat(rows||[]); BAUL.more=(rows||[]).length===40;
+  }catch(e){BAUL.err=t('baulErr');}
+  BAUL.busy=false; paintBaul();
+}
+function baulRow(r){
+  const liked=(DB.set.liked||[]).includes(r.id), op=BAUL.open===r.id;
+  return `<div class="bi${op?' op':''}"><button class="li" data-a="baulOpen" data-id="${r.id}"><span>${esc(r.title)}${r.composer?` <small class="mcat">· ${esc(r.composer)}</small>`:''}</span>
+    <small><b class="kd k-${esc(r.kind)}">${esc(t('kind_'+r.kind))}</b> ${esc([r.key,r.meter,r.style?styleName(r.style):'',r.genre].filter(Boolean).join(' · '))}<br>${esc(t('by'))} ${esc(r.author||'—')} · ♥ ${r.likes} · ↓ ${r.downloads}</small></button>
+    ${op?`<div class="ba"><button class="btn pri" data-a="baulGet" data-id="${r.id}">${t('baulAdd')}</button><button class="btn${liked?' on':''}" data-a="baulLike" data-id="${r.id}" aria-pressed="${liked}">♥ ${t('like')}</button>${r.mine?`<button class="btn dng" data-a="baulDel" data-id="${r.id}">${t('del')}</button>`:`<button class="btn" data-a="baulRep" data-id="${r.id}" title="${esc(t('report'))}">⚑</button>`}</div>`:''}</div>`;
+}
+function paintBaul(){
+  const el=$('#baul-list'); if(!el)return;
+  el.innerHTML=BAUL.err?`<p class="note" style="color:var(--danger)">${esc(BAUL.err)}</p>`:
+    (BAUL.rows.length?BAUL.rows.map(baulRow).join(''):(BAUL.busy?`<p class="note">${t('loading')}</p>`:`<p class="note">${t('baulEmpty')}</p>`))+
+    (BAUL.more&&!BAUL.busy?`<button class="btn" data-a="baulMore">${t('more')}</button>`:'');
+}
+function baulTabHTML(){
+  const kinds=[['',t('all2')],...KINDS.map(k=>[k,t('kind_'+k+'s')]),...(DB.set.code?[['mine',t('baulMine')]]:[])];
+  return `<div class="chips">${kinds.map(([k,l],i)=>`<button class="chip${BAUL.kind===k?' on':''}" data-a="baulKind" data-v="${k}" style="--c:var(--c${i%6+1})">${esc(l)}</button>`).join('')}</div>
+  <div class="g2b"><input type="search" id="baul-q" data-c="baulQ" value="${esc(BAUL.q)}" placeholder="${t('baulSearch')}" aria-label="${t('search')}" autocomplete="off">
+  <select data-c="baulSort" aria-label="${t('sort')}">${[['new',t('s_new')],['likes',t('s_likes')],['down',t('s_down')],['az','A–Z']].map(([v,l])=>`<option value="${v}"${BAUL.sort===v?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
+  <div class="list" id="baul-list"></div>
+  <button class="btn pri" data-a="pubSheet">⇪ ${t(song&&song.pubId?'pubUpd':'pubThis')}</button>
+  <p class="note">${t('baulHint')}</p>`;
+}
+function sheetPublish(){
+  SHEET='pub';
+  if(!DB.set.code){openSheet(`<h2>${t('publish')}${closeBtn()}</h2><p class="note">${t('pubNeedCode')}</p>
+    <div class="g2"><input type="text" id="sync-code" placeholder="${t('codeph')}" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('codeph')}"><button class="btn pri" data-a="syncOnPub">${t('connect')}</button></div>`);return;}
+  const g=song.pub||{};
+  openSheet(`<h2>${t('publish')}${closeBtn()}</h2>
+  <p class="note">${t('pubIntro')}</p>
+  <label class="fld"><span>${t('title')}</span><input type="text" id="pub-title" value="${esc(song.title||'')}" maxlength="120"></label>
+  <label class="fld"><span>${t('composer')}</span><input type="text" id="pub-comp" value="${esc(g.composer||'')}" maxlength="80" placeholder="${esc(t('composerPh'))}"></label>
+  <label class="fld"><span>${t('kind')}</span><select id="pub-kind">${KINDS.map(k=>`<option value="${k}"${(g.kind||'tema')===k?' selected':''}>${esc(t('kind_'+k))} — ${esc(t('kindH_'+k))}</option>`).join('')}</select></label>
+  <label class="fld"><span>${t('genre')}</span><input type="text" id="pub-genre" list="genres" value="${esc(g.genre||'')}" maxlength="40"><datalist id="genres">${GENRES.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+  <label class="fld"><span>${t('author')}</span><input type="text" id="pub-author" value="${esc(DB.set.author||'')}" maxlength="40" placeholder="${esc(t('authorPh'))}"></label>
+  <label class="chk"><input type="checkbox" id="pub-ok">${t('pubOk')}</label>
+  <p class="note" id="pub-st"></p>
+  <button class="btn pri big" data-a="pubGo">⇪ ${t(song.pubId?'pubUpd':'publish')}</button>`);
+}
+async function publishSong(){
+  const st=$('#pub-st'), title=$('#pub-title').value.trim(), author=$('#pub-author').value.trim();
+  if(!$('#pub-ok').checked){st.textContent=t('pubOkNeed');return;}
+  if(!title||!author){st.textContent=t('pubFill');return;}
+  const meta={composer:$('#pub-comp').value.trim(),kind:$('#pub-kind').value,genre:$('#pub-genre').value.trim()};
+  DB.set.author=author; song.title=title; song.pub=meta;
+  const data=JSON.parse(JSON.stringify(song)); delete data.pubId; delete data.pub; delete data.upd; data.keyLabel=keyLabel(song.key);
+  const norm=normTxt([title,meta.composer,author,meta.genre,styleName(song.style),t('kind_'+meta.kind),keyLabel(song.key)].join(' '));
+  st.textContent=t('sending');
+  try{
+    const id=await rpc('vamp_pub_save',{p_code:DB.set.code,p_id:song.pubId||null,p_author:author,p_title:title,p_composer:meta.composer,p_kind:meta.kind,p_genre:meta.genre,p_norm:norm,p_data:data});
+    song.pubId=id; changed();
+    BAUL.kind='';BAUL.q='';BAUL.sort='new'; LIBTAB='baul'; sheetLib(); toast(t('pubDone'));
+  }catch(e){st.textContent=t('pubErr');}
+}
+/* ================= manual ================= */
+const MANUAL={
+gl:[
+['Primeiros pasos','<p>Acordarche toca un acompañamento (batería, baixo e harmonía) para que improvises ou acompañes por riba. Toca <b>▶</b> para escoitar a canción aberta e <b>☰</b> (abaixo á dereita) para abrir <b>Cancións</b>: as túas, os <b>Modelos</b> que trae a app e o <b>Baúl</b> común.</p><p>O título edítase tocándoo na cabeceira. Todo se garda só neste dispositivo; para telo noutros, mira <i>Sincronización</i>.</p>'],
+['Ton, compás, estilo e tempo','<p>As catro caixas de arriba cambian a canción enteira. <b>Ton</b> transporta todos os acordes. <b>Compás</b> cambia os tempos de cada compás. <b>Estilo</b> é o ritmo do acompañamento (swing, bossa, pop, valse, muiñeira, marcha…).</p><p><b>Tempo</b> son pulsacións por minuto. O pulso é a figura que se conta: negra en 2/4, 3/4 e 4/4; negra con puntiño en 6/8, 9/8 e 12/8. Podes marcalo tocando co dedo (<i>tap</i>).</p>'],
+['Estrutura e seccións','<p>Unha canción ten seccións (Intro, A, B, Estribillo…) e unha <b>estrutura</b> que di en que orde soan. Toca o lapis da estrutura para engadir, mover ou quitar seccións, cambiar cantas veces soa cada unha e marcar as que só soan na 1.ª volta (como unha introdución).</p><p>Na estrutura tamén escolles cantas <b>voltas</b> dá a canción enteira (ou sen fin). Cada sección pode ter o seu propio compás, estilo, dinámica (p, mf, f) e conxunto: toca os tres puntos á dereita do seu nome. Desde aí tamén podes escribir toda a sección de vez en texto, separando compases con <code>|</code>.</p>'],
+['Escribir acordes','<p>Toca un compás para abrir o editor. Na lapela <b>Acorde</b> escolles o tempo do compás, a nota, a alteración e o tipo (m, 7, maj7, ø…), ou escríbelo directamente: <code>Am7</code>, <code>Lam7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> é sen acorde. Un compás baleiro repite o anterior (%).</p><p>En Axustes podes ver os acordes con nomes americanos (C D E), latinos (Do Re Mi) ou alemáns, en graos romanos, cifrado clásico ou números de Nashville, e para instrumentos transpositores (Si♭, Mi♭, Fa).</p>'],
+['Repeticións, casillas e cambios','<p>Na lapela <b>Compás</b> do editor pos barras de repetición (‖: :‖ e ×2, ×3, ×4), casillas de 1.ª, 2.ª e 3.ª vez, efectos (stop, break, redobre) e unha etiqueta de texto (por exemplo, un anaco da letra).</p><p><b>Cambio</b>: desde ese compás ata o final da sección pódese cambiar o <b>compás</b> (por exemplo, un 3/4 dentro dun 4/4) ou a <b>tonalidade</b> (unha modulación). O cambio de ton serve para os graos, as escalas suxeridas e a armadura da melodía; non transporta os acordes. Se queres que unha sección enteira estea noutro ton ou compás, pon o cambio no seu primeiro compás.</p>'],
+['Melodía','<p>Cada sección pode levar melodía. Nos tres puntos da sección, no recadro <b>Melodía</b>, escribe as notas separadas por espazos e os compases con <code>|</code>: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Duracións: <code>:1</code> redonda, <code>:2</code> branca, <code>:4</code> negra, <code>:8</code> corchea, <code>:16</code> semicorchea, e un punto para o puntiño (<code>:4.</code>). Se un compás non leva duracións, as notas repártense por igual. <code>-</code> é silencio, <code>_</code> alonga a nota anterior, <code>\'</code> sobe unha oitava e <code>,</code> baixa. Cada nota vai á máis próxima da anterior.</p><p>O botón <b>♪</b> acende ou apaga a melodía. En Axustes escolles o seu son, o volume, como se ve (pentagrama, liña ou nada) e cando soa: sempre, só na 1.ª volta, ou unha si e outra non para que a toques ti.</p>'],
+['Practicar','<p>As frechas en círculo dunha sección fan que soe só ela en bucle. En Axustes podes subir o tempo ou cambiar de ton en cada volta (medio ton, ciclo de cuartas ou ao chou), poñer conta previa e escoller o final automático (coda, ritardando, acorde final).</p><p>Abaixo vese a <b>escala suxerida</b> para improvisar sobre o acorde que soa. Tocando o acorde grande do reprodutor ves como se toca no piano ou na guitarra.</p>'],
+['Son e estilos','<p>O <b>conxunto</b> escolle os instrumentos (trío de jazz, combo, orquestra, pop, rock, folk…). En Axustes axustas o volume de batería, baixo, harmonía e melodía, e canta <b>variedade</b> ten o acompañamento: cada estilo ten varios patróns que se van alternando.</p><p>Tamén podes crear <b>estilos propios</b> debuxando o ritmo da batería, do baixo e da harmonía nunha grella.</p>'],
+['Gravar','<p>O botón <b>● Gravar</b> grava o micro xunto co acompañamento. Mellor con auriculares. Se a túa parte queda atrasada, cambia a <b>compensación</b> en <i>Tomas</i>. As tomas gárdanse no dispositivo e pódense escoitar, descargar ou borrar.</p>'],
+['Importar e exportar','<p>En Cancións → <b>Importar</b> podes pegar unha ligazón <code>irealb://</code> de iReal Pro ou escoller un ficheiro: o <code>.html</code> que exporta iReal Pro, un <code>.json</code> de Acordarche ou un <b>MIDI</b> (<code>.mid</code>). Do MIDI escolles a pista da melodía; os acordes sácanse das outras pistas e conviña revisalos.</p><p><b>Exportar</b> dá o texto da canción para copialo e pasalo a outra persoa.</p>'],
+['Baúl común','<p>O <b>Baúl</b> é unha biblioteca compartida por toda a xente que usa Acordarche. Podes buscar por título, compositor, autor ou xénero, filtrar entre <b>temas</b> (cancións concretas), <b>estruturas</b> (formas xenéricas como un blues ou un II-V-I) e <b>exercicios</b>, e ordenar por novas, máis gustadas ou máis baixadas. Toca unha para engadila ás túas, darlle ♥ ou denunciala.</p><p>Para <b>publicar</b> abre a túa canción e toca «Publicar esta canción no baúl». Precisas o teu código (fai de conta) e un nome para asinar. Co mesmo código podes actualizar ou borrar o que publicaches. Comparte acordes e estrutura; non copies letras con dereitos.</p>'],
+['Sincronización e o teu código','<p>En Cancións, abaixo, podes conectar un <b>código persoal</b> (invéntao, mínimo 6 caracteres). Con el as túas cancións gárdanse na nube e aparecen en calquera dispositivo onde poñas o mesmo código. Ese código tamén é a túa conta no Baúl: gárdao ben e non o compartas.</p>']],
+es:[
+['Primeros pasos','<p>Acordarche toca un acompañamiento (batería, bajo y armonía) para que improvises o acompañes encima. Toca <b>▶</b> para escuchar la canción abierta y <b>☰</b> (abajo a la derecha) para abrir <b>Canciones</b>: las tuyas, los <b>Modelos</b> que trae la app y el <b>Baúl</b> común.</p><p>El título se edita tocándolo en la cabecera. Todo se guarda solo en este dispositivo; para tenerlo en otros, mira <i>Sincronización</i>.</p>'],
+['Tono, compás, estilo y tempo','<p>Las cuatro cajas de arriba cambian la canción entera. <b>Tono</b> transporta todos los acordes. <b>Compás</b> cambia los tiempos de cada compás. <b>Estilo</b> es el ritmo del acompañamiento (swing, bossa, pop, vals, muiñeira, marcha…).</p><p><b>Tempo</b> son pulsaciones por minuto. El pulso es la figura que se cuenta: negra en 2/4, 3/4 y 4/4; negra con puntillo en 6/8, 9/8 y 12/8. Puedes marcarlo tocando con el dedo (<i>tap</i>).</p>'],
+['Estructura y secciones','<p>Una canción tiene secciones (Intro, A, B, Estribillo…) y una <b>estructura</b> que dice en qué orden suenan. Toca el lápiz de la estructura para añadir, mover o quitar secciones, cambiar cuántas veces suena cada una y marcar las que solo suenan en la 1.ª vuelta (como una introducción).</p><p>En la estructura también eliges cuántas <b>vueltas</b> da la canción entera (o sin fin). Cada sección puede tener su propio compás, estilo, dinámica (p, mf, f) y conjunto: toca los tres puntos a la derecha de su nombre. Desde ahí también puedes escribir toda la sección de golpe en texto, separando compases con <code>|</code>.</p>'],
+['Escribir acordes','<p>Toca un compás para abrir el editor. En la pestaña <b>Acorde</b> eliges el tiempo del compás, la nota, la alteración y el tipo (m, 7, maj7, ø…), o lo escribes directamente: <code>Am7</code>, <code>Lam7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> es sin acorde. Un compás vacío repite el anterior (%).</p><p>En Ajustes puedes ver los acordes con nombres americanos (C D E), latinos (Do Re Mi) o alemanes, en grados romanos, cifrado clásico o números de Nashville, y para instrumentos transpositores (Si♭, Mi♭, Fa).</p>'],
+['Repeticiones, casillas y cambios','<p>En la pestaña <b>Compás</b> del editor pones barras de repetición (‖: :‖ y ×2, ×3, ×4), casillas de 1.ª, 2.ª y 3.ª vez, efectos (stop, break, redoble) y una etiqueta de texto (por ejemplo, un trozo de la letra).</p><p><b>Cambio</b>: desde ese compás hasta el final de la sección se puede cambiar el <b>compás</b> (por ejemplo, un 3/4 dentro de un 4/4) o la <b>tonalidad</b> (una modulación). El cambio de tono sirve para los grados, las escalas sugeridas y la armadura de la melodía; no transporta los acordes. Si quieres que una sección entera esté en otro tono o compás, pon el cambio en su primer compás.</p>'],
+['Melodía','<p>Cada sección puede llevar melodía. En los tres puntos de la sección, en el recuadro <b>Melodía</b>, escribe las notas separadas por espacios y los compases con <code>|</code>: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Duraciones: <code>:1</code> redonda, <code>:2</code> blanca, <code>:4</code> negra, <code>:8</code> corchea, <code>:16</code> semicorchea, y un punto para el puntillo (<code>:4.</code>). Si un compás no lleva duraciones, las notas se reparten por igual. <code>-</code> es silencio, <code>_</code> alarga la nota anterior, <code>\'</code> sube una octava y <code>,</code> baja. Cada nota va a la más cercana de la anterior.</p><p>El botón <b>♪</b> enciende o apaga la melodía. En Ajustes eliges su sonido, el volumen, cómo se ve (pentagrama, línea o nada) y cuándo suena: siempre, solo en la 1.ª vuelta, o una sí y otra no para que la toques tú.</p>'],
+['Practicar','<p>Las flechas en círculo de una sección hacen que suene solo ella en bucle. En Ajustes puedes subir el tempo o cambiar de tono en cada vuelta (medio tono, ciclo de cuartas o al azar), poner cuenta previa y elegir el final automático (coda, ritardando, acorde final).</p><p>Abajo se ve la <b>escala sugerida</b> para improvisar sobre el acorde que suena. Tocando el acorde grande del reproductor ves cómo se toca en el piano o en la guitarra.</p>'],
+['Sonido y estilos','<p>El <b>conjunto</b> elige los instrumentos (trío de jazz, combo, orquesta, pop, rock, folk…). En Ajustes ajustas el volumen de batería, bajo, armonía y melodía, y cuánta <b>variedad</b> tiene el acompañamiento: cada estilo tiene varios patrones que se van alternando.</p><p>También puedes crear <b>estilos propios</b> dibujando el ritmo de la batería, del bajo y de la armonía en una cuadrícula.</p>'],
+['Grabar','<p>El botón <b>● Grabar</b> graba el micro junto con el acompañamiento. Mejor con auriculares. Si tu parte queda retrasada, cambia la <b>compensación</b> en <i>Tomas</i>. Las tomas se guardan en el dispositivo y se pueden escuchar, descargar o borrar.</p>'],
+['Importar y exportar','<p>En Canciones → <b>Importar</b> puedes pegar un enlace <code>irealb://</code> de iReal Pro o elegir un archivo: el <code>.html</code> que exporta iReal Pro, un <code>.json</code> de Acordarche o un <b>MIDI</b> (<code>.mid</code>). Del MIDI eliges la pista de la melodía; los acordes se sacan de las otras pistas y conviene revisarlos.</p><p><b>Exportar</b> da el texto de la canción para copiarlo y pasárselo a otra persona.</p>'],
+['Baúl común','<p>El <b>Baúl</b> es una biblioteca compartida por toda la gente que usa Acordarche. Puedes buscar por título, compositor, autor o género, filtrar entre <b>temas</b> (canciones concretas), <b>estructuras</b> (formas genéricas como un blues o un II-V-I) y <b>ejercicios</b>, y ordenar por nuevas, más gustadas o más descargadas. Toca una para añadirla a las tuyas, darle ♥ o denunciarla.</p><p>Para <b>publicar</b> abre tu canción y toca «Publicar esta canción en el baúl». Necesitas tu código (hace de cuenta) y un nombre para firmar. Con el mismo código puedes actualizar o borrar lo que publicaste. Comparte acordes y estructura; no copies letras con derechos.</p>'],
+['Sincronización y tu código','<p>En Canciones, abajo, puedes conectar un <b>código personal</b> (invéntalo, mínimo 6 caracteres). Con él tus canciones se guardan en la nube y aparecen en cualquier dispositivo donde pongas el mismo código. Ese código también es tu cuenta en el Baúl: guárdalo bien y no lo compartas.</p>']],
+ca:[
+['Primers passos','<p>Acordarche toca un acompanyament (bateria, baix i harmonia) perquè improvisis o acompanyis a sobre. Toca <b>▶</b> per escoltar la cançó oberta i <b>☰</b> (a baix a la dreta) per obrir <b>Cançons</b>: les teves, els <b>Models</b> de l\'app i el <b>Bagul</b> comú.</p><p>El títol s\'edita tocant-lo a la capçalera. Tot es desa només en aquest dispositiu; per tenir-ho en altres, mira <i>Sincronització</i>.</p>'],
+['To, compàs, estil i tempo','<p>Les quatre caixes de dalt canvien tota la cançó. <b>To</b> transporta tots els acords. <b>Compàs</b> canvia els temps de cada compàs. <b>Estil</b> és el ritme de l\'acompanyament (swing, bossa, pop, vals, muiñeira, marxa…).</p><p><b>Tempo</b> són pulsacions per minut. El pols és la figura que es compta: negra en 2/4, 3/4 i 4/4; negra amb punt en 6/8, 9/8 i 12/8. El pots marcar tocant amb el dit (<i>tap</i>).</p>'],
+['Estructura i seccions','<p>Una cançó té seccions (Intro, A, B, Tornada…) i una <b>estructura</b> que diu en quin ordre sonen. Toca el llapis de l\'estructura per afegir, moure o treure seccions, canviar quantes vegades sona cadascuna i marcar les que només sonen a la 1a volta.</p><p>A l\'estructura també tries quantes <b>voltes</b> fa la cançó (o sense fi). Cada secció pot tenir el seu compàs, estil, dinàmica (p, mf, f) i conjunt: toca els tres punts a la dreta del nom. Des d\'allà també pots escriure tota la secció en text, separant compassos amb <code>|</code>.</p>'],
+['Escriure acords','<p>Toca un compàs per obrir l\'editor. A la pestanya <b>Acord</b> tries el temps, la nota, l\'alteració i el tipus (m, 7, maj7, ø…), o l\'escrius directament: <code>Am7</code>, <code>Lam7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> és sense acord. Un compàs buit repeteix l\'anterior (%).</p><p>A Configuració pots veure els acords amb noms americans (C D E), llatins (Do Re Mi) o alemanys, en graus romans, xifrat clàssic o números de Nashville, i per a instruments transpositors.</p>'],
+['Repeticions, caselles i canvis','<p>A la pestanya <b>Compàs</b> de l\'editor poses barres de repetició (‖: :‖ i ×2, ×3, ×4), caselles de 1a, 2a i 3a vegada, efectes (stop, break, redoble) i una etiqueta de text.</p><p><b>Canvi</b>: des d\'aquell compàs fins al final de la secció pots canviar el <b>compàs</b> (per exemple, un 3/4 dins d\'un 4/4) o la <b>tonalitat</b> (una modulació). El canvi de to serveix per als graus, les escales suggerides i l\'armadura de la melodia; no transporta els acords. Si vols tota una secció en un altre to o compàs, posa el canvi al primer compàs.</p>'],
+['Melodia','<p>Cada secció pot portar melodia. Als tres punts de la secció, al requadre <b>Melodia</b>, escriu les notes separades per espais i els compassos amb <code>|</code>: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Durades: <code>:1</code> rodona, <code>:2</code> blanca, <code>:4</code> negra, <code>:8</code> corxera, <code>:16</code> semicorxera, i un punt per al punt (<code>:4.</code>). Si un compàs no porta durades, les notes es reparteixen igual. <code>-</code> és silenci, <code>_</code> allarga la nota anterior, <code>\'</code> puja una octava i <code>,</code> baixa.</p><p>El botó <b>♪</b> encén o apaga la melodia. A Configuració tries el so, el volum, com es veu (pentagrama, línia o res) i quan sona: sempre, només a la 1a volta, o una sí i una no perquè la toquis tu.</p>'],
+['Practicar','<p>Les fletxes en cercle d\'una secció la fan sonar sola en bucle. A Configuració pots pujar el tempo o canviar de to a cada volta, posar compte previ i triar el final automàtic.</p><p>A baix es veu l\'<b>escala suggerida</b> per improvisar sobre l\'acord que sona. Tocant l\'acord gran del reproductor veus com es toca al piano o a la guitarra.</p>'],
+['So i estils','<p>El <b>conjunt</b> tria els instruments (trio de jazz, combo, orquestra, pop, rock, folk…). A Configuració ajustes el volum de bateria, baix, harmonia i melodia, i quanta <b>varietat</b> té l\'acompanyament.</p><p>També pots crear <b>estils propis</b> dibuixant el ritme en una graella.</p>'],
+['Enregistrar','<p>El botó <b>● Enregistra</b> grava el micro juntament amb l\'acompanyament. Millor amb auriculars. Si la teva part queda endarrerida, canvia la <b>compensació</b> a <i>Preses</i>. Les preses es desen al dispositiu.</p>'],
+['Importar i exportar','<p>A Cançons → <b>Importa</b> pots enganxar un enllaç <code>irealb://</code> o triar un fitxer: el <code>.html</code> d\'iReal Pro, un <code>.json</code> d\'Acordarche o un <b>MIDI</b> (<code>.mid</code>). Del MIDI tries la pista de la melodia; els acords es treuen de les altres pistes i convé revisar-los.</p>'],
+['Bagul comú','<p>El <b>Bagul</b> és una biblioteca compartida per tothom que fa servir Acordarche. Pots cercar per títol, compositor, autor o gènere, filtrar entre <b>temes</b>, <b>estructures</b> (formes genèriques com un blues o un II-V-I) i <b>exercicis</b>, i ordenar per noves, més agradades o més baixades.</p><p>Per <b>publicar</b> obre la teva cançó i toca «Publica aquesta cançó al bagul». Necessites el teu codi (fa de compte) i un nom per signar. Amb el mateix codi pots actualitzar o esborrar el que has publicat. No copiïs lletres amb drets.</p>'],
+['Sincronització i el teu codi','<p>A Cançons, a baix, pots connectar un <b>codi personal</b> (inventa\'l, mínim 6 caràcters). Amb ell les teves cançons es desen al núvol i apareixen a qualsevol dispositiu amb el mateix codi. També és el teu compte al Bagul: guarda\'l bé.</p>']],
+eu:[
+['Lehen urratsak','<p>Acordarchek laguntza bat jotzen du (bateria, baxua eta harmonia) gainean inprobisatzeko edo laguntzeko. Sakatu <b>▶</b> irekitako kanta entzuteko eta <b>☰</b> (behean eskuinean) <b>Kantak</b> irekitzeko: zureak, aplikazioaren <b>Ereduak</b> eta denon <b>Kutxa</b>.</p><p>Izenburua goiburuan sakatuta editatzen da. Dena gailu honetan bakarrik gordetzen da; beste batzuetan izateko, ikusi <i>Sinkronizazioa</i>.</p>'],
+['Tonua, konpasa, estiloa eta tempoa','<p>Goiko lau koadroek kanta osoa aldatzen dute. <b>Tonuak</b> akorde guztiak transposatzen ditu. <b>Konpasak</b> konpas bakoitzeko denborak aldatzen ditu. <b>Estiloa</b> laguntzaren erritmoa da (swing, bossa, pop, balsa, muiñeira, martxa…).</p><p><b>Tempoa</b> minutuko pultsazioak dira. Pultsua zenbatzen den irudia da: beltza 2/4, 3/4 eta 4/4an; beltz puntuduna 6/8, 9/8 eta 12/8an. Hatzarekin sakatuz marka dezakezu (<i>tap</i>).</p>'],
+['Egitura eta atalak','<p>Kanta batek atalak ditu (Intro, A, B, Leloa…) eta zein ordenatan jotzen diren esaten duen <b>egitura</b>. Sakatu egituraren arkatza atalak gehitzeko, mugitzeko edo kentzeko, bakoitza zenbat aldiz jotzen den aldatzeko eta 1. itzulian bakarrik jotzen direnak markatzeko.</p><p>Egituran kanta osoak zenbat <b>itzuli</b> ematen dituen ere aukeratzen duzu. Atal bakoitzak bere konpasa, estiloa, dinamika eta taldea izan ditzake: sakatu izenaren eskuineko hiru puntuak. Hortik atal osoa testuan idatz dezakezu, konpasak <code>|</code> ikurrarekin bereizita.</p>'],
+['Akordeak idatzi','<p>Sakatu konpas bat editorea irekitzeko. <b>Akordea</b> fitxan denbora, nota, alterazioa eta mota (m, 7, maj7, ø…) aukeratzen dituzu, edo zuzenean idazten duzu: <code>Am7</code>, <code>F#7(b9)</code>, <code>C/E</code>. <b>N.C.</b> akorderik gabe da. Konpas hutsak aurrekoa errepikatzen du (%).</p><p>Ezarpenetan akordeak izen amerikarrekin (C D E), latinoekin (Do Re Mi) edo alemanekin ikus ditzakezu, gradu erromatarretan edo Nashville zenbakietan, eta instrumentu transposatzaileetarako.</p>'],
+['Errepikapenak, laukiak eta aldaketak','<p>Editorearen <b>Konpasa</b> fitxan errepikapen barrak (‖: :‖ eta ×2, ×3, ×4), 1., 2. eta 3. aldiko laukiak, efektuak (stop, break, danbor-hotsa) eta testu-etiketa bat jartzen dituzu.</p><p><b>Aldaketa</b>: konpas horretatik atalaren amaierara arte <b>konpasa</b> (adibidez, 3/4 bat 4/4 baten barruan) edo <b>tonalitatea</b> (modulazio bat) alda daiteke. Tonu-aldaketak graduetarako, iradokitako eskaletarako eta melodiaren armadurarako balio du; ez ditu akordeak transposatzen. Atal osoa beste tonu edo konpas batean nahi baduzu, jarri aldaketa bere lehen konpasean.</p>'],
+['Melodia','<p>Atal bakoitzak melodia izan dezake. Atalaren hiru puntuetan, <b>Melodia</b> koadroan, idatzi notak zuriunez bereizita eta konpasak <code>|</code> ikurrarekin: <code>mi fa sol sol | la:4 sol:8 fa#</code>.</p><p>Iraupenak: <code>:1</code> biribila, <code>:2</code> zuria, <code>:4</code> beltza, <code>:8</code> kortxea, <code>:16</code> kortxea erdia, eta puntu bat puntuarentzat (<code>:4.</code>). Konpas batek iraupenik ez badu, notek berdin banatzen dute. <code>-</code> isilunea da, <code>_</code> aurreko nota luzatzen du, <code>\'</code> zortzidun bat igotzen du eta <code>,</code> jaisten.</p><p><b>♪</b> botoiak melodia pizten edo itzaltzen du. Ezarpenetan soinua, bolumena, nola ikusten den eta noiz jotzen den aukeratzen dituzu.</p>'],
+['Praktikatu','<p>Atal baten zirkuluko geziek bera bakarrik begizta batean jotzen dute. Ezarpenetan itzuli bakoitzean tempoa igo edo tonua alda dezakezu, aurretiko kontaketa jarri eta amaiera automatikoa aukeratu.</p><p>Behean jotzen ari den akordearen gainean inprobisatzeko <b>iradokitako eskala</b> ikusten da. Erreproduzigailuko akorde handia sakatuta pianoan edo gitarran nola jotzen den ikusten duzu.</p>'],
+['Soinua eta estiloak','<p><b>Taldeak</b> instrumentuak aukeratzen ditu (jazz hirukotea, orkestra, pop, rock, folk…). Ezarpenetan bateriaren, baxuaren, harmoniaren eta melodiaren bolumena eta laguntzaren <b>aniztasuna</b> doitzen dituzu.</p><p><b>Estilo propioak</b> ere sor ditzakezu erritmoa sare batean marraztuz.</p>'],
+['Grabatu','<p><b>● Grabatu</b> botoiak mikrofonoa eta laguntza batera grabatzen ditu. Hobe entzungailuekin. Zure zatia atzeratuta geratzen bada, aldatu <b>konpentsazioa</b> <i>Hartualdiak</i> atalean. Hartualdiak gailuan gordetzen dira.</p>'],
+['Inportatu eta esportatu','<p>Kantak → <b>Inportatu</b> atalean iReal Proren <code>irealb://</code> esteka bat itsats dezakezu edo fitxategi bat aukeratu: iReal Proren <code>.html</code>a, Acordarcheren <code>.json</code> bat edo <b>MIDI</b> bat (<code>.mid</code>). MIDItik melodiaren pista aukeratzen duzu; akordeak beste pistetatik ateratzen dira eta berrikustea komeni da.</p>'],
+['Denon kutxa','<p><b>Kutxa</b> Acordarche erabiltzen duten guztiek partekatzen duten liburutegia da. Izenburuz, konpositorez, egilez edo generoz bila dezakezu, <b>kantak</b>, <b>egiturak</b> (bluesa edo II-V-I bezalako forma orokorrak) eta <b>ariketak</b> iragazi, eta berrienak, gustukoenak edo deskargatuenak ordenatu.</p><p><b>Argitaratzeko</b> ireki zure kanta eta sakatu «Argitaratu kanta hau kutxan». Zure kodea (kontua da) eta sinatzeko izen bat behar dituzu. Kode berarekin argitaratutakoa eguneratu edo ezaba dezakezu. Ez kopiatu eskubidedun letrarik.</p>'],
+['Sinkronizazioa eta zure kodea','<p>Kantak atalean, behean, <b>kode pertsonal</b> bat konekta dezakezu (asmatu, gutxienez 6 karaktere). Harekin zure kantak hodeian gordetzen dira eta kode bera jartzen duzun edozein gailutan agertzen dira. Kutxako zure kontua ere bada: gorde ondo.</p>']]
+};
+function sheetManual(i){
+  SHEET='man'; const L=MANUAL[DB.set.lang]||MANUAL.gl, ttl={gl:'Manual',es:'Manual',ca:'Manual',eu:'Eskuliburua'}[DB.set.lang]||'Manual';
+  if(i==null){openSheet(`<h2>${ttl}${closeBtn()}</h2><div class="list">${L.map((x,k)=>`<button class="li" data-a="manGo" data-i="${k}"><span>${k+1}. ${esc(x[0])}</span><small>›</small></button>`).join('')}</div>`);return;}
+  const x=L[i];
+  openSheet(`<h2>${esc(x[0])}${closeBtn()}</h2><div class="man">${x[1]}</div>
+  <div class="g3"><button class="btn" data-a="manGo" data-i="${i-1}"${i<1?' disabled':''}>‹</button><button class="btn" data-a="manGo" data-i="-1">${ttl}</button><button class="btn" data-a="manGo" data-i="${i+1}"${i>=L.length-1?' disabled':''}>›</button></div>`);
+}
 function modelList(){
   const q=LIBQ.toLowerCase(), mine=new Set(DB.songs.map(s=>s.id));
   return presets().filter(m=>(!LIBCAT||m.cat===LIBCAT)&&(!q||m.title.toLowerCase().includes(q)))
@@ -2153,7 +2311,8 @@ function sheetLib(mode){
   if(mode==='exp') body=`<textarea id="exp-txt" readonly aria-label="${t('exp')}">${esc(JSON.stringify(song))}</textarea><button class="btn pri" data-a="copyExp">${t('copy')}</button>`;
   else if(mode==='imp') body=`<p class="note">${t('imphint')}</p><textarea id="imp-txt" spellcheck="false" aria-label="${t('imp')}"></textarea>
      <div class="g2"><input type="file" id="imp-file" data-c="impFile" accept=".html,.htm,.json,.txt,.mid,.midi,text/html,application/json,audio/midi,audio/x-midi" aria-label="${t('imp')}"><button class="btn pri" data-a="doImport">${t('imp')}</button></div><div id="imp-res"></div>`;
-  const tabs=`<div class="tabs2"><button class="btn${LIBTAB==='mine'?' pri':''}" data-a="libTab" data-v="mine">${t('tabMine')} · ${DB.songs.length}</button><button class="btn${LIBTAB==='models'?' pri':''}" data-a="libTab" data-v="models">${t('tabModels')} · ${presets().length}</button></div>`;
+  const tabs=`<div class="tabs2"><button class="btn${LIBTAB==='mine'?' pri':''}" data-a="libTab" data-v="mine">${t('tabMine')} · ${DB.songs.length}</button><button class="btn${LIBTAB==='models'?' pri':''}" data-a="libTab" data-v="models">${t('tabModels')}</button><button class="btn${LIBTAB==='baul'?' pri':''}" data-a="libTab" data-v="baul">${t('tabBaul')}</button></div>`
+  if(LIBTAB==='baul'){openSheet(`<h2>${t('library')}${closeBtn()}</h2>${tabs}${baulTabHTML()}`);if(BAUL.rows.length&&!mode)paintBaul();baulLoad();return;};
   if(LIBTAB==='models'){
     openSheet(`<h2>${t('library')}${closeBtn()}</h2>${tabs}
     <div class="chips">${['',...CATS].map((c,i)=>`<button class="chip${c===LIBCAT?' on':''}" data-a="libCat" data-v="${c}" style="--c:var(--c${i%6+1})">${esc(t(c?'cat_'+c:'all2'))}</button>`).join('')}</div>
@@ -2219,6 +2378,7 @@ function retune(nk){
   if(d)song.sections.forEach(sec=>{sec.bars=sec.bars.map(b=>b.map(c=>c?transposeChord(c,d,fl):c));
     if(Array.isArray(sec.mel)){let dm=d>6?d-12:d;const all=sec.mel.flat();if(all.length){const av=all.reduce((a,e)=>a+e[2],0)/all.length+dm;if(av>80)dm-=12;else if(av<62)dm+=12;}
       sec.mel=sec.mel.map(b=>(b||[]).map(([st,du,m])=>[st,du,m+dm]));}});
+  if(d)song.sections.forEach(sec=>(sec.meta||[]).forEach(m=>{if(m&&m.key)m.key={pc:(m.key.pc+d)%12,minor:m.key.minor};}));
   song.key={pc:nk.pc,minor:nk.minor};
 }
 function setKey(nk){retune(nk);changed();renderAll();}
@@ -2228,7 +2388,7 @@ function setTempo(v){
 }
 function setMeter(m){
   song.meter=m; const n=meterInfo(m).beats;
-  song.sections.forEach(s=>{if(!s.meter)s.bars=s.bars.map(b=>resizeBar(b,n));});
+  song.sections.forEach(s=>{if(!s.meter)resizeSec(s);});
   E=null; structChanged(); changed(); renderAll();
 }
 function curSec(){return song.sections[E.s];}
@@ -2311,7 +2471,7 @@ const ACT={
   fReset(){song.form=song.sections.map(s=>({id:s.id,rep:1}));structChanged();changed();renderForm();renderChart();sheetForm();},
   secNamePick(a){const si=+a.dataset.s;song.sections[si].name=a.dataset.v;changed();renderForm();renderChart();renderTransport();sheetSection(si);},
   secApply(a){const si=+a.dataset.s,sec=song.sections[si],n=meterInfo(sec.meter||song.meter).beats,bars=parseBars($('#sec-txt').value,n,DB.set.notes).map(b=>b.map(Cn));
-    const mt=$('#sec-mel'); if(mt){const mm=parseMel(mt.value,n,sec.meter||song.meter,DB.set.notes==='de');if(mm.some(b=>b.length))sec.mel=mm;else delete sec.mel;}
+    const mt=$('#sec-mel'); if(mt){const mm=parseMel(mt.value,i=>meterInfo(barMeter(sec,i)).beats,i=>barMeter(sec,i),DB.set.notes==='de');if(mm.some(b=>b.length))sec.mel=mm;else delete sec.mel;}
     if(bars.length){sec.bars=bars;sec.meta=sec.meta.slice(0,bars.length);if(sec.mel)sec.mel=sec.mel.slice(0,bars.length);E=null;structChanged();changed();renderAll();}closeSheet();},
   secUp(a){const i=+a.dataset.s;if(i>0){const x=song.sections.splice(i,1)[0];song.sections.splice(i-1,0,x);loopSec=null;E=null;structChanged();changed();renderAll();sheetSection(i-1);}},
   secDown(a){const i=+a.dataset.s;if(i<song.sections.length-1){const x=song.sections.splice(i,1)[0];song.sections.splice(i+1,0,x);loopSec=null;E=null;structChanged();changed();renderAll();sheetSection(i+1);}},
@@ -2331,6 +2491,18 @@ const ACT={
   doImport(){doImport($('#imp-txt').value);},
   impPick(a){addSong(impList[+a.dataset.i],true,true);closeSheet();},
   impAll(){impList.slice().reverse().forEach(s=>addSong(s,false,true));openSong(DB.songs[0].id);closeSheet();},
+  syncOnPub(){const c=$('#sync-code').value.trim();if(c.length<6){$('#sync-code').focus();return;}DB.set.code=c;DB.songs.forEach(s=>{if(!s.upd&&!/^pre-/.test(s.id))s.upd=1;});persist();sync();sheetPublish();},
+  pubSheet(){sheetPublish();},
+  help(){sheetManual();},
+  manGo(a){const i=+a.dataset.i;sheetManual(i<0?null:i);},
+  pubGo(){publishSong();},
+  baulOpen(a){BAUL.open=BAUL.open===a.dataset.id?null:a.dataset.id;paintBaul();},
+  baulKind(a){BAUL.kind=a.dataset.v;document.querySelectorAll('[data-a=baulKind]').forEach(x=>x.classList.toggle('on',x===a));baulLoad();},
+  baulMore(){baulLoad(true);},
+  async baulGet(a){try{const d=await rpc('vamp_pub_get',{p_id:a.dataset.id});if(!d||!Array.isArray(d.sections)){toast(t('baulErr'));return;}delete d.pubId;delete d.pub;delete d.keyLabel;d.pubFrom=a.dataset.id;addSong(d,true,true);closeSheet();toast(t('baulAdded'));}catch(e){toast(t('baulErr'));}},
+  async baulLike(a){const id=a.dataset.id;try{const n=await rpc('vamp_pub_mark',{p_id:id,p_dev:devId(),p_kind:'like'});const L=new Set(DB.set.liked||[]);L.has(id)?L.delete(id):L.add(id);DB.set.liked=[...L];persist();const r=BAUL.rows.find(x=>x.id===id);if(r&&typeof n==='number')r.likes=n;paintBaul();}catch(e){toast(t('baulErr'));}},
+  async baulRep(a){if(BAUL.rep!==a.dataset.id){BAUL.rep=a.dataset.id;toast(t('reportConfirm'));return;}BAUL.rep=null;try{await rpc('vamp_pub_mark',{p_id:a.dataset.id,p_dev:devId(),p_kind:'report'});toast(t('reported'));}catch(e){toast(t('baulErr'));}},
+  async baulDel(a){if(BAUL.del!==a.dataset.id){BAUL.del=a.dataset.id;toast(t('delConfirm'));return;}BAUL.del=null;try{await rpc('vamp_pub_delete',{p_code:DB.set.code,p_id:a.dataset.id});DB.songs.forEach(s=>{if(s.pubId===a.dataset.id){delete s.pubId;}});persist();baulLoad();}catch(e){toast(t('baulErr'));}},
   syncOn(){const c=$('#sync-code').value.trim();if(c.length<6){$('#sync-code').focus();return;}DB.set.code=c;DB.songs.forEach(s=>{if(!s.upd&&!/^pre-/.test(s.id))s.upd=1;});persist();sheetLib();sync();},
   syncOff(){DB.set.code='';syncState='';persist();sheetLib();}
 };
@@ -2365,11 +2537,15 @@ const CH={
   vol(e){DB.set.vol[e.dataset.k]=+e.value;if(bus[e.dataset.k])bus[e.dataset.k].gain.value=+e.value*(P.playing?P.dyn||1:1);persist();},
   secName(e){song.sections[+e.dataset.s].name=e.value;changed();renderForm();renderChart();renderTransport();},
   secStyle(e){const si=+e.dataset.s,s=song.sections[si];if(e.value)s.style=e.value;else delete s.style;delete s.var;changed();renderChart();sheetSection(si);},
-  secMeter(e){const s=song.sections[+e.dataset.s];if(e.value)s.meter=e.value;else delete s.meter;const n=meterInfo(s.meter||song.meter).beats;s.bars=s.bars.map(b=>resizeBar(b,n));E=null;structChanged();changed();renderAll();},
+  secMeter(e){const s=song.sections[+e.dataset.s];if(e.value)s.meter=e.value;else delete s.meter;resizeSec(s);E=null;structChanged();changed();renderAll();},
   secDyn(e){const s=song.sections[+e.dataset.s];if(e.value!=='mf')s.dyn=e.value;else delete s.dyn;changed();renderChart();},
   secLoop(e){loopSec=e.checked?+e.dataset.s:null;structChanged();renderChart();renderTransport();},
   chordText(e){const v=normChord(e.value,DB.set.notes);if(v||!e.value.trim())edSet(Cn(v));},
+  baulQ(e){BAUL.q=e.value;clearTimeout(baulT);baulT=setTimeout(()=>baulLoad(),350);},
+  baulSort(e){BAUL.sort=e.value;baulLoad();},
   lblText(e){setMeta({lbl:e.value.trim()});},
+  barTs(e){const sec=curSec();const m=Object.assign({},sec.meta[E.b]||{});if(e.value)m.ts=e.value;else delete m.ts;sec.meta[E.b]=Object.keys(m).length?m:null;resizeSec(sec);E.i=0;structChanged();changed();renderChart();renderEditor();scrollSel();},
+  barKey(e){const v=e.value;setMeta({key:v?{pc:parseInt(v),minor:/m$/.test(v)}:null});},
   impFile(e){const f=e.files&&e.files[0];if(!f)return;
     if(/\.midi?$/i.test(f.name)||/midi/.test(f.type)){const r=new FileReader();r.onload=()=>midiImport(r.result,f.name.replace(/\.midi?$/i,''));r.readAsArrayBuffer(f);return;}const r=new FileReader();r.onload=()=>{$('#imp-txt').value=String(r.result).slice(0,200000);doImport(String(r.result));};r.readAsText(f);},
   impFilter(e){renderImpList(e.value);}
